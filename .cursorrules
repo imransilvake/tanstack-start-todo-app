@@ -1,0 +1,120 @@
+# Project Rules and Conventions
+
+## Shadcn UI Components
+
+Use the latest version of Shadcn to install new components, like this command to add a button component:
+
+```bash
+pnpx shadcn@latest add button
+```
+
+## Code Style Preferences
+
+- **TypeScript**: Use strict mode, always type your code properly
+- **Formatting**:
+  - Should have semicolons
+  - Single quotes for strings
+  - Trailing commas everywhere
+  - Use Prettier for formatting (run `npm run format` or `yarn format`)
+- **Naming Conventions**:
+  - Components: PascalCase (e.g., `TodoList.tsx`)
+  - Files: Match component names or use kebab-case for utilities
+  - Functions/variables: camelCase
+  - Constants: UPPER_SNAKE_CASE
+- **Imports**:
+  - Use path aliases (`@/` for `src/`) when importing from src
+  - Group imports: external packages first, then internal imports
+  - Use absolute imports with `@/` prefix for src files
+
+## Preferred Libraries and Patterns
+
+- **Framework**: TanStack Start (React SSR framework)
+- **Routing**: TanStack Router with file-based routing
+- **Database**: Drizzle ORM with PostgreSQL
+- **Styling**: Tailwind CSS v4 with `@tailwindcss/vite`
+- **UI Components**: Shadcn UI (built on Radix UI)
+- **Icons**: Lucide React
+- **State Management**:
+  - Use TanStack Router loaders for route-level data
+  - Use React hooks for component-level state
+  - Consider TanStack Query for server state if needed
+- **Type Utilities**:
+  - Use `clsx` and `tailwind-merge` for conditional className merging
+  - Use `class-variance-authority` for component variants
+
+## Project-Specific Conventions
+
+- **File Structure**:
+  - Routes: `src/routes/` (file-based routing)
+  - Components: `src/components/`
+  - Database: `src/db/` (schema and connection)
+  - Utilities: `src/lib/`
+  - Styles: `src/styles.css`
+- **Routing**:
+  - Use `createFileRoute` for route definitions
+  - Use `createServerFn` for server-side functions
+  - Always configure `notFoundComponent` in root route
+  - Use `Link` component from `@tanstack/react-router` for navigation (not `<a>` tags)
+- **Database**:
+  - Define schemas in `src/db/schema.ts`
+  - Use Drizzle ORM query builder
+  - Run migrations with `npm run db:push` or `npm run db:migrate`
+  - Use `db.query` for read operations
+- **Server Functions**:
+  - Use `createServerFn` from `@tanstack/react-start` for server-side logic
+  - Keep server functions in route files or separate server files
+- **Environment Variables**:
+  - Use `.env` file for local development
+  - Access via `process.env.VARIABLE_NAME`
+  - Never commit `.env` file (already in `.gitignore`)
+
+## Testing Requirements
+
+- **Testing Framework**: Vitest with Testing Library
+- **Test Files**: Co-locate with components or in `__tests__` directories
+- **Naming**: Test files should be `*.test.ts` or `*.test.tsx`
+- **Coverage**:
+  - Write tests for components, utilities, and server functions
+  - Test user interactions and data flow
+  - Use `@testing-library/react` for component testing
+- **Running Tests**: Use `npm run test` or `yarn test`
+- **Best Practices**:
+  - Test user-facing behavior, not implementation details
+  - Use descriptive test names
+  - Mock external dependencies (database, APIs)
+
+## Documentation Standards
+
+- **Code Comments**:
+  - Use JSDoc comments for functions and complex logic
+  - Explain "why" not "what" in comments
+  - Keep comments up-to-date with code changes
+- **README**:
+  - Keep `README.md` updated with setup instructions
+  - Document environment variables needed
+  - Include database setup steps
+- **Type Definitions**:
+  - Export types/interfaces from appropriate files
+  - Use descriptive type names
+  - Document complex types with JSDoc
+- **Component Documentation**:
+  - Document component props with TypeScript interfaces
+  - Add JSDoc for complex components
+  - Include usage examples in comments when helpful
+
+## Additional Guidelines
+
+- **Error Handling**: Always handle errors gracefully, provide user-friendly error messages
+- **Accessibility**: Use semantic HTML, proper ARIA labels, keyboard navigation
+- **Performance**:
+  - Use React.memo for expensive components when needed
+  - Lazy load routes if appropriate
+  - Optimize database queries
+- **Security**:
+  - Never expose sensitive data in client-side code
+  - Validate and sanitize user inputs
+  - Use parameterized queries for database operations
+- **Git Workflow**:
+  - Run `npm run check` before committing (formats and lints)
+  - Write clear commit messages
+  - Keep commits focused and atomic
