@@ -1,10 +1,11 @@
 import type { Todo } from '@/types';
 
-export interface TodoFormProps {
-	initialTitle?: string;
-	onSubmit: (title: string) => Promise<void>;
-	submitButtonText: string;
-	submittingButtonText: string;
+export interface TodosListProps {
+	todos: Todo[];
+}
+
+export interface EditTodoProps {
+	todo: Todo;
 }
 
 export interface TodoListItemProps {
@@ -13,10 +14,9 @@ export interface TodoListItemProps {
 	isToggling: boolean;
 }
 
-export interface TodosListProps {
-	todos: Todo[];
-}
-
-export interface EditTodoProps {
-	todo: Todo;
+export interface TodoFormProps {
+	initialTitle?: string;
+	onSubmit: (title: string) => Promise<void>;
+	submitButtonText: string;
+	submittingButtonText: string;
 }

@@ -5,6 +5,4 @@ const TodosInfiniteScrollLoading = () => {
 		</div>
 	);
 };
-
 export default TodosInfiniteScrollLoading;
-

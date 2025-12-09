@@ -5,7 +5,7 @@ import type { EditTodoProps } from '@/screens/todos/types';
 import { updateTodo } from '@/screens/todos/api';
 import { ROUTES } from '@/lib';
 
-const EditTodo = ({ todo }: EditTodoProps): JSX.Element => {
+const EditTodo = ({ todo }: EditTodoProps) => {
 	const { id, title } = todo;
 	const navigate = useNavigate();
 	const router = useRouter();
@@ -25,12 +25,7 @@ const EditTodo = ({ todo }: EditTodoProps): JSX.Element => {
 					Go to Todos
 				</Link>
 			</div>
-			<TodoForm
-				initialTitle={title}
-				onSubmit={handleSubmit}
-				submitButtonText="Update Todo"
-				submittingButtonText="Updating..."
-			/>
+			<TodoForm initialTitle={title} onSubmit={handleSubmit} submitButtonText="Update Todo" submittingButtonText="Updating..." />
 		</div>
 	);
 };

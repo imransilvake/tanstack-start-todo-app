@@ -5,15 +5,9 @@ import type { Todo } from '@/types';
 import type { TodosListProps } from '@/screens/todos/types';
 import { toggleTodo } from '@/screens/todos/api';
 import { TODO_ERROR_MESSAGES } from '@/lib/constants';
-import {
-	Table,
-	TableBody,
-	TableHead,
-	TableHeader,
-	TableRow,
-} from '@/components/ui/table';
+import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
-const TodosList = ({ todos }: TodosListProps): JSX.Element => {
+const TodosList = ({ todos }: TodosListProps) => {
 	const router = useRouter();
 	const [, startTransition] = useTransition();
 	const [togglingIds, setTogglingIds] = useState<Set<number>>(new Set());
@@ -33,10 +27,7 @@ const TodosList = ({ todos }: TodosListProps): JSX.Element => {
 				await toggleTodo({ data: { id: todo.id } });
 				router.invalidate();
 			} catch (err) {
-				const errorMessage =
-					err instanceof Error
-						? err.message
-						: TODO_ERROR_MESSAGES.TOGGLE_FAILED;
+				const errorMessage = err instanceof Error ? err.message : TODO_ERROR_MESSAGES.TOGGLE_FAILED;
 				setError(errorMessage);
 				console.error('Failed to toggle todo:', err);
 			} finally {
@@ -51,11 +42,7 @@ const TodosList = ({ todos }: TodosListProps): JSX.Element => {
 
 	return (
 		<div className="space-y-4">
-			{error && (
-				<div className="p-4 bg-red-50 border border-red-200 rounded-md text-red-700 text-sm">
-					{error}
-				</div>
-			)}
+			{error && <div className="p-4 bg-red-50 border border-red-200 rounded-md text-red-700 text-sm">{error}</div>}
 			<Table className="Todos-List">
 				<TableHeader>
 					<TableRow>
@@ -67,12 +54,7 @@ const TodosList = ({ todos }: TodosListProps): JSX.Element => {
 				</TableHeader>
 				<TableBody>
 					{todos.map((todo) => (
-						<TodoListItem
-							key={todo.id}
-							todo={todo}
-							onToggle={handleToggle}
-							isToggling={togglingIds.has(todo.id)}
-						/>
+						<TodoListItem key={todo.id} todo={todo} onToggle={handleToggle} isToggling={togglingIds.has(todo.id)} />
 					))}
 				</TableBody>
 			</Table>

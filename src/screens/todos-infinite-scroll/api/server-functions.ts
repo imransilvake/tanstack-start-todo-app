@@ -17,17 +17,14 @@ export const getTodosPaginated = createServerFn({ method: 'GET' })
 	.handler(async ({ data }): Promise<PaginatedTodosResponse> => {
 		try {
 			const { page, limit = PAGE_SIZE } = data;
+			const offset = page * limit;
 
 			if (page < 0) {
 				throw new Error('Page must be 0 or greater');
 			}
-
 			if (limit <= 0 || limit > 100) {
 				throw new Error('Limit must be between 1 and 100');
 			}
-
-			const offset = page * limit;
-
 			if (offset < 0) {
 				throw new Error('Invalid offset calculated');
 			}
@@ -37,7 +34,6 @@ export const getTodosPaginated = createServerFn({ method: 'GET' })
 				limit: limit + 1,
 				offset,
 			});
-
 			const hasMore = todosList.length > limit;
 			const items: Todo[] = hasMore ? todosList.slice(0, limit) : todosList;
 
@@ -52,4 +48,3 @@ export const getTodosPaginated = createServerFn({ method: 'GET' })
 			throw new Error(TODO_ERROR_MESSAGES.FETCH_ALL_FAILED);
 		}
 	});
-

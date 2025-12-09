@@ -3,10 +3,7 @@ import { CheckIcon } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
-const Checkbox = ({
-	className,
-	...props
-}: ComponentProps<typeof CheckboxPrimitive.Root>) => {
+const Checkbox = ({ className, ...props }: ComponentProps<typeof CheckboxPrimitive.Root>) => {
 	return (
 		<CheckboxPrimitive.Root
 			data-slot="checkbox"
@@ -16,10 +13,7 @@ const Checkbox = ({
 			)}
 			{...props}
 		>
-			<CheckboxPrimitive.Indicator
-				data-slot="checkbox-indicator"
-				className="grid place-content-center text-current transition-none"
-			>
+			<CheckboxPrimitive.Indicator data-slot="checkbox-indicator" className="grid place-content-center text-current transition-none">
 				<CheckIcon className="size-3.5" />
 			</CheckboxPrimitive.Indicator>
 		</CheckboxPrimitive.Root>

@@ -1,11 +1,5 @@
 import { TanStackDevtools } from '@tanstack/react-devtools';
-import {
-	ErrorComponent,
-	HeadContent,
-	Link,
-	Scripts,
-	createRootRoute,
-} from '@tanstack/react-router';
+import { ErrorComponent, HeadContent, Link, Scripts, createRootRoute } from '@tanstack/react-router';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
@@ -23,11 +17,7 @@ const queryClient = new QueryClient({
 	},
 });
 
-interface RootDocumentProps {
-	children: ReactNode;
-}
-
-const RootDocument = ({ children }: RootDocumentProps): JSX.Element => {
+const RootDocument = ({ children }: {children: ReactNode}) => {
 	return (
 		<html lang="en" className="dark">
 			<head>
@@ -53,17 +43,12 @@ const RootDocument = ({ children }: RootDocumentProps): JSX.Element => {
 	);
 };
 
-const NotFound = (): JSX.Element => {
+const NotFound = () => {
 	return (
 		<div className="flex flex-col items-center justify-center min-h-screen p-8">
 			<h1 className="text-4xl font-bold mb-4">404 - Page Not Found</h1>
-			<p className="text-gray-600 mb-8">
-				The page you're looking for doesn't exist.
-			</p>
-			<Link
-				to={ROUTES.HOME}
-				className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors"
-			>
+			<p className="text-gray-600 mb-8">The page you're looking for doesn't exist.</p>
+			<Link to={ROUTES.HOME} className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors">
 				Go Home
 			</Link>
 		</div>

@@ -8,13 +8,7 @@ export const todoSchema = z.object({
 			invalid_type_error: 'Title must be a string',
 		})
 		.min(1, 'Title is required')
-		.min(
-			TODO_VALIDATION.MIN_LENGTH,
-			`Title must be at least ${TODO_VALIDATION.MIN_LENGTH} characters`,
-		)
-		.max(
-			TODO_VALIDATION.MAX_LENGTH,
-			`Title must be less than ${TODO_VALIDATION.MAX_LENGTH} characters`,
-		)
+		.min(TODO_VALIDATION.MIN_LENGTH, `Title must be at least ${TODO_VALIDATION.MIN_LENGTH} characters`)
+		.max(TODO_VALIDATION.MAX_LENGTH, `Title must be less than ${TODO_VALIDATION.MAX_LENGTH} characters`)
 		.trim(),
 });

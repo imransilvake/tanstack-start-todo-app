@@ -4,7 +4,7 @@ import TodoForm from './TodoForm';
 import { createTodo } from '@/screens/todos/api';
 import { ROUTES } from '@/lib';
 
-const AddTodo = (): JSX.Element => {
+const AddTodo = () => {
 	const navigate = useNavigate();
 
 	const handleSubmit = async (title: string): Promise<void> => {
@@ -21,11 +21,7 @@ const AddTodo = (): JSX.Element => {
 					Go to Todos
 				</Link>
 			</div>
-			<TodoForm
-				onSubmit={handleSubmit}
-				submitButtonText="Create Todo"
-				submittingButtonText="Creating..."
-			/>
+			<TodoForm onSubmit={handleSubmit} submitButtonText="Create Todo" submittingButtonText="Creating..." />
 		</div>
 	);
 };

@@ -9,4 +9,3 @@ export interface PaginatedTodosResponse {
 export interface TodosInfiniteScrollListProps {
 	initialData: Todo[];
 }
-
