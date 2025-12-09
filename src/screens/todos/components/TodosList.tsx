@@ -21,8 +21,7 @@ const TodosList = ({ todos }: { todos: Todo[] }) => {
 
 		startTransition(async () => {
 			try {
-				const payload = { id: todo.id, isCompleted: todo.isCompleted };
-				await toggleTodo({ data: payload });
+				await toggleTodo({ data: { id: todo.id } });
 				router.invalidate();
 			} catch (error) {
 				console.error('Failed to toggle todo:', error);

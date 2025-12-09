@@ -3,7 +3,10 @@ import { TODO_VALIDATION } from '@/lib/constants';
 
 export const todoSchema = z.object({
 	title: z
-		.string()
+		.string({
+			required_error: 'Title is required',
+			invalid_type_error: 'Title must be a string',
+		})
 		.min(1, 'Title is required')
 		.min(
 			TODO_VALIDATION.MIN_LENGTH,

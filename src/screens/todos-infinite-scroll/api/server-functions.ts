@@ -1,16 +1,10 @@
 import { createServerFn } from '@tanstack/react-start';
 import { desc } from 'drizzle-orm';
 import { z } from 'zod';
-import type { Todo } from '@/types';
+import type { PaginatedTodosResponse } from '../types';
 import { todos } from '@/db/schema';
 import { db } from '@/db';
 import { PAGE_SIZE, TODO_ERROR_MESSAGES } from '@/lib/constants';
-
-export interface PaginatedTodosResponse {
-	items: Todo[];
-	nextPage: number | undefined;
-	hasMore: boolean;
-}
 
 export const getTodosPaginated = createServerFn({ method: 'GET' })
 	.inputValidator(

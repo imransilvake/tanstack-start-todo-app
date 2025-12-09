@@ -3,8 +3,10 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { getTodosPaginated } from '../api';
 import TodosInfiniteScrollLoading from './TodosInfiniteScrollLoading';
 import TodosInfiniteScrollEnd from './TodosInfiniteScrollEnd';
-import type { PaginatedTodosResponse } from '../api/server-functions';
-import type { TodosInfiniteScrollListProps } from '../types';
+import type {
+	PaginatedTodosResponse,
+	TodosInfiniteScrollListProps,
+} from '../types';
 import type { Todo } from '@/types';
 import { TodosEmpty, TodosHeader, TodosList } from '@/screens/todos/components';
 import { PAGE_SIZE } from '@/lib/constants';

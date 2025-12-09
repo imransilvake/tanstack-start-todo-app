@@ -71,7 +71,7 @@ export const updateTodo = createServerFn({ method: 'POST' })
 	});
 
 export const toggleTodo = createServerFn({ method: 'POST' })
-	.inputValidator(z.object({ id: z.number(), isCompleted: z.boolean() }))
+	.inputValidator(z.object({ id: z.number() }))
 	.handler(async ({ data: { id } }): Promise<Todo> => {
 		try {
 			const todo = await db.query.todos.findFirst({
