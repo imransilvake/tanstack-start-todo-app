@@ -14,12 +14,7 @@ const TodoListItem = ({ todo, onToggle, isToggling }: TodoListItemProps) => {
 	return (
 		<TableRow key={todo.id}>
 			<TableCell>
-				<Checkbox
-					checked={isCompleted}
-					onCheckedChange={() => onToggle(todo)}
-					disabled={isToggling}
-					aria-label={ariaLabel}
-				/>
+				<Checkbox checked={isCompleted} onCheckedChange={() => onToggle(todo)} disabled={isToggling} aria-label={ariaLabel} />
 			</TableCell>
 			<TableCell className={isCompleted ? 'line-through' : ''}>{todo.title}</TableCell>
 			<TableCell>{formatTodoDate(todo.createdAt)}</TableCell>

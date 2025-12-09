@@ -1,23 +1,15 @@
-import { TanStackDevtools } from '@tanstack/react-devtools';
-import { ErrorComponent, HeadContent, Link, Scripts, createRootRoute } from '@tanstack/react-router';
-import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ErrorComponent, HeadContent, Link, Outlet, Scripts, createRootRouteWithContext } from '@tanstack/react-router';
+import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 
+import { QueryClientProvider } from '@tanstack/react-query';
+import type { QueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import Header from '@/frame/Header';
 
 import appCss from '@/styles.css?url';
-import { ROUTES } from '@/lib';
+import { ROUTES, queryClient } from '@/lib';
 
-const queryClient = new QueryClient({
-	defaultOptions: {
-		queries: {
-			staleTime: 1000 * 60, // 1 minute
-		},
-	},
-});
-
-const RootDocument = ({ children }: {children: ReactNode}) => {
+const RootDocument = ({ children }: { children: ReactNode }) => {
 	return (
 		<html lang="en" className="dark">
 			<head>
@@ -27,15 +19,8 @@ const RootDocument = ({ children }: {children: ReactNode}) => {
 				<QueryClientProvider client={queryClient}>
 					<Header />
 					{children}
-					<TanStackDevtools
-						config={{ position: 'bottom-right' }}
-						plugins={[
-							{
-								name: 'Tanstack Router',
-								render: <TanStackRouterDevtoolsPanel />,
-							},
-						]}
-					/>
+					<TanStackRouterDevtools position="bottom-right" />
+					{/* <TanStackReactQueryDevtools buttonPosition="bottom-left" /> */}
 					<Scripts />
 				</QueryClientProvider>
 			</body>
@@ -55,7 +40,9 @@ const NotFound = () => {
 	);
 };
 
-export const Route = createRootRoute({
+export const Route = createRootRouteWithContext<{
+	queryClient: QueryClient;
+}>()({
 	head: () => ({
 		meta: [
 			{
@@ -76,6 +63,7 @@ export const Route = createRootRoute({
 			},
 		],
 	}),
+	component: () => <Outlet />,
 	shellComponent: RootDocument,
 	notFoundComponent: NotFound,
 	errorComponent: ErrorComponent,

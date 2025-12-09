@@ -57,7 +57,7 @@ export const updateTodo = createServerFn({ method: 'POST' })
 	.inputValidator(todoSchema.extend({ id: z.number() }))
 	.handler(async ({ data }): Promise<Todo> => {
 		try {
-			const todo = await db.query.todos.findFirst({where: eq(todos.id, data.id)});
+			const todo = await db.query.todos.findFirst({ where: eq(todos.id, data.id) });
 			if (!todo) throw notFound();
 
 			const [updatedTodo] = await db.update(todos).set({ title: data.title }).where(eq(todos.id, data.id)).returning();

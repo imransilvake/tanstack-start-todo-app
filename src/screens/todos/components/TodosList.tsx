@@ -3,7 +3,7 @@ import { useState, useTransition } from 'react';
 import TodoListItem from './TodoListItem';
 import type { Todo } from '@/types';
 import type { TodosListProps } from '@/screens/todos/types';
-import { toggleTodo } from '@/screens/todos/api';
+import { ToggleTodoMutation } from '@/screens/todos/mutations';
 import { TODO_ERROR_MESSAGES } from '@/lib/constants';
 import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
@@ -22,9 +22,9 @@ const TodosList = ({ todos }: TodosListProps) => {
 		setError(null);
 		setTogglingIds((prev) => new Set(prev).add(todo.id));
 
-		startTransition(async () => {
+		startTransition(() => {
 			try {
-				await toggleTodo({ data: { id: todo.id } });
+				ToggleTodoMutation.mutate(todo.id);
 				router.invalidate();
 			} catch (err) {
 				const errorMessage = err instanceof Error ? err.message : TODO_ERROR_MESSAGES.TOGGLE_FAILED;

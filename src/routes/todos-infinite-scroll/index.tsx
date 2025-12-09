@@ -4,12 +4,10 @@ import { getTodosPaginated } from '@/screens/todos-infinite-scroll/api';
 import { ROUTES } from '@/lib';
 
 const TodosInfiniteScrollRoute = () => {
-	const initialData = Route.useLoaderData();
-
 	return (
 		<CatchBoundary getResetKey={() => 'reset'} onCatch={(error) => console.error(error)}>
 			<div className="container mx-auto max-w-2xl p-8">
-				<TodosInfiniteScrollList initialData={initialData} />
+				<TodosInfiniteScrollList />
 			</div>
 		</CatchBoundary>
 	);
@@ -17,9 +15,12 @@ const TodosInfiniteScrollRoute = () => {
 
 export const Route = createFileRoute(`${ROUTES.TODOS.INFINITE_SCROLL}/`)({
 	component: TodosInfiniteScrollRoute,
-	loader: async () => {
-		const result = await getTodosPaginated({ data: { page: 0 } });
-		return result.items;
+	loader: async ({ context }) => {
+		await context.queryClient.prefetchQuery({
+			queryKey: ['todos', { page: 0 }],
+			queryFn: () => getTodosPaginated({ data: { page: 0 } }),
+		});
+		return null;
 	},
 	errorComponent: ErrorComponent,
 });
