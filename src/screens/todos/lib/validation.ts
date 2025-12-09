@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { TODO_VALIDATION } from './constants';
+import { TODO_VALIDATION } from '@/lib/constants';
 
 export const todoSchema = z.object({
 	title: z

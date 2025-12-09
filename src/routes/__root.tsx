@@ -7,12 +7,21 @@ import {
 	createRootRoute,
 } from '@tanstack/react-router';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import Header from '../frame/Header';
 
 import appCss from '../styles.css?url';
 import type { ReactNode } from 'react';
 import { ROUTES } from '@/lib';
+
+const queryClient = new QueryClient({
+	defaultOptions: {
+		queries: {
+			staleTime: 1000 * 60, // 1 minute
+		},
+	},
+});
 
 const RootDocument = ({ children }: { children: ReactNode }) => {
 	return (
@@ -21,18 +30,20 @@ const RootDocument = ({ children }: { children: ReactNode }) => {
 				<HeadContent />
 			</head>
 			<body>
-				<Header />
-				{children}
-				<TanStackDevtools
-					config={{ position: 'bottom-right' }}
-					plugins={[
-						{
-							name: 'Tanstack Router',
-							render: <TanStackRouterDevtoolsPanel />,
-						},
-					]}
-				/>
-				<Scripts />
+				<QueryClientProvider client={queryClient}>
+					<Header />
+					{children}
+					<TanStackDevtools
+						config={{ position: 'bottom-right' }}
+						plugins={[
+							{
+								name: 'Tanstack Router',
+								render: <TanStackRouterDevtoolsPanel />,
+							},
+						]}
+					/>
+					<Scripts />
+				</QueryClientProvider>
 			</body>
 		</html>
 	);

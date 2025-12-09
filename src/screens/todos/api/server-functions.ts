@@ -2,10 +2,10 @@ import { createServerFn } from '@tanstack/react-start';
 import { desc, eq } from 'drizzle-orm';
 import { notFound } from '@tanstack/react-router';
 import { z } from 'zod';
-import { TODO_ERROR_MESSAGES } from '../lib/constants';
 import { todos } from '../db';
 import { todoSchema } from '../lib/validation';
 import { db } from '@/db';
+import { TODO_ERROR_MESSAGES } from '@/lib/constants';
 
 export const getTodo = createServerFn({ method: 'GET' })
 	.inputValidator(z.object({ id: z.number() }))

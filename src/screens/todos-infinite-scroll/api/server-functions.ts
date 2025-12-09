@@ -1,0 +1,39 @@
+import { createServerFn } from '@tanstack/react-start';
+import { desc } from 'drizzle-orm';
+import { z } from 'zod';
+import { PAGE_SIZE, TODO_ERROR_MESSAGES } from '@/lib/constants';
+import { todos } from '@/db/schema';
+import { db } from '@/db';
+
+export const getTodosPaginated = createServerFn({ method: 'GET' })
+	.inputValidator(
+		z.object({
+			page: z.number().int().min(0, 'Page must be 0 or greater'),
+			limit: z.number().int().min(1).max(100).optional(),
+		}),
+	)
+	.handler(async ({ data }) => {
+		try {
+			const { page, limit = PAGE_SIZE } = data;
+			const offset = page * limit;
+
+			const todosList = await db.query.todos.findMany({
+				orderBy: [desc(todos.createdAt)],
+				limit: limit + 1,
+				offset,
+			});
+
+			const hasMore = todosList.length > limit;
+			const items = hasMore ? todosList.slice(0, limit) : todosList;
+
+			return {
+				items,
+				nextPage: hasMore ? page + 1 : undefined,
+				hasMore,
+			};
+		} catch (err) {
+			console.error('Failed to fetch todos:', err);
+			throw new Error(TODO_ERROR_MESSAGES.FETCH_ALL_FAILED);
+		}
+	});
+
