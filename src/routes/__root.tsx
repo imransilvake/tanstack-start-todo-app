@@ -9,10 +9,10 @@ import {
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-import Header from '../frame/Header';
-
-import appCss from '../styles.css?url';
 import type { ReactNode } from 'react';
+import Header from '@/frame/Header';
+
+import appCss from '@/styles.css?url';
 import { ROUTES } from '@/lib';
 
 const queryClient = new QueryClient({
@@ -23,7 +23,11 @@ const queryClient = new QueryClient({
 	},
 });
 
-const RootDocument = ({ children }: { children: ReactNode }) => {
+interface RootDocumentProps {
+	children: ReactNode;
+}
+
+const RootDocument = ({ children }: RootDocumentProps): JSX.Element => {
 	return (
 		<html lang="en" className="dark">
 			<head>
@@ -49,7 +53,7 @@ const RootDocument = ({ children }: { children: ReactNode }) => {
 	);
 };
 
-const NotFound = () => {
+const NotFound = (): JSX.Element => {
 	return (
 		<div className="flex flex-col items-center justify-center min-h-screen p-8">
 			<h1 className="text-4xl font-bold mb-4">404 - Page Not Found</h1>

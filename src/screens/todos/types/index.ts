@@ -12,3 +12,11 @@ export interface TodoListItemProps {
 	onToggle: (todo: Todo) => void;
 	isToggling: boolean;
 }
+
+export interface TodosListProps {
+	todos: Todo[];
+}
+
+export interface EditTodoProps {
+	todo: Todo;
+}

@@ -1,17 +1,19 @@
 import { useEffect, useRef } from 'react';
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { getTodosPaginated } from '../api';
 import TodosInfiniteScrollLoading from './TodosInfiniteScrollLoading';
 import TodosInfiniteScrollEnd from './TodosInfiniteScrollEnd';
 import type {
 	PaginatedTodosResponse,
 	TodosInfiniteScrollListProps,
-} from '../types';
+} from '@/screens/todos-infinite-scroll/types';
 import type { Todo } from '@/types';
+import { getTodosPaginated } from '@/screens/todos-infinite-scroll/api';
 import { TodosEmpty, TodosHeader, TodosList } from '@/screens/todos/components';
 import { PAGE_SIZE } from '@/lib/constants';
 
-const TodosInfiniteScrollList = ({ initialData }: TodosInfiniteScrollListProps) => {
+const TodosInfiniteScrollList = ({
+	initialData,
+}: TodosInfiniteScrollListProps): JSX.Element => {
 	const observerTarget = useRef<HTMLDivElement>(null);
 
 	const {
@@ -39,10 +41,14 @@ const TodosInfiniteScrollList = ({ initialData }: TodosInfiniteScrollListProps) 
 		},
 	});
 
-	useEffect(() => {
+	useEffect((): (() => void) => {
 		const observer = new IntersectionObserver(
-			(entries) => {
-				if (entries[0].isIntersecting && hasNextPage && !isFetchingNextPage) {
+			(entries: IntersectionObserverEntry[]): void => {
+				if (
+					entries[0]?.isIntersecting &&
+					hasNextPage &&
+					!isFetchingNextPage
+				) {
 					fetchNextPage();
 				}
 			},

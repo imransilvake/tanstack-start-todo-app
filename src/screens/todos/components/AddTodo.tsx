@@ -1,13 +1,13 @@
 import { Link, useNavigate } from '@tanstack/react-router';
 import { ArrowLeftIcon } from 'lucide-react';
-import { createTodo } from '../api';
 import TodoForm from './TodoForm';
+import { createTodo } from '@/screens/todos/api';
 import { ROUTES } from '@/lib';
 
-const AddTodo = () => {
+const AddTodo = (): JSX.Element => {
 	const navigate = useNavigate();
 
-	const handleSubmit = async (title: string) => {
+	const handleSubmit = async (title: string): Promise<void> => {
 		await createTodo({ data: { title } });
 		navigate({ to: ROUTES.TODOS.INDEX });
 	};

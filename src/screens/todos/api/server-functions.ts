@@ -2,9 +2,9 @@ import { createServerFn } from '@tanstack/react-start';
 import { desc, eq } from 'drizzle-orm';
 import { notFound } from '@tanstack/react-router';
 import { z } from 'zod';
-import { todos } from '../db';
-import { todoSchema } from '../lib/validation';
 import type { Todo } from '@/types';
+import { todos } from '@/db/schema';
+import { todoSchema } from '@/screens/todos/lib/validation';
 import { db } from '@/db';
 import { TODO_ERROR_MESSAGES } from '@/lib/constants';
 
@@ -20,6 +20,7 @@ export const getTodo = createServerFn({ method: 'GET' })
 			return todo;
 		} catch (err) {
 			if (err === notFound()) throw err;
+			if (err instanceof Error) throw err;
 			throw new Error(TODO_ERROR_MESSAGES.FETCH_FAILED);
 		}
 	});
@@ -32,6 +33,7 @@ export const getTodos = createServerFn({ method: 'GET' }).handler(
 			});
 			return todosList;
 		} catch (err) {
+			if (err instanceof Error) throw err;
 			throw new Error(TODO_ERROR_MESSAGES.FETCH_ALL_FAILED);
 		}
 	},
@@ -57,15 +59,23 @@ export const updateTodo = createServerFn({ method: 'POST' })
 	.inputValidator(todoSchema.extend({ id: z.number() }))
 	.handler(async ({ data }): Promise<Todo> => {
 		try {
+			const todo = await db.query.todos.findFirst({
+				where: eq(todos.id, data.id),
+			});
+			if (!todo) throw notFound();
+
 			const [updatedTodo] = await db
 				.update(todos)
 				.set({ title: data.title })
 				.where(eq(todos.id, data.id))
 				.returning();
 
+			if (!updatedTodo) throw notFound();
+
 			return updatedTodo;
 		} catch (err) {
 			if (err === notFound()) throw err;
+			if (err instanceof Error) throw err;
 			throw new Error(TODO_ERROR_MESSAGES.UPDATE_FAILED);
 		}
 	});
@@ -88,6 +98,7 @@ export const toggleTodo = createServerFn({ method: 'POST' })
 			return updatedTodo;
 		} catch (err) {
 			if (err === notFound()) throw err;
+			if (err instanceof Error) throw err;
 			throw new Error(TODO_ERROR_MESSAGES.TOGGLE_FAILED);
 		}
 	});

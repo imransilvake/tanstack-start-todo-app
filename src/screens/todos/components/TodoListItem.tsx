@@ -1,13 +1,17 @@
 import { Link } from '@tanstack/react-router';
 import { EditIcon } from 'lucide-react';
-import type { TodoListItemProps } from '../types';
+import type { TodoListItemProps } from '@/screens/todos/types';
 import { ROUTES } from '@/lib';
 import { formatTodoDate } from '@/lib/date';
 import { TableCell, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 
-const TodoListItem = ({ todo, onToggle, isToggling }: TodoListItemProps) => {
+const TodoListItem = ({
+	todo,
+	onToggle,
+	isToggling,
+}: TodoListItemProps): JSX.Element => {
 	return (
 		<TableRow key={todo.id}>
 			<TableCell>
