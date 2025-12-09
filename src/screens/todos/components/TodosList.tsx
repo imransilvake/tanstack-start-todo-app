@@ -3,12 +3,13 @@ import { useState, useTransition } from 'react';
 import TodoListItem from './TodoListItem';
 import type { Todo } from '@/types';
 import type { TodosListProps } from '@/screens/todos/types';
-import { ToggleTodoMutation } from '@/screens/todos/mutations';
+import { useToggleTodoMutation } from '@/screens/todos/hooks';
 import { TODO_ERROR_MESSAGES } from '@/lib/constants';
 import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 const TodosList = ({ todos }: TodosListProps) => {
 	const router = useRouter();
+	const toggleTodoMutation = useToggleTodoMutation();
 	const [, startTransition] = useTransition();
 	const [togglingIds, setTogglingIds] = useState<Set<number>>(new Set());
 	const [error, setError] = useState<string | null>(null);
@@ -23,20 +24,26 @@ const TodosList = ({ todos }: TodosListProps) => {
 		setTogglingIds((prev) => new Set(prev).add(todo.id));
 
 		startTransition(() => {
-			try {
-				ToggleTodoMutation.mutate(todo.id);
-				router.invalidate();
-			} catch (err) {
-				const errorMessage = err instanceof Error ? err.message : TODO_ERROR_MESSAGES.TOGGLE_FAILED;
-				setError(errorMessage);
-				console.error('Failed to toggle todo:', err);
-			} finally {
-				setTogglingIds((prev) => {
-					const next = new Set(prev);
-					next.delete(todo.id);
-					return next;
-				});
-			}
+			toggleTodoMutation.mutate(todo.id, {
+				onSuccess: () => {
+					router.invalidate();
+					setTogglingIds((prev) => {
+						const next = new Set(prev);
+						next.delete(todo.id);
+						return next;
+					});
+				},
+				onError: (err) => {
+					const errorMessage = err instanceof Error ? err.message : TODO_ERROR_MESSAGES.TOGGLE_FAILED;
+					setError(errorMessage);
+					console.error('Failed to toggle todo:', err);
+					setTogglingIds((prev) => {
+						const next = new Set(prev);
+						next.delete(todo.id);
+						return next;
+					});
+				},
+			});
 		});
 	};
 
