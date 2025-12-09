@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { EditTodo, getTodo } from '@/screens';
-import { ROUTES } from '@/lib';
+import { ROUTES, routeParamsSchema } from '@/lib';
 
 const EditTodoRoute = () => {
 	const todo = Route.useLoaderData();
@@ -13,5 +13,8 @@ const EditTodoRoute = () => {
 
 export const Route = createFileRoute(`${ROUTES.TODOS.EDIT}/`)({
 	component: EditTodoRoute,
-	loader: ({ params }) => getTodo({ data: { id: Number(params.id) } }),
+	loader: ({ params }) => {
+		const validatedParams = routeParamsSchema.parse({ id: params.id });
+		return getTodo({ data: { id: validatedParams.id } });
+	},
 });

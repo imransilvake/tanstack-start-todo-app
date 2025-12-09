@@ -1,9 +1,16 @@
 import { createServerFn } from '@tanstack/react-start';
 import { desc } from 'drizzle-orm';
 import { z } from 'zod';
-import { PAGE_SIZE, TODO_ERROR_MESSAGES } from '@/lib/constants';
+import type { Todo } from '@/types';
 import { todos } from '@/db/schema';
 import { db } from '@/db';
+import { PAGE_SIZE, TODO_ERROR_MESSAGES } from '@/lib/constants';
+
+export interface PaginatedTodosResponse {
+	items: Todo[];
+	nextPage: number | undefined;
+	hasMore: boolean;
+}
 
 export const getTodosPaginated = createServerFn({ method: 'GET' })
 	.inputValidator(
@@ -12,7 +19,7 @@ export const getTodosPaginated = createServerFn({ method: 'GET' })
 			limit: z.number().int().min(1).max(100).optional(),
 		}),
 	)
-	.handler(async ({ data }) => {
+	.handler(async ({ data }): Promise<PaginatedTodosResponse> => {
 		try {
 			const { page, limit = PAGE_SIZE } = data;
 			const offset = page * limit;

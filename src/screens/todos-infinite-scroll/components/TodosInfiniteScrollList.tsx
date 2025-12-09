@@ -3,7 +3,9 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { getTodosPaginated } from '../api';
 import TodosInfiniteScrollLoading from './TodosInfiniteScrollLoading';
 import TodosInfiniteScrollEnd from './TodosInfiniteScrollEnd';
+import type { PaginatedTodosResponse } from '../api/server-functions';
 import type { TodosInfiniteScrollListProps } from '../types';
+import type { Todo } from '@/types';
 import { TodosEmpty, TodosHeader, TodosList } from '@/screens/todos/components';
 import { PAGE_SIZE } from '@/lib/constants';
 
@@ -18,11 +20,11 @@ const TodosInfiniteScrollList = ({ initialData }: TodosInfiniteScrollListProps) 
 		status,
 	} = useInfiniteQuery({
 		queryKey: ['todos'],
-		queryFn: async ({ pageParam }) => {
+		queryFn: async ({ pageParam }: { pageParam: number }) => {
 			return await getTodosPaginated({ data: { page: pageParam } });
 		},
 		initialPageParam: 0,
-		getNextPageParam: (lastPage) => lastPage.nextPage,
+		getNextPageParam: (lastPage: PaginatedTodosResponse) => lastPage.nextPage,
 		initialData: {
 			pages: [
 				{
@@ -57,11 +59,11 @@ const TodosInfiniteScrollList = ({ initialData }: TodosInfiniteScrollListProps) 
 		};
 	}, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
-	const allTodos = data.pages
-		.flatMap((page) => page.items)
+	const allTodos: Todo[] = data.pages
+		.flatMap((page: PaginatedTodosResponse) => page.items)
 		.filter(
-			(todo, index, self) =>
-				index === self.findIndex((t) => t.id === todo.id),
+			(todo: Todo, index: number, self: Todo[]) =>
+				index === self.findIndex((t: Todo) => t.id === todo.id),
 		);
 
 	return (

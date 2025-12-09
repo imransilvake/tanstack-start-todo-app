@@ -4,12 +4,13 @@ import { notFound } from '@tanstack/react-router';
 import { z } from 'zod';
 import { todos } from '../db';
 import { todoSchema } from '../lib/validation';
+import type { Todo } from '@/types';
 import { db } from '@/db';
 import { TODO_ERROR_MESSAGES } from '@/lib/constants';
 
 export const getTodo = createServerFn({ method: 'GET' })
 	.inputValidator(z.object({ id: z.number() }))
-	.handler(async ({ data: { id } }) => {
+	.handler(async ({ data: { id } }): Promise<Todo> => {
 		try {
 			const todo = await db.query.todos.findFirst({
 				where: eq(todos.id, id),
@@ -23,20 +24,22 @@ export const getTodo = createServerFn({ method: 'GET' })
 		}
 	});
 
-export const getTodos = createServerFn({ method: 'GET' }).handler(async () => {
-	try {
-		const todosList = await db.query.todos.findMany({
-			orderBy: [desc(todos.createdAt)],
-		});
-		return todosList;
-	} catch (err) {
-		throw new Error(TODO_ERROR_MESSAGES.FETCH_ALL_FAILED);
-	}
-});
+export const getTodos = createServerFn({ method: 'GET' }).handler(
+	async (): Promise<Todo[]> => {
+		try {
+			const todosList = await db.query.todos.findMany({
+				orderBy: [desc(todos.createdAt)],
+			});
+			return todosList;
+		} catch (err) {
+			throw new Error(TODO_ERROR_MESSAGES.FETCH_ALL_FAILED);
+		}
+	},
+);
 
 export const createTodo = createServerFn({ method: 'POST' })
 	.inputValidator(todoSchema)
-	.handler(async ({ data }) => {
+	.handler(async ({ data }): Promise<Todo> => {
 		try {
 			const [newTodo] = await db
 				.insert(todos)
@@ -52,7 +55,7 @@ export const createTodo = createServerFn({ method: 'POST' })
 
 export const updateTodo = createServerFn({ method: 'POST' })
 	.inputValidator(todoSchema.extend({ id: z.number() }))
-	.handler(async ({ data }) => {
+	.handler(async ({ data }): Promise<Todo> => {
 		try {
 			const [updatedTodo] = await db
 				.update(todos)
@@ -69,7 +72,7 @@ export const updateTodo = createServerFn({ method: 'POST' })
 
 export const toggleTodo = createServerFn({ method: 'POST' })
 	.inputValidator(z.object({ id: z.number(), isCompleted: z.boolean() }))
-	.handler(async ({ data: { id } }) => {
+	.handler(async ({ data: { id } }): Promise<Todo> => {
 		try {
 			const todo = await db.query.todos.findFirst({
 				where: eq(todos.id, id),
