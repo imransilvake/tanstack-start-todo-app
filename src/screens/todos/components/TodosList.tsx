@@ -5,7 +5,7 @@ import type { Todo } from '@/types';
 import type { TodosListProps } from '@/screens/todos/types';
 import { useToggleTodoMutation } from '@/screens/todos/hooks';
 import { TODO_ERROR_MESSAGES } from '@/lib/constants';
-import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/components/atoms/table';
 
 const TodosList = ({ todos }: TodosListProps) => {
 	const router = useRouter();

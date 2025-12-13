@@ -3,9 +3,9 @@ import { EditIcon } from 'lucide-react';
 import type { TodoListItemProps } from '@/screens/todos/types';
 import { ROUTES } from '@/lib';
 import { formatTodoDate } from '@/lib/date';
-import { TableCell, TableRow } from '@/components/ui/table';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
+import { TableCell, TableRow } from '@/components/atoms/table';
+import { Button } from '@/components/atoms/button';
+import { Checkbox } from '@/components/atoms/checkbox';
 
 const TodoListItem = ({ todo, onToggle, isToggling }: TodoListItemProps) => {
 	const isCompleted = todo.isCompleted;

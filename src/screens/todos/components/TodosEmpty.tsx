@@ -1,8 +1,8 @@
 import { ListTodo, PlusIcon } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { ROUTES } from '@/lib';
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
-import { Button } from '@/components/ui/button';
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/atoms/empty';
+import { Button } from '@/components/atoms/button';
 
 const TodosEmpty = () => {
 	return (

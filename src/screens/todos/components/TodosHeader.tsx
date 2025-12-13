@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { PlusIcon } from 'lucide-react';
 import type { Todo } from '@/types';
 import { ROUTES } from '@/lib';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@/components/atoms/badge';
 
 const TodosHeader = ({ todos }: { todos: Todo[] }) => {
 	const completedCount = todos.filter((todo) => todo.isCompleted).length;
