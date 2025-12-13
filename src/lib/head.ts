@@ -10,7 +10,7 @@ export const HEAD = {
 			content: 'width=device-width, initial-scale=1',
 		},
 		{
-			title: 'TanStack Start Starter',
+			title: 'Todos Application',
 		},
 	],
 	links: [
