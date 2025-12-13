@@ -1,12 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { toggleTodo } from '../api';
-import type { Todo } from '../db';
-import type { PaginatedTodosResponse } from '@/screens/todos-infinite-scroll';
+import { createTodo, toggleTodo, updateTodo } from '../api';
+import type { InfiniteTodosData } from '../types';
 
-/**
- * Hook to toggle a todo's completion status
- * This hook handles optimistic updates and cache invalidation
- */
+
 export const useToggleTodoMutation = () => {
 	const queryClient = useQueryClient();
 
@@ -14,16 +10,14 @@ export const useToggleTodoMutation = () => {
 		mutationFn: (todoId: number) => toggleTodo({ data: { id: todoId } }),
 		onMutate: async (todoId) => {
 			await queryClient.cancelQueries({ queryKey: ['todos'] });
-			const previousTodos = queryClient.getQueryData(['todos']);
-			queryClient.setQueryData(['todos'], (old: any) => {
+			const previousTodos = queryClient.getQueryData<InfiniteTodosData>(['todos']);
+			queryClient.setQueryData<InfiniteTodosData>(['todos'], (old) => {
 				if (!old) return old;
 				return {
 					...old,
-					pages: old.pages.map((page: PaginatedTodosResponse) => ({
+					pages: old.pages.map((page) => ({
 						...page,
-						items: page.items.map((item: Todo) =>
-							item.id === todoId ? { ...item, isCompleted: !item.isCompleted } : item,
-						),
+						items: page.items.map((item) => (item.id === todoId ? { ...item, isCompleted: !item.isCompleted } : item)),
 					})),
 				};
 			});
@@ -31,9 +25,55 @@ export const useToggleTodoMutation = () => {
 		},
 		onError: (err, _, context) => {
 			if (context?.previousTodos) {
-				queryClient.setQueryData(['todos'], context.previousTodos);
+				queryClient.setQueryData<InfiniteTodosData>(['todos'], context.previousTodos);
 			}
 			console.error('Failed to toggle todo:', err);
+		},
+		onSettled: () => {
+			queryClient.invalidateQueries({ queryKey: ['todos'] });
+		},
+	});
+};
+
+export const useCreateTodoMutation = () => {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: (title: string) => createTodo({ data: { title } }),
+		onError: (err) => {
+			console.error('Failed to create todo:', err);
+		},
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: ['todos'] });
+		},
+	});
+};
+
+export const useUpdateTodoMutation = () => {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: ({ id, title }: { id: number; title: string }) => updateTodo({ data: { id, title } }),
+		onMutate: async ({ id, title }) => {
+			await queryClient.cancelQueries({ queryKey: ['todos'] });
+			const previousTodos = queryClient.getQueryData<InfiniteTodosData>(['todos']);
+			queryClient.setQueryData<InfiniteTodosData>(['todos'], (old) => {
+				if (!old) return old;
+				return {
+					...old,
+					pages: old.pages.map((page) => ({
+						...page,
+						items: page.items.map((item) => (item.id === id ? { ...item, title } : item)),
+					})),
+				};
+			});
+			return { previousTodos };
+		},
+		onError: (err, _, context) => {
+			if (context?.previousTodos) {
+				queryClient.setQueryData<InfiniteTodosData>(['todos'], context.previousTodos);
+			}
+			console.error('Failed to update todo:', err);
 		},
 		onSettled: () => {
 			queryClient.invalidateQueries({ queryKey: ['todos'] });

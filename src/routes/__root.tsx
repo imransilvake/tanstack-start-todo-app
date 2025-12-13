@@ -1,6 +1,6 @@
 import { ErrorComponent, HeadContent, Link, Outlet, Scripts, createRootRouteWithContext } from '@tanstack/react-router';
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
-
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { QueryClientProvider } from '@tanstack/react-query';
 import type { QueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
@@ -19,8 +19,8 @@ const RootDocument = ({ children }: { children: ReactNode }) => {
 				<QueryClientProvider client={queryClient}>
 					<Header />
 					{children}
+					<ReactQueryDevtools buttonPosition="bottom-left" />
 					<TanStackRouterDevtools position="bottom-right" />
-					{/* <TanStackReactQueryDevtools buttonPosition="bottom-left" /> */}
 					<Scripts />
 				</QueryClientProvider>
 			</body>

@@ -1,18 +1,22 @@
 import { Link, useRouter } from '@tanstack/react-router';
 import { ArrowLeftIcon } from 'lucide-react';
 import TodoForm from './TodoForm';
-import { createTodo } from '@/screens/todos/api';
+import { useCreateTodoMutation } from '@/screens/todos/hooks';
 import { ROUTES } from '@/lib';
 
 const AddTodo = () => {
 	const router = useRouter();
+	const createTodoMutation = useCreateTodoMutation();
 
 	const onBack = () => router.history.back();
 
 	const handleSubmit = async (title: string): Promise<void> => {
-		await createTodo({ data: { title } });
-		router.invalidate();
-		onBack();
+		await createTodoMutation.mutateAsync(title, {
+			onSuccess: () => {
+				router.invalidate();
+				onBack();
+			},
+		});
 	};
 
 	return (
