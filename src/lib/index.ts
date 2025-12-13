@@ -1,3 +1,4 @@
+export * from './head';
 export * from './constants';
 export * from './routes';
 export * from './date';
