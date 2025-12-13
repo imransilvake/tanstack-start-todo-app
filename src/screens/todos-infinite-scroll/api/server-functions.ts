@@ -2,7 +2,7 @@ import { createServerFn } from '@tanstack/react-start';
 import { desc } from 'drizzle-orm';
 import { z } from 'zod';
 import type { PaginatedTodosResponse } from '@/screens/todos-infinite-scroll/types';
-import type { Todo } from '@/db/schema';
+import type { Todo } from '@/types';
 import { todos } from '@/db/schema';
 import { db } from '@/db';
 import { PAGE_SIZE, TODO_ERROR_MESSAGES } from '@/lib/constants';

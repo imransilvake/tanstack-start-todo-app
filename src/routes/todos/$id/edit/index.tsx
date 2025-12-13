@@ -4,11 +4,7 @@ import { ROUTES, routeParamsSchema } from '@/lib';
 
 const EditTodoRoute = () => {
 	const todo = Route.useLoaderData();
-	return (
-		<div className="container mx-auto max-w-2xl p-8">
-			<EditTodo todo={todo} />
-		</div>
-	);
+	return <EditTodo todo={todo} />;
 };
 
 export const Route = createFileRoute(`${ROUTES.TODOS.EDIT}/`)({

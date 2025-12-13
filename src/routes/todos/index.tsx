@@ -7,7 +7,7 @@ const TodosRoute = () => {
 
 	return (
 		<CatchBoundary getResetKey={() => 'reset'} onCatch={(error) => console.error(error)}>
-			<div className="container mx-auto max-w-2xl p-8">
+			<div className="Todos">
 				{todos.length === 0 && <TodosEmpty />}
 				{todos.length !== 0 && <TodosHeader todos={todos} />}
 				{todos.length !== 0 && <TodosList todos={todos} />}

@@ -6,7 +6,7 @@ import { ROUTES } from '@/lib';
 const TodosInfiniteScrollRoute = () => {
 	return (
 		<CatchBoundary getResetKey={() => 'reset'} onCatch={(error) => console.error(error)}>
-			<div className="container mx-auto max-w-2xl p-8">
+			<div className="Todos">
 				<TodosInfiniteScrollList />
 			</div>
 		</CatchBoundary>

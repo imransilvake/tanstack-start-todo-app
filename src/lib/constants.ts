@@ -5,6 +5,7 @@ export const DATE_FORMAT_OPTIONS: Intl.DateTimeFormatOptions = {
 } as const;
 
 export const DATE_LOCALE = 'en-US' as const;
+export const PAGE_SIZE = 10;
 
 export const ERROR_MESSAGES = {
 	VALIDATION: {
@@ -30,4 +31,6 @@ export const TODO_ERROR_MESSAGES = {
 	NOT_FOUND: 'Todo not found',
 } as const;
 
-export const PAGE_SIZE = 10;
+export const KEYS = {
+	THEME: 'theme-mode',
+} as const;
