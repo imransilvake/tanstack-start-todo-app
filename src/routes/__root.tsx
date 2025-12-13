@@ -12,6 +12,7 @@ import { ThemeProvider, getThemeServerFn } from '@/theme';
 
 const RootDocument = ({ children }: { children: ReactNode }) => {
 	const theme = Route.useLoaderData();
+	
 	return (
 		<html className={theme} lang="en" suppressHydrationWarning>
 			<head>

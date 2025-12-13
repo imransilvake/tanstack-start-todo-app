@@ -12,7 +12,7 @@ export const ThemeProvider = (props: ThemeProviderProps) => {
 	const setTheme = async (val: Theme) => {
 		await setThemeServerFn({ data: val });
 		router.invalidate();
-	}
+	};
 	return <ThemeContext.Provider value={{ theme, setTheme }}>{children}</ThemeContext.Provider>;
 };
 
