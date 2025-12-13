@@ -7,17 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 import netlify from '@netlify/vite-plugin-tanstack-start';
 
 const config = defineConfig({
-	plugins: [
-		devtools(),
-		netlify(),
-		// this is the plugin that enables path aliases
-		viteTsConfigPaths({
-			projects: ['./tsconfig.json'],
-		}),
-		tailwindcss(),
-		tanstackStart(),
-		viteReact(),
-	],
+	plugins: [devtools(), netlify(), viteTsConfigPaths({ projects: ['./tsconfig.json'] }), tailwindcss(), tanstackStart(), viteReact()],
 });
 
 export default config;

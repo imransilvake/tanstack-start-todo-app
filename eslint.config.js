@@ -3,13 +3,9 @@ import tseslint from '@typescript-eslint/eslint-plugin';
 
 export default [
 	...tanstackConfig,
+	{ ignores: ['eslint.config.js', 'prettier.config.js'] },
 	{
-		ignores: ['eslint.config.js', 'prettier.config.js'],
-	},
-	{
-		plugins: {
-			'@typescript-eslint': tseslint,
-		},
+		plugins: { '@typescript-eslint': tseslint },
 		rules: {
 			'@typescript-eslint/array-type': ['error', { default: 'array' }],
 		},
