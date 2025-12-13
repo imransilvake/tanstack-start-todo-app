@@ -5,7 +5,7 @@ export const todos = pgTable('todos', {
 	id: serial('id').primaryKey(),
 	createdAt: timestamp('created_at').notNull().defaultNow(),
 	title: text('title').notNull(),
-	isCompleted: boolean('is_completed').default(false).notNull(),
+	isCompleted: boolean('is_completed').default(false).notNull()
 });
 
 export type Todo = InferSelectModel<typeof todos>;

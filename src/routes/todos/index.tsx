@@ -19,5 +19,5 @@ const TodosRoute = () => {
 export const Route = createFileRoute(`${ROUTES.TODOS.INDEX}/`)({
 	component: TodosRoute,
 	loader: () => getTodos(),
-	errorComponent: ErrorComponent,
+	errorComponent: ErrorComponent
 });

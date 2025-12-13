@@ -13,7 +13,7 @@ export const getTodo = createServerFn({ method: 'GET' })
 	.handler(async ({ data: { id } }): Promise<Todo> => {
 		try {
 			const todo = await db.query.todos.findFirst({
-				where: eq(todos.id, id),
+				where: eq(todos.id, id)
 			});
 			if (!todo) throw notFound();
 
@@ -28,7 +28,7 @@ export const getTodo = createServerFn({ method: 'GET' })
 export const getTodos = createServerFn({ method: 'GET' }).handler(async (): Promise<Todo[]> => {
 	try {
 		const todosList = await db.query.todos.findMany({
-			orderBy: [desc(todos.createdAt)],
+			orderBy: [desc(todos.createdAt)]
 		});
 		return todosList;
 	} catch (err) {

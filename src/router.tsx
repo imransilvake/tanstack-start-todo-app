@@ -9,11 +9,11 @@ export function getRouter() {
 		context: { queryClient },
 		defaultPreload: 'intent',
 		defaultErrorComponent: () => ErrorComponent,
-		defaultNotFoundComponent: () => <>Not Found</>,
+		defaultNotFoundComponent: () => <>Not Found</>
 	});
 	setupRouterSsrQueryIntegration({
 		router,
-		queryClient,
+		queryClient
 	});
 
 	return router;

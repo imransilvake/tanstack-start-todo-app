@@ -42,7 +42,7 @@ const TodosList = ({ todos }: TodosListProps) => {
 						next.delete(todo.id);
 						return next;
 					});
-				},
+				}
 			});
 		});
 	};

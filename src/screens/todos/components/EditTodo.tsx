@@ -19,8 +19,8 @@ const EditTodo = ({ todo }: EditTodoProps) => {
 				onSuccess: () => {
 					router.invalidate();
 					onBack();
-				},
-			},
+				}
+			}
 		);
 	};
 

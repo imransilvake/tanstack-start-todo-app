@@ -12,5 +12,5 @@ export const Route = createFileRoute(`${ROUTES.TODOS.EDIT}/`)({
 	loader: ({ params }) => {
 		const validatedParams = routeParamsSchema.parse({ id: params.id });
 		return getTodo({ data: { id: validatedParams.id } });
-	},
+	}
 });

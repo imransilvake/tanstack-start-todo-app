@@ -16,5 +16,5 @@ const HomeRoute = () => {
 };
 
 export const Route = createFileRoute(ROUTES.HOME)({
-	component: HomeRoute,
+	component: HomeRoute
 });

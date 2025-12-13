@@ -11,8 +11,8 @@ export const getTodosPaginated = createServerFn({ method: 'GET' })
 	.inputValidator(
 		z.object({
 			page: z.number().int().min(0, 'Page must be 0 or greater'),
-			limit: z.number().int().min(1).max(100).optional(),
-		}),
+			limit: z.number().int().min(1).max(100).optional()
+		})
 	)
 	.handler(async ({ data }): Promise<PaginatedTodosResponse> => {
 		try {
@@ -32,7 +32,7 @@ export const getTodosPaginated = createServerFn({ method: 'GET' })
 			const todosList = await db.query.todos.findMany({
 				orderBy: [desc(todos.createdAt)],
 				limit: limit + 1,
-				offset,
+				offset
 			});
 			const hasMore = todosList.length > limit;
 			const items: Todo[] = hasMore ? todosList.slice(0, limit) : todosList;
@@ -40,7 +40,7 @@ export const getTodosPaginated = createServerFn({ method: 'GET' })
 			return {
 				items,
 				nextPage: hasMore ? page + 1 : undefined,
-				hasMore,
+				hasMore
 			};
 		} catch (err) {
 			console.error('Failed to fetch todos:', err);

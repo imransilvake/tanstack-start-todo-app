@@ -14,7 +14,7 @@ const TodosInfiniteScrollList = () => {
 		queryKey: ['todos'],
 		queryFn: ({ pageParam = 0 }) => getTodosPaginated({ data: { page: pageParam } }),
 		getNextPageParam: (lastPage) => lastPage.nextPage,
-		initialPageParam: 0,
+		initialPageParam: 0
 	});
 
 	useEffect(() => {
@@ -24,7 +24,7 @@ const TodosInfiniteScrollList = () => {
 					fetchNextPage();
 				}
 			},
-			{ threshold: 0.1, rootMargin: '100px' },
+			{ threshold: 0.1, rootMargin: '100px' }
 		);
 
 		const currentTarget = observerTarget.current;

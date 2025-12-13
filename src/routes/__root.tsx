@@ -40,5 +40,5 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 	loader: () => getThemeServerFn(),
 	shellComponent: RootDocument,
 	notFoundComponent: NotFound,
-	errorComponent: ErrorComponent,
+	errorComponent: ErrorComponent
 });

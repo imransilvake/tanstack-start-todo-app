@@ -15,7 +15,7 @@ const AddTodo = () => {
 			onSuccess: () => {
 				router.invalidate();
 				onBack();
-			},
+			}
 		});
 	};
 

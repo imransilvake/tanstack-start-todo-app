@@ -4,6 +4,6 @@ export const ROUTES = {
 		INDEX: '/todos',
 		INFINITE_SCROLL: '/todos-infinite-scroll',
 		NEW: '/todos/new',
-		EDIT: '/todos/$id/edit',
-	},
+		EDIT: '/todos/$id/edit'
+	}
 } as const;

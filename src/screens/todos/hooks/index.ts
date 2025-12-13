@@ -16,8 +16,8 @@ export const useToggleTodoMutation = () => {
 					...old,
 					pages: old.pages.map((page) => ({
 						...page,
-						items: page.items.map((item) => (item.id === todoId ? { ...item, isCompleted: !item.isCompleted } : item)),
-					})),
+						items: page.items.map((item) => (item.id === todoId ? { ...item, isCompleted: !item.isCompleted } : item))
+					}))
 				};
 			});
 			return { previousTodos };
@@ -30,7 +30,7 @@ export const useToggleTodoMutation = () => {
 		},
 		onSettled: () => {
 			queryClient.invalidateQueries({ queryKey: ['todos'] });
-		},
+		}
 	});
 };
 
@@ -44,7 +44,7 @@ export const useCreateTodoMutation = () => {
 		},
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: ['todos'] });
-		},
+		}
 	});
 };
 
@@ -62,8 +62,8 @@ export const useUpdateTodoMutation = () => {
 					...old,
 					pages: old.pages.map((page) => ({
 						...page,
-						items: page.items.map((item) => (item.id === id ? { ...item, title } : item)),
-					})),
+						items: page.items.map((item) => (item.id === id ? { ...item, title } : item))
+					}))
 				};
 			});
 			return { previousTodos };
@@ -76,6 +76,6 @@ export const useUpdateTodoMutation = () => {
 		},
 		onSettled: () => {
 			queryClient.invalidateQueries({ queryKey: ['todos'] });
-		},
+		}
 	});
 };

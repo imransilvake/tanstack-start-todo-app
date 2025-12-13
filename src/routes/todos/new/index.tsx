@@ -7,5 +7,5 @@ const NewTodoRoute = () => {
 };
 
 export const Route = createFileRoute(`${ROUTES.TODOS.NEW}/`)({
-	component: NewTodoRoute,
+	component: NewTodoRoute
 });
