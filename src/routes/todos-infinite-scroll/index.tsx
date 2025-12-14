@@ -16,9 +16,11 @@ const TodosInfiniteScrollRoute = () => {
 export const Route = createFileRoute(`${ROUTES.TODOS.INFINITE_SCROLL}/`)({
 	component: TodosInfiniteScrollRoute,
 	loader: async ({ context }) => {
-		await context.queryClient.prefetchQuery({
-			queryKey: ['todos', { page: 0 }],
-			queryFn: () => getTodosPaginated({ data: { page: 0 } })
+		await context.queryClient.prefetchInfiniteQuery({
+			queryKey: ['todos'],
+			queryFn: ({ pageParam = 0 }) => getTodosPaginated({ data: { page: pageParam } }),
+			initialPageParam: 0,
+			staleTime: 0,
 		});
 		return null;
 	},
