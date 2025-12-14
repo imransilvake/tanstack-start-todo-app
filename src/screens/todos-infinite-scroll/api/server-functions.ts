@@ -10,7 +10,7 @@ import { PAGE_SIZE, TODO_ERROR_MESSAGES } from '@/lib/constants';
 export const getTodosPaginated = createServerFn({ method: 'GET' })
 	.inputValidator(
 		z.object({
-			page: z.number().int().min(0, 'Page must be 0 or greater'),
+			page: z.number().int().min(0, { error: 'Page must be 0 or greater' }),
 			limit: z.number().int().min(1).max(100).optional()
 		})
 	)

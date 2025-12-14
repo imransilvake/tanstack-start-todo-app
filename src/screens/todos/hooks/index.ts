@@ -28,8 +28,8 @@ export const useToggleTodoMutation = () => {
 			}
 			console.error('Failed to toggle todo:', err);
 		},
-		onSettled: () => {
-			queryClient.invalidateQueries({ queryKey: ['todos'] });
+		onSettled: async () => {
+			await queryClient.invalidateQueries({ queryKey: ['todos'], refetchType: 'all' });
 		}
 	});
 };
@@ -39,11 +39,35 @@ export const useCreateTodoMutation = () => {
 
 	return useMutation({
 		mutationFn: (title: string) => createTodo({ data: { title } }),
-		onError: (err) => {
+		onMutate: async (title) => {
+			await queryClient.cancelQueries({ queryKey: ['todos'] });
+			const previousTodos = queryClient.getQueryData<InfiniteTodosData>(['todos']);
+
+			const optimisticTodo = {
+				id: -Date.now(),
+				title,
+				isCompleted: false,
+				createdAt: new Date()
+			};
+
+			queryClient.setQueryData<InfiniteTodosData>(['todos'], (old) => {
+				if (!old) return old;
+				return {
+					...old,
+					pages: old.pages.map((page, index) => (index === 0 ? { ...page, items: [optimisticTodo, ...page.items] } : page))
+				};
+			});
+
+			return { previousTodos };
+		},
+		onError: (err, _, context) => {
+			if (context?.previousTodos) {
+				queryClient.setQueryData<InfiniteTodosData>(['todos'], context.previousTodos);
+			}
 			console.error('Failed to create todo:', err);
 		},
-		onSuccess: () => {
-			queryClient.invalidateQueries({ queryKey: ['todos'] });
+		onSettled: async () => {
+			await queryClient.invalidateQueries({ queryKey: ['todos'], refetchType: 'all' });
 		}
 	});
 };
@@ -74,8 +98,8 @@ export const useUpdateTodoMutation = () => {
 			}
 			console.error('Failed to update todo:', err);
 		},
-		onSettled: () => {
-			queryClient.invalidateQueries({ queryKey: ['todos'] });
+		onSettled: async () => {
+			await queryClient.invalidateQueries({ queryKey: ['todos'], refetchType: 'all' });
 		}
 	});
 };

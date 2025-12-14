@@ -26,8 +26,7 @@ const TodoForm = ({ initialTitle, onSubmit, submitButtonText, submittingButtonTe
 				await onSubmit(validatedData.title);
 			} catch (err) {
 				if (err instanceof z.ZodError) {
-					const firstError = err.errors[0];
-					setError(firstError.message);
+					setError(err.issues[0].message);
 				} else {
 					setError(err instanceof Error ? err.message : ERROR_MESSAGES.GENERIC.SUBMIT_FAILED);
 				}
