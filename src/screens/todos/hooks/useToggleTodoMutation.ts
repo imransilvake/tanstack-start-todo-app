@@ -8,9 +8,9 @@ export const useToggleTodoMutation = () => {
 	return useMutation({
 		mutationFn: (todoId: number) => toggleTodo({ data: { id: todoId } }),
 		onMutate: async (todoId) => {
-			await queryClient.cancelQueries({ queryKey: ['todos'] });
-			const previousTodos = queryClient.getQueryData<InfiniteTodosData>(['todos']);
-			queryClient.setQueryData<InfiniteTodosData>(['todos'], (old) => {
+			await queryClient.cancelQueries({ queryKey: ['todos', 'infinite'] });
+			const previousTodos = queryClient.getQueryData<InfiniteTodosData>(['todos', 'infinite']);
+			queryClient.setQueryData<InfiniteTodosData>(['todos', 'infinite'], (old) => {
 				if (!old) return old;
 				return {
 					...old,
@@ -24,12 +24,12 @@ export const useToggleTodoMutation = () => {
 		},
 		onError: (err, _, context) => {
 			if (context?.previousTodos) {
-				queryClient.setQueryData<InfiniteTodosData>(['todos'], context.previousTodos);
+				queryClient.setQueryData<InfiniteTodosData>(['todos', 'infinite'], context.previousTodos);
 			}
 			console.error('Failed to toggle todo:', err);
 		},
 		onSettled: async () => {
-			await queryClient.invalidateQueries({ queryKey: ['todos'], refetchType: 'all' });
+			await queryClient.invalidateQueries({ queryKey: ['todos', 'infinite'] });
 		}
 	});
 };

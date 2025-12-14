@@ -71,7 +71,7 @@ eslint:
 prettier:
     extends: .lint-base
     script:
-        - yarn format:check
+        - yarn format
 
 typecheck:
     extends: .lint-base

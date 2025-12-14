@@ -1,4 +1,5 @@
 import { CatchBoundary, ErrorComponent, createFileRoute } from '@tanstack/react-router';
+import type { PaginatedTodosResponse } from '@/screens/todos-infinite-scroll/api';
 import { TodosInfiniteScrollList } from '@/screens/todos-infinite-scroll/components';
 import { getTodosPaginated } from '@/screens/todos-infinite-scroll/api';
 import { ROUTES } from '@/lib';
@@ -17,8 +18,9 @@ export const Route = createFileRoute(`${ROUTES.TODOS.INFINITE_SCROLL}/`)({
 	component: TodosInfiniteScrollRoute,
 	loader: async ({ context }) => {
 		await context.queryClient.prefetchInfiniteQuery({
-			queryKey: ['todos'],
+			queryKey: ['todos', 'infinite'],
 			queryFn: ({ pageParam = 0 }) => getTodosPaginated({ data: { page: pageParam } }),
+			getNextPageParam: (lastPage: PaginatedTodosResponse) => lastPage.nextPage,
 			initialPageParam: 0
 		});
 		return null;
