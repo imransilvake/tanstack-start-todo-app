@@ -13,7 +13,7 @@
 		"lint:fix": "eslint . --fix",
 		"format": "prettier --check .",
 		"format:fix": "prettier --write .",
-		"format:scan": "yarn format:fix && yarn lint:fix && yarn tsc --noEmit",
+		"scan": "yarn format:fix && yarn lint:fix && yarn tsc --noEmit",
 		"db:generate": "drizzle-kit generate",
 		"db:migrate": "drizzle-kit migrate",
 		"db:push": "drizzle-kit push",
