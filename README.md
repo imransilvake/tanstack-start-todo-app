@@ -41,3 +41,30 @@ import { todoSchema } from '@/screens/todos/lib';
 // ❌ Avoid deep imports
 import { todoSchema } from '@/screens/todos/lib/validation';
 ```
+
+### Import Conventions
+
+Use **path aliases (`@/`)** for all imports, except for **same-folder siblings** which use relative (`./`).
+
+| Import Target  | Style         | Example                                                   |
+| -------------- | ------------- | --------------------------------------------------------- |
+| Same folder    | Relative `./` | `import TodoListItem from './TodoListItem';`              |
+| Parent folder  | Alias `@/`    | `import { createTodo } from '@/screens/todos/api';`       |
+| Other features | Alias `@/`    | `import { TodosList } from '@/screens/todos/components';` |
+| Shared code    | Alias `@/`    | `import { ROUTES } from '@/lib';`                         |
+
+```ts
+// ✅ Correct - same folder sibling
+import TodoListItem from './TodoListItem';
+
+// ✅ Correct - anything outside current folder uses alias
+import { useToggleTodoMutation } from '@/screens/todos/hooks';
+import { Button } from '@/components/atoms/button';
+import { ROUTES } from '@/lib';
+
+// ❌ Avoid - parent-relative imports
+import { createTodo } from '../api';
+import type { Todo } from '../../types';
+```
+
+**Rule:** Only use `./` for files in the same directory. Use `@/` for everything else — including `../` parent paths.
