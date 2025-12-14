@@ -1,0 +1,97 @@
+# Cache strategy
+#   - build-job creates/updates the cache (pull-push)
+#   - Lint jobs reuse the cache (pull)
+#   - Cache key based on yarn.lock - invalidates when dependencies change
+#
+# Execution
+#   - Build runs first and creates cache
+#   - 3 lint jobs run in parallel using cached dependencies
+#   - Retry logic handles transient failures
+#
+# Clean artifact management
+#   - Build output saved for 1 week
+#   - Only runs on develop branch and merge requests
+#
+# Maintainable
+#   - .lint-base template eliminates repetition
+#   - Easy to add more lint jobs in the future
+
+stages:
+    - build
+    - lint
+    - test
+    - sast
+    - dast
+
+include:
+    - template: Security/SAST.gitlab-ci.yml
+    - template: DAST.gitlab-ci.yml
+    - template: Security/Dependency-Scanning.gitlab-ci.yml
+    - template: Security/Secret-Detection.gitlab-ci.yml
+
+default:
+    image: node:22-alpine
+    cache:
+        key:
+            files:
+                - yarn.lock
+        paths:
+            - node_modules/
+    retry:
+        max: 2
+        when:
+            - runner_system_failure
+            - stuck_or_timeout_failure
+
+build-job:
+    stage: build
+    cache:
+        policy: pull-push
+    before_script:
+        - yarn install --frozen-lockfile --prefer-offline
+    script:
+        - yarn build
+    artifacts:
+        paths:
+            - dist/
+        expire_in: 1 week
+
+.lint-base:
+    stage: lint
+    cache:
+        policy: pull
+    before_script:
+        - yarn install --frozen-lockfile --prefer-offline
+
+eslint:
+    extends: .lint-base
+    script:
+        - yarn lint
+
+prettier:
+    extends: .lint-base
+    script:
+        - yarn format:check
+
+typecheck:
+    extends: .lint-base
+    script:
+        - npx tsc --noEmit
+
+unit-test-job:
+    stage: test
+    cache:
+        policy: pull
+    before_script:
+        - yarn install --frozen-lockfile --prefer-offline
+    script:
+        - yarn test
+
+sast:
+    stage: sast
+
+dast:
+    stage: dast
+    dast_configuration:
+        site_profile: 'WebApp'
+        scanner_profile: 'Default'

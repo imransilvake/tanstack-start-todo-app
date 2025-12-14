@@ -1,5 +1,12 @@
+const mapFilenames = (filenames) => filenames.map((f) => `"${path.relative(process.cwd(), f)}"`).join(' ');
+const buildEslintCommand = (filenames) => `eslint --fix ${mapFilenames(filenames)}`;
+const buildPrettierCommand = (filenames) => `prettier --write ${mapFilenames(filenames)}`;
+
 export default {
-	'*.{js,jsx,ts,tsx}': ['eslint --fix', 'prettier --write'],
-	'*.{json,md,yml,yaml,css,scss}': ['prettier --write'],
-	'*.{ts,tsx}': [() => 'tsc --noEmit']
+	'*.{ts,tsx}': () => 'tsc --noEmit',
+	'*.{js,jsx,ts,tsx}': [buildEslintCommand, buildPrettierCommand],
+	'*.{json,md}': [buildPrettierCommand],
+	task: async (files) => {
+		console.log('Staged JS files:', files);
+	}
 };
