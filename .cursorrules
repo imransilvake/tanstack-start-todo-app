@@ -1,0 +1,213 @@
+# TanStack Start Todos - Cursor Rules
+
+## Project Overview
+
+Full-stack todo application built with TanStack Start, demonstrating SSR, server functions, and modern React patterns.
+
+## Tech Stack
+
+- **Framework:** TanStack Start (React 19, SSR)
+- **Routing:** TanStack Router (file-based)
+- **Data Fetching:** TanStack Query v5
+- **Database:** PostgreSQL with Drizzle ORM
+- **Validation:** Zod v4
+- **Styling:** Tailwind CSS v4
+- **Components:** Radix UI primitives
+- **Icons:** Lucide React
+- **Build:** Vite 7
+
+## Directory Structure
+
+```
+src/
+├── lib/                  # App-wide utilities, constants, helpers
+├── components/
+│   ├── atoms/            # Reusable UI primitives (Button, Table, etc.)
+│   └── layout/           # Layout components (Header, NotFound)
+├── db/                   # Database schema and connection
+├── theme/                # Theme provider and utilities
+├── screens/              # Feature modules
+│   └── [feature]/
+│       ├── api/          # Server functions
+│       ├── components/   # Feature-specific components
+│       ├── hooks/        # Feature-specific hooks
+│       ├── lib/          # Feature-specific utilities
+│       └── types/        # Feature-specific types
+└── routes/               # TanStack Router file-based routes
+```
+
+## Import Conventions
+
+### Path Aliases
+- Use `@/` alias for all imports except same-folder siblings
+- Same-folder siblings use relative `./`
+
+```typescript
+// ✅ Correct
+import TodoListItem from './TodoListItem';
+import { Button } from '@/components/atoms/Button';
+import { useToggleTodoMutation } from '@/screens/todos/hooks/useToggleTodoMutation';
+import { ROUTES } from '@/lib/routes';
+
+// ❌ Avoid parent-relative imports
+import { createTodo } from '../api/server-functions';
+import type { Todo } from '../../types';
+```
+
+### No Barrel Files
+Avoid `index.ts` re-exports. Import directly from source files.
+
+```typescript
+// ✅ Direct imports
+import { Button } from '@/components/atoms/Button';
+import { todoSchema } from '@/screens/todos/lib/validation';
+
+// ❌ Barrel imports
+import { Button, Badge } from '@/components/atoms';
+```
+
+## Code Patterns
+
+### Server Functions
+- Located in `screens/[feature]/api/server-functions.ts`
+- Use Zod for input validation with `.inputValidator()`
+- Handle errors with try/catch, re-throw known errors
+- Use centralized error messages from `@/lib/constants`
+
+```typescript
+export const getTodo = createServerFn({ method: 'GET' })
+  .inputValidator(z.object({ id: z.number() }))
+  .handler(async ({ data: { id } }): Promise<Todo> => {
+    try {
+      const todo = await db.query.todos.findFirst({ where: eq(todos.id, id) });
+      if (!todo) throw notFound();
+      return todo;
+    } catch (err) {
+      if (isNotFound(err)) throw err;
+      if (err instanceof Error) throw err;
+      throw new Error(TODO_ERROR_MESSAGES.FETCH_FAILED);
+    }
+  });
+```
+
+### Query Keys
+Use centralized query key factory from `@/lib/query-keys`:
+
+```typescript
+import { todoKeys } from '@/lib/query-keys';
+
+// Usage
+queryKey: todoKeys.infinite()
+queryKey: todoKeys.detail(id)
+```
+
+### Mutations with Optimistic Updates
+- Cancel in-flight queries before optimistic update
+- Store previous data for rollback
+- Rollback on error
+- Invalidate on settled
+
+```typescript
+export const useToggleTodoMutation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (todoId: number) => toggleTodo({ data: { id: todoId } }),
+    onMutate: async (todoId) => {
+      await queryClient.cancelQueries({ queryKey: todoKeys.infinite() });
+      const previousTodos = queryClient.getQueryData(todoKeys.infinite());
+      // ... optimistic update
+      return { previousTodos };
+    },
+    onError: (err, _, context) => {
+      if (context?.previousTodos) {
+        queryClient.setQueryData(todoKeys.infinite(), context.previousTodos);
+      }
+    },
+    onSettled: async () => {
+      await queryClient.invalidateQueries({ queryKey: todoKeys.infinite() });
+    }
+  });
+};
+```
+
+### Route Loaders
+- Prefetch data in loaders for SSR
+- Use `errorComponent` for error states
+
+```typescript
+export const Route = createFileRoute('/todos/')({
+  component: TodosRoute,
+  loader: () => getTodos(),
+  errorComponent: ErrorComponent
+});
+```
+
+### Component Types
+- Define interfaces in `types/index.ts` within the feature
+- Import with `type` keyword
+
+```typescript
+import type { TodoListItemProps } from '@/screens/todos/types';
+```
+
+## TypeScript Rules
+
+- Strict mode enabled
+- No `any` type
+- Use `array` syntax for arrays (not `Array<T>`)
+- Use `type` imports for type-only imports
+- Infer types from Drizzle schema: `type Todo = InferSelectModel<typeof todos>`
+
+## File Naming Conventions
+
+| File Type | Case | Example |
+| --------- | ---- | ------- |
+| React components | PascalCase | `TodoListItem.tsx`, `Button.tsx` |
+| Hooks | camelCase with `use` prefix | `useToggleTodoMutation.ts` |
+| Utilities | kebab-case or camelCase | `query-keys.ts`, `utils.ts` |
+| Constants | kebab-case or camelCase | `constants.ts` |
+| Types (standalone) | kebab-case | `index.ts` in `types/` folder |
+| Test files | Match source + suffix | `Button.test.tsx`, `utils.spec.ts` |
+
+**Rule:** If it renders JSX → PascalCase. If it's a utility/config → lowercase or kebab-case.
+
+## Component Conventions
+
+- Use functional components with hooks
+- Props interfaces named `[Component]Props`
+- Use `useMemo` for expensive computations
+- Prefer named exports for utilities, default exports for components
+- Use `cn()` utility from `@/lib/utils` for conditional classes
+
+## Styling
+
+- Tailwind CSS v4 with CSS variables
+- Dark mode via class strategy (`dark:` prefix)
+- Use `class-variance-authority` for component variants
+- Radix UI for accessible primitives
+
+## Error Handling
+
+- Validate at boundaries (server functions, form submission)
+- Don't over-validate mid-component when types guarantee correctness
+- Show user-facing error messages, not technical errors
+- Include retry mechanisms for recoverable errors
+
+## Testing
+
+- Vitest for unit tests
+- Testing Library for component tests
+- Coverage thresholds: 50% lines, 50% functions, 40% branches
+- Test files: `*.test.ts`, `*.spec.tsx`
+
+## Don't
+
+- Don't use `any` type
+- Don't create barrel files (index.ts re-exports)
+- Don't use parent-relative imports (`../`)
+- Don't put business logic in components
+- Don't use inline styles
+- Don't add redundant runtime type checks when TypeScript guarantees types
+- Don't use `Array<T>` syntax (use `T[]`)
+

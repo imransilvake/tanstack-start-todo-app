@@ -8,17 +8,20 @@ A full-stack todo application built with TanStack Start, TanStack Query, and Dri
 
 ```
 src/
-├── lib/              # Shared utilities (app-wide)
-├── components/       # UI components (atoms and shared) (app-wide)
-├── types/            # Shared types
-├── screens/          # Feature modules
-│   └── todos/
-│       ├── api/     		# Server functions
-│       ├── components/ 	# Feature-specific components
-│       ├── hooks/    		# Feature-specific hooks
-│       ├── lib/      		# Feature-specific utilities
-│       └── types/    		# Feature-specific types
-└── routes/           # TanStack Router file-based routes
+├── lib/                  # App-wide utilities, constants, helpers
+├── components/
+│   ├── atoms/            # Reusable UI primitives (Button, Table, etc.)
+│   └── layout/           # Layout components (Header, NotFound)
+├── db/                   # Database schema and connection
+├── theme/                # Theme provider and utilities
+├── screens/              # Feature modules
+│   └── [feature]/
+│       ├── api/          # Server functions
+│       ├── components/   # Feature-specific components
+│       ├── hooks/        # Feature-specific hooks
+│       ├── lib/          # Feature-specific utilities
+│       └── types/        # Feature-specific types
+└── routes/               # TanStack Router file-based routes
 ```
 
 ### Feature `lib/` vs Global `lib/`
@@ -76,6 +79,41 @@ import type { Todo } from '../../types';
 
 **Rule:** Only use `./` for files in the same directory. Use `@/` for everything else — including `../` parent paths.
 
+### File Naming Conventions
+
+| File Type          | Case                        | Example                            |
+| ------------------ | --------------------------- | ---------------------------------- |
+| React components   | PascalCase                  | `TodoListItem.tsx`, `Button.tsx`   |
+| Hooks              | camelCase with `use` prefix | `useToggleTodoMutation.ts`         |
+| Utilities          | kebab-case or camelCase     | `query-keys.ts`, `utils.ts`        |
+| Constants          | kebab-case or camelCase     | `constants.ts`                     |
+| Types (standalone) | kebab-case                  | `index.ts` in `types/` folder      |
+| Test files         | Match source + suffix       | `Button.test.tsx`, `utils.spec.ts` |
+
+```
+src/
+├── components/
+│   └── atoms/
+│       ├── Button.tsx        ✅ PascalCase (component)
+│       ├── Table.tsx         ✅ PascalCase (component)
+│       └── Checkbox.tsx      ✅ PascalCase (component)
+├── lib/
+│   ├── constants.ts          ✅ lowercase (utility)
+│   ├── utils.ts              ✅ lowercase (utility)
+│   ├── query-keys.ts         ✅ kebab-case (utility)
+│   └── validation.ts         ✅ lowercase (utility)
+└── screens/todos/
+    ├── components/
+    │   ├── TodosList.tsx     ✅ PascalCase (component)
+    │   └── TodoListItem.tsx  ✅ PascalCase (component)
+    ├── hooks/
+    │   └── useToggleTodoMutation.ts  ✅ camelCase with use prefix
+    └── api/
+        └── server-functions.ts       ✅ kebab-case (utility)
+```
+
+**Rule:** If it renders JSX → PascalCase. If it's a utility/config → lowercase or kebab-case.
+
 ## Testing & Code Coverage
 
 ### Running Tests
@@ -126,3 +164,13 @@ Excluded from coverage:
 - Test files (`*.test.ts`, `*.spec.tsx`)
 - Barrel exports (`index.ts`)
 - Route files (`src/routes/**`)
+
+## Don't
+
+- Don't use `any` type
+- Don't create barrel files (index.ts re-exports)
+- Don't use parent-relative imports (`../`)
+- Don't put business logic in components
+- Don't use inline styles
+- Don't add redundant runtime type checks when TypeScript guarantees types
+- Don't use `Array<T>` syntax (use `T[]`)
