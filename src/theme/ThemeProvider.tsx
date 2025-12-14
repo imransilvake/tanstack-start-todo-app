@@ -2,7 +2,7 @@ import { useRouter } from '@tanstack/react-router';
 import { createContext, use } from 'react';
 import { setThemeServerFn } from './utils';
 import type { ThemeContextVal, ThemeProviderProps } from './types';
-import type { T as Theme } from './utils';
+import type { Theme } from './utils';
 
 const ThemeContext = createContext<ThemeContextVal | null>(null);
 

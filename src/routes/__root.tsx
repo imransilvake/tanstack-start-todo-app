@@ -6,11 +6,12 @@ import type { QueryClient } from '@tanstack/react-query';
 import type { RootDocumentProps } from '@/types';
 import { Header, NotFound } from '@/frame';
 
-import { HEAD, queryClient } from '@/lib';
+import { HEAD } from '@/lib';
 import { ThemeProvider, getThemeServerFn } from '@/theme';
 
 const RootDocument = ({ children }: RootDocumentProps) => {
 	const theme = Route.useLoaderData();
+	const { queryClient } = Route.useRouteContext();
 
 	return (
 		<html className={theme} lang="en" suppressHydrationWarning>

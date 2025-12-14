@@ -19,16 +19,6 @@ export const getTodosPaginated = createServerFn({ method: 'GET' })
 			const { page, limit = PAGE_SIZE } = data;
 			const offset = page * limit;
 
-			if (page < 0) {
-				throw new Error('Page must be 0 or greater');
-			}
-			if (limit <= 0 || limit > 100) {
-				throw new Error('Limit must be between 1 and 100');
-			}
-			if (offset < 0) {
-				throw new Error('Invalid offset calculated');
-			}
-
 			const [totalCount] = await db.select({ count: count() }).from(todos);
 			const todosList = await db.query.todos.findMany({
 				orderBy: [desc(todos.createdAt)],

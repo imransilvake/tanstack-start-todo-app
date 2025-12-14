@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start';
 import { desc, eq } from 'drizzle-orm';
-import { notFound } from '@tanstack/react-router';
+import { isNotFound, notFound } from '@tanstack/react-router';
 import { z } from 'zod';
 import type { Todo } from '@/types';
 import { todos } from '@/db/schema';
@@ -19,7 +19,7 @@ export const getTodo = createServerFn({ method: 'GET' })
 
 			return todo;
 		} catch (err) {
-			if (err === notFound()) throw err;
+			if (isNotFound(err)) throw err;
 			if (err instanceof Error) throw err;
 			throw new Error(TODO_ERROR_MESSAGES.FETCH_FAILED);
 		}
@@ -32,6 +32,7 @@ export const getTodos = createServerFn({ method: 'GET' }).handler(async (): Prom
 		});
 		return todosList;
 	} catch (err) {
+		if (isNotFound(err)) throw err;
 		if (err instanceof Error) throw err;
 		throw new Error(TODO_ERROR_MESSAGES.FETCH_ALL_FAILED);
 	}
@@ -48,6 +49,7 @@ export const createTodo = createServerFn({ method: 'POST' })
 
 			return newTodo;
 		} catch (err) {
+			if (isNotFound(err)) throw err;
 			if (err instanceof Error) throw err;
 			throw new Error(TODO_ERROR_MESSAGES.CREATE_FAILED);
 		}
@@ -64,7 +66,7 @@ export const updateTodo = createServerFn({ method: 'POST' })
 
 			return updatedTodo;
 		} catch (err) {
-			if (err === notFound()) throw err;
+			if (isNotFound(err)) throw err;
 			if (err instanceof Error) throw err;
 			throw new Error(TODO_ERROR_MESSAGES.UPDATE_FAILED);
 		}
@@ -81,7 +83,7 @@ export const toggleTodo = createServerFn({ method: 'POST' })
 
 			return updatedTodo;
 		} catch (err) {
-			if (err === notFound()) throw err;
+			if (isNotFound(err)) throw err;
 			if (err instanceof Error) throw err;
 			throw new Error(TODO_ERROR_MESSAGES.TOGGLE_FAILED);
 		}
