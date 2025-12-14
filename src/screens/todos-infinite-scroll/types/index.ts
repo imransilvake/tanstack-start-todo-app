@@ -9,3 +9,10 @@ export interface PaginatedTodosResponse {
 export interface TodosInfiniteScrollListProps {
 	initialData: Todo[];
 }
+
+export interface TodosInfiniteScrollObserverProps {
+	isFetchingNextPage: boolean;
+	hasNextPage: boolean;
+	hasItems: boolean;
+	onLoadMore: () => void;
+}

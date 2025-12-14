@@ -25,4 +25,5 @@ const TodosEmpty = () => {
 		</Empty>
 	);
 };
+
 export default TodosEmpty;

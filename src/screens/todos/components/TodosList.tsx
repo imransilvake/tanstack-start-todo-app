@@ -41,4 +41,5 @@ const TodosList = ({ todos }: TodosListProps) => {
 		</div>
 	);
 };
+
 export default TodosList;

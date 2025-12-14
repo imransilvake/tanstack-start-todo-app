@@ -60,4 +60,5 @@ const TodoForm = ({ initialTitle, onSubmit, submitButtonText, submittingButtonTe
 		</form>
 	);
 };
+
 export default TodoForm;

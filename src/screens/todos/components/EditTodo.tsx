@@ -37,4 +37,5 @@ const EditTodo = ({ todo }: EditTodoProps) => {
 		</div>
 	);
 };
+
 export default EditTodo;

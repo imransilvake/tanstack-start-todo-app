@@ -11,4 +11,5 @@ const config = {
 	bracketSameLine: true,
 	overrides: [{ files: '*.svg', options: { parser: 'html' } }]
 };
+
 export default config;

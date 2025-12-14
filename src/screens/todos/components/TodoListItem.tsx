@@ -28,4 +28,5 @@ const TodoListItem = ({ todo, onToggle }: TodoListItemProps) => {
 		</TableRow>
 	);
 };
+
 export default TodoListItem;

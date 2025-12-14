@@ -23,4 +23,5 @@ const TodosHeader = ({ todos }: { todos: Todo[] }) => {
 		</div>
 	);
 };
+
 export default TodosHeader;
