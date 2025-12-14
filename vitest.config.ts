@@ -12,7 +12,7 @@ export default mergeConfig(
 				provider: 'v8',
 				include: ['src/components/**/*.{ts,tsx}'],
 				exclude: ['src/**/*.{test,spec}.{ts,tsx}', 'src/**/index.ts', 'src/routes/**'],
-				reporter: ['text', 'html', 'json', 'lcov'],
+				reporter: ['text', 'html', 'json', 'cobertura'],
 				reportsDirectory: './coverage',
 				thresholds: {
 					lines: 50,

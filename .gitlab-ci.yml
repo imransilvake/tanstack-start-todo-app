@@ -85,7 +85,16 @@ unit-test-job:
     before_script:
         - yarn install --frozen-lockfile --prefer-offline
     script:
-        - yarn test
+        - yarn test:coverage
+    coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)/'
+    artifacts:
+        when: always
+        paths:
+            - coverage/
+        reports:
+            coverage_report:
+                coverage_format: cobertura
+                path: coverage/cobertura-coverage.xml
 
 sast:
     stage: sast
