@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { AddTodo } from '@/screens';
+import { AddTodo } from '@/screens/todos';
 import { ROUTES } from '@/lib';
 
 const NewTodoRoute = () => {

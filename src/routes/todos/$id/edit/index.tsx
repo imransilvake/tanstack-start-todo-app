@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { EditTodo, getTodo } from '@/screens';
+import { EditTodo, getTodo } from '@/screens/todos';
 import { ROUTES, routeParamsSchema } from '@/lib';
 
 const EditTodoRoute = () => {

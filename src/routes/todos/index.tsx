@@ -1,5 +1,5 @@
 import { CatchBoundary, ErrorComponent, createFileRoute } from '@tanstack/react-router';
-import { TodosEmpty, TodosHeader, TodosList, getTodos } from '@/screens';
+import { TodosEmpty, TodosHeader, TodosList, getTodos } from '@/screens/todos';
 import { ROUTES } from '@/lib';
 
 const TodosRoute = () => {
