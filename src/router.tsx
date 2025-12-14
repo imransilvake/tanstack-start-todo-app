@@ -2,7 +2,7 @@ import { ErrorComponent, createRouter } from '@tanstack/react-router';
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query';
 import { QueryClient } from '@tanstack/react-query';
 import { routeTree } from './routeTree.gen';
-import NotFound from '@/frame/NotFound';
+import NotFound from '@/components/layout/NotFound';
 
 export function getRouter() {
 	const queryClient = new QueryClient({
