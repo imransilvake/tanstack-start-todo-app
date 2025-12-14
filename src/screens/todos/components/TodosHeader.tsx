@@ -3,7 +3,7 @@ import { PlusIcon } from 'lucide-react';
 import type { Todo } from '@/db/schema';
 import type { TodosHeaderProps } from '@/screens/todos-infinite-scroll/types';
 import { ROUTES } from '@/lib/routes';
-import { Badge } from '@/components/atoms/badge';
+import { Badge } from '@/components/atoms/Badge';
 
 const TodosHeader = ({ todos, totalCount }: TodosHeaderProps) => {
 	const completedCount = todos.filter((todo: Todo) => todo.isCompleted).length;
