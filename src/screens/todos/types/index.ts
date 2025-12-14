@@ -13,7 +13,6 @@ export interface EditTodoProps {
 export interface TodoListItemProps {
 	todo: Todo;
 	onToggle: (todo: Todo) => void;
-	isToggling: boolean;
 }
 
 export interface TodoFormProps {

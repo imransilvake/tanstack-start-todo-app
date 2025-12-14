@@ -1,19 +1,22 @@
 import { ErrorComponent, createRouter } from '@tanstack/react-router';
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query';
+import { QueryClient } from '@tanstack/react-query';
 import { routeTree } from './routeTree.gen';
-import { queryClient } from './lib';
 
 export function getRouter() {
+	const queryClient = new QueryClient();
+
 	const router = createRouter({
 		routeTree,
 		context: { queryClient },
 		defaultPreload: 'intent',
 		defaultErrorComponent: () => ErrorComponent,
-		defaultNotFoundComponent: () => <>Not Found</>
+		defaultNotFoundComponent: () => <>Not Found</>,
 	});
+
 	setupRouterSsrQueryIntegration({
 		router,
-		queryClient
+		queryClient,
 	});
 
 	return router;

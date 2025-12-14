@@ -7,14 +7,14 @@ import { TableCell, TableRow } from '@/components/atoms/table';
 import { Button } from '@/components/atoms/button';
 import { Checkbox } from '@/components/atoms/checkbox';
 
-const TodoListItem = ({ todo, onToggle, isToggling }: TodoListItemProps) => {
+const TodoListItem = ({ todo, onToggle }: TodoListItemProps) => {
 	const isCompleted = todo.isCompleted;
 	const ariaLabel = `Mark "${todo.title}" as ${isCompleted ? 'incomplete' : 'complete'}`;
 
 	return (
 		<TableRow key={todo.id}>
 			<TableCell>
-				<Checkbox checked={isCompleted} onCheckedChange={() => onToggle(todo)} disabled={isToggling} aria-label={ariaLabel} />
+				<Checkbox checked={isCompleted} onCheckedChange={() => onToggle(todo)} aria-label={ariaLabel} />
 			</TableCell>
 			<TableCell className={isCompleted ? 'line-through' : ''}>{todo.title}</TableCell>
 			<TableCell>{formatTodoDate(todo.createdAt)}</TableCell>

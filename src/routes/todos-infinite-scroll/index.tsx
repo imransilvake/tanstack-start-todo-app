@@ -19,8 +19,7 @@ export const Route = createFileRoute(`${ROUTES.TODOS.INFINITE_SCROLL}/`)({
 		await context.queryClient.prefetchInfiniteQuery({
 			queryKey: ['todos'],
 			queryFn: ({ pageParam = 0 }) => getTodosPaginated({ data: { page: pageParam } }),
-			initialPageParam: 0,
-			staleTime: 0,
+			initialPageParam: 0
 		});
 		return null;
 	},
