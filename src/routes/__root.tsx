@@ -3,13 +3,13 @@ import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { QueryClientProvider } from '@tanstack/react-query';
 import type { QueryClient } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
+import type { RootDocumentProps } from '@/types';
 import { Header, NotFound } from '@/frame';
 
 import { HEAD, queryClient } from '@/lib';
 import { ThemeProvider, getThemeServerFn } from '@/theme';
 
-const RootDocument = ({ children }: { children: ReactNode }) => {
+const RootDocument = ({ children }: RootDocumentProps) => {
 	const theme = Route.useLoaderData();
 
 	return (
