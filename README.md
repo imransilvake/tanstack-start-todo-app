@@ -30,16 +30,23 @@ src/
 
 **Rule:** If it's used by multiple features → `src/lib/`. If it's feature-specific → `src/screens/[feature]/lib/`.
 
-### Barrel Exports
+### Imports: Avoid Barrel Files
 
-Each directory uses `index.ts` for clean imports:
+Barrel files (`index.ts` that re-export modules) cause performance issues:
+
+- **Circular dependencies** — files importing from their own barrel create cycles
+- **Bundle bloat** — importing one item loads the entire module graph
+- **Slow builds** — Atlassian saw 75% faster builds after removing barrels
+- **Tree-shaking issues** — bundlers struggle to eliminate unused code
 
 ```ts
-// ✅ Clean import
-import { todoSchema } from '@/screens/todos/lib';
-
-// ❌ Avoid deep imports
+// ✅ Direct imports (preferred)
+import { Button } from '@/components/atoms/button';
 import { todoSchema } from '@/screens/todos/lib/validation';
+
+// ❌ Barrel imports (avoid)
+import { Button, Badge } from '@/components/atoms';
+import { todoSchema } from '@/screens/todos/lib';
 ```
 
 ### Import Conventions

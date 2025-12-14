@@ -1,6 +1,9 @@
 import { CatchBoundary, ErrorComponent, createFileRoute } from '@tanstack/react-router';
-import { TodosEmpty, TodosHeader, TodosList, getTodos } from '@/screens/todos';
-import { ROUTES } from '@/lib';
+import { getTodos } from '@/screens/todos/api/server-functions';
+import TodosEmpty from '@/screens/todos/components/TodosEmpty';
+import TodosHeader from '@/screens/todos/components/TodosHeader';
+import TodosList from '@/screens/todos/components/TodosList';
+import { ROUTES } from '@/lib/routes';
 
 const TodosRoute = () => {
 	const todos = Route.useLoaderData();

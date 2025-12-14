@@ -1,5 +1,5 @@
 import type { InfiniteData } from '@tanstack/react-query';
-import type { Todo } from '@/types';
+import type { Todo } from '@/db/schema';
 import type { PaginatedTodosResponse } from '@/screens/todos-infinite-scroll/types';
 
 export interface TodosListProps {

@@ -2,14 +2,15 @@ import { ErrorComponent, HeadContent, Outlet, Scripts, createRootRouteWithContex
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { QueryClientProvider } from '@tanstack/react-query';
+import type { PropsWithChildren } from 'react';
 import type { QueryClient } from '@tanstack/react-query';
-import type { RootDocumentProps } from '@/types';
-import { Header, NotFound } from '@/frame';
+import Header from '@/frame/Header';
+import NotFound from '@/frame/NotFound';
+import { HEAD } from '@/lib/head';
+import { ThemeProvider } from '@/theme/ThemeProvider';
+import { getThemeServerFn } from '@/theme/utils';
 
-import { HEAD } from '@/lib';
-import { ThemeProvider, getThemeServerFn } from '@/theme';
-
-const RootDocument = ({ children }: RootDocumentProps) => {
+const RootDocument = ({ children }: PropsWithChildren) => {
 	const theme = Route.useLoaderData();
 	const { queryClient } = Route.useRouteContext();
 

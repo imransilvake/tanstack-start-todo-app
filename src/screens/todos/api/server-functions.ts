@@ -2,7 +2,7 @@ import { createServerFn } from '@tanstack/react-start';
 import { desc, eq } from 'drizzle-orm';
 import { isNotFound, notFound } from '@tanstack/react-router';
 import { z } from 'zod';
-import type { Todo } from '@/types';
+import type { Todo } from '@/db/schema';
 import { todos } from '@/db/schema';
 import { todoSchema } from '@/screens/todos/lib/validation';
 import { db } from '@/db';

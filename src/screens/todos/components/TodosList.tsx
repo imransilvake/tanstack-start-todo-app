@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import TodoListItem from './TodoListItem';
-import type { Todo } from '@/types';
+import type { Todo } from '@/db/schema';
 import type { TodosListProps } from '@/screens/todos/types';
-import { useToggleTodoMutation } from '@/screens/todos/hooks';
+import { useToggleTodoMutation } from '@/screens/todos/hooks/useToggleTodoMutation';
 import { TODO_ERROR_MESSAGES } from '@/lib/constants';
 import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/components/atoms/table';
 

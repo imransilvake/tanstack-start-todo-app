@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { EditIcon } from 'lucide-react';
 import type { TodoListItemProps } from '@/screens/todos/types';
-import { ROUTES } from '@/lib';
+import { ROUTES } from '@/lib/routes';
 import { formatTodoDate } from '@/lib/date';
 import { TableCell, TableRow } from '@/components/atoms/table';
 import { Button } from '@/components/atoms/button';

@@ -1,9 +1,11 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
 import TodosInfiniteScrollObserver from './TodosInfiniteScrollObserver';
 import type { PaginatedTodosResponse } from '@/screens/todos-infinite-scroll/types';
-import type { Todo } from '@/types';
-import { getTodosPaginated } from '@/screens/todos-infinite-scroll/api';
-import { TodosEmpty, TodosHeader, TodosList } from '@/screens/todos/components';
+import type { Todo } from '@/db/schema';
+import { getTodosPaginated } from '@/screens/todos-infinite-scroll/api/server-functions';
+import TodosEmpty from '@/screens/todos/components/TodosEmpty';
+import TodosHeader from '@/screens/todos/components/TodosHeader';
+import TodosList from '@/screens/todos/components/TodosList';
 
 const TodosInfiniteScrollList = () => {
 	const { data, fetchNextPage, hasNextPage, isFetchingNextPage, status, error } = useInfiniteQuery({

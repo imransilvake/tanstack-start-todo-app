@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from '@tanstack/react-router';
-import { ROUTES } from '@/lib';
+import { ROUTES } from '@/lib/routes';
 
 const HomeRoute = () => {
 	return (

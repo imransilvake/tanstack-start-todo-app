@@ -1,8 +1,8 @@
 import { CatchBoundary, ErrorComponent, createFileRoute } from '@tanstack/react-router';
-import type { PaginatedTodosResponse } from '@/screens/todos-infinite-scroll/api';
-import { TodosInfiniteScrollList } from '@/screens/todos-infinite-scroll/components';
-import { getTodosPaginated } from '@/screens/todos-infinite-scroll/api';
-import { ROUTES } from '@/lib';
+import type { PaginatedTodosResponse } from '@/screens/todos-infinite-scroll/types';
+import TodosInfiniteScrollList from '@/screens/todos-infinite-scroll/components/TodosInfiniteScrollList';
+import { getTodosPaginated } from '@/screens/todos-infinite-scroll/api/server-functions';
+import { ROUTES } from '@/lib/routes';
 
 const TodosInfiniteScrollRoute = () => {
 	return (

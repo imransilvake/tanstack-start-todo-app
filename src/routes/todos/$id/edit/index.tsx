@@ -1,6 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { EditTodo, getTodo } from '@/screens/todos';
-import { ROUTES, routeParamsSchema } from '@/lib';
+import EditTodo from '@/screens/todos/components/EditTodo';
+import { getTodo } from '@/screens/todos/api/server-functions';
+import { ROUTES } from '@/lib/routes';
+import { routeParamsSchema } from '@/lib/validation';
 
 const EditTodoRoute = () => {
 	const todo = Route.useLoaderData();

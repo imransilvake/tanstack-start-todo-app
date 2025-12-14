@@ -1,4 +1,4 @@
-import type { Todo } from '@/types';
+import type { Todo } from '@/db/schema';
 
 export interface PaginatedTodosResponse {
 	items: Todo[];

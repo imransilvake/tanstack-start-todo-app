@@ -1,8 +1,8 @@
 import { Link } from '@tanstack/react-router';
 import { PlusIcon } from 'lucide-react';
-import type { Todo } from '@/types';
-import type { TodosHeaderProps } from '@/screens/todos-infinite-scroll';
-import { ROUTES } from '@/lib';
+import type { Todo } from '@/db/schema';
+import type { TodosHeaderProps } from '@/screens/todos-infinite-scroll/types';
+import { ROUTES } from '@/lib/routes';
 import { Badge } from '@/components/atoms/badge';
 
 const TodosHeader = ({ todos, totalCount }: TodosHeaderProps) => {

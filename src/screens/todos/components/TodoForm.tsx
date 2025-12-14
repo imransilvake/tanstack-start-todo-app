@@ -2,7 +2,7 @@ import { useRef, useState, useTransition } from 'react';
 import { z } from 'zod';
 import type { FormEvent } from 'react';
 import type { TodoFormProps } from '@/screens/todos/types';
-import { todoSchema } from '@/screens/todos/lib';
+import { todoSchema } from '@/screens/todos/lib/validation';
 import { ERROR_MESSAGES } from '@/lib/constants';
 
 const TodoForm = ({ initialTitle, onSubmit, submitButtonText, submittingButtonText }: TodoFormProps) => {

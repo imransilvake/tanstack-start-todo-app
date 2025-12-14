@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { InfiniteTodosData } from '@/screens/todos/types';
-import { updateTodo } from '@/screens/todos/api';
+import { updateTodo } from '@/screens/todos/api/server-functions';
 
 export const useUpdateTodoMutation = () => {
 	const queryClient = useQueryClient();
