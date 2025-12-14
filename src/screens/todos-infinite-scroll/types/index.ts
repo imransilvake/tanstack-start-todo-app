@@ -22,3 +22,8 @@ export interface TodosInfiniteScrollObserverProps {
 	hasItems: boolean;
 	onLoadMore: () => void;
 }
+
+export interface TodosInfiniteScrollErrorProps {
+	message?: string;
+	onRetry: () => void;
+}
