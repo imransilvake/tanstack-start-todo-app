@@ -1,5 +1,5 @@
 import { createServerFn } from '@tanstack/react-start';
-import { desc } from 'drizzle-orm';
+import { count, desc } from 'drizzle-orm';
 import { z } from 'zod';
 import type { PaginatedTodosResponse } from '@/screens/todos-infinite-scroll/types';
 import type { Todo } from '@/types';
@@ -29,6 +29,7 @@ export const getTodosPaginated = createServerFn({ method: 'GET' })
 				throw new Error('Invalid offset calculated');
 			}
 
+			const [totalCount] = await db.select({ count: count() }).from(todos);
 			const todosList = await db.query.todos.findMany({
 				orderBy: [desc(todos.createdAt)],
 				limit: limit + 1,
@@ -39,6 +40,7 @@ export const getTodosPaginated = createServerFn({ method: 'GET' })
 
 			return {
 				items,
+				totalCount: totalCount.count,
 				nextPage: hasMore ? page + 1 : undefined,
 				hasMore
 			};

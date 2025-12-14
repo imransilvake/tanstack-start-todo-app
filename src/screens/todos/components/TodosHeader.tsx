@@ -1,12 +1,12 @@
 import { Link } from '@tanstack/react-router';
 import { PlusIcon } from 'lucide-react';
 import type { Todo } from '@/types';
+import type { TodosHeaderProps } from '@/screens/todos-infinite-scroll';
 import { ROUTES } from '@/lib';
 import { Badge } from '@/components/atoms/badge';
 
-const TodosHeader = ({ todos }: { todos: Todo[] }) => {
-	const completedCount = todos.filter((todo) => todo.isCompleted).length;
-	const totalCount = todos.length;
+const TodosHeader = ({ todos, totalCount }: TodosHeaderProps) => {
+	const completedCount = todos.filter((todo: Todo) => todo.isCompleted).length;
 
 	return (
 		<div className="Todos-Header">

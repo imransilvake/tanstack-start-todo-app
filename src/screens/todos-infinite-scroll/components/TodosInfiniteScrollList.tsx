@@ -20,8 +20,9 @@ const TodosInfiniteScrollList = () => {
 
 	return (
 		<>
+			{status === 'error' && <TodosEmpty />}
 			{allTodos.length === 0 && status === 'success' && <TodosEmpty />}
-			{allTodos.length !== 0 && <TodosHeader todos={allTodos} />}
+			{allTodos.length !== 0 && <TodosHeader todos={allTodos} totalCount={data?.pages[0].totalCount ?? 0} />}
 			{allTodos.length !== 0 && <TodosList todos={allTodos} />}
 			<TodosInfiniteScrollObserver
 				isFetchingNextPage={isFetchingNextPage}

@@ -2,8 +2,14 @@ import type { Todo } from '@/types';
 
 export interface PaginatedTodosResponse {
 	items: Todo[];
+	totalCount: number;
 	nextPage?: number;
 	hasMore: boolean;
+}
+
+export interface TodosHeaderProps {
+	todos: Todo[];
+	totalCount: number;
 }
 
 export interface TodosInfiniteScrollListProps {

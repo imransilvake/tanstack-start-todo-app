@@ -9,7 +9,7 @@ const TodosRoute = () => {
 		<CatchBoundary getResetKey={() => 'reset'} onCatch={(error) => console.error(error)}>
 			<div className="Todos">
 				{todos.length === 0 && <TodosEmpty />}
-				{todos.length !== 0 && <TodosHeader todos={todos} />}
+				{todos.length !== 0 && <TodosHeader todos={todos} totalCount={todos.length} />}
 				{todos.length !== 0 && <TodosList todos={todos} />}
 			</div>
 		</CatchBoundary>
