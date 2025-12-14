@@ -68,3 +68,54 @@ import type { Todo } from '../../types';
 ```
 
 **Rule:** Only use `./` for files in the same directory. Use `@/` for everything else — including `../` parent paths.
+
+## Testing & Code Coverage
+
+### Running Tests
+
+```bash
+# Run tests once
+yarn test
+
+# Run tests in watch mode
+yarn test:watch
+
+# Run tests with coverage report
+yarn test:coverage
+```
+
+### Coverage Reports
+
+After running `yarn test:coverage`, reports are generated in the `./coverage` directory:
+
+| Report    | Location                          | Description                      |
+| --------- | --------------------------------- | -------------------------------- |
+| HTML      | `coverage/index.html`             | Interactive browser-based report |
+| Text      | Terminal output                   | Quick summary in console         |
+| JSON      | `coverage/coverage-final.json`    | Machine-readable coverage data   |
+| Cobertura | `coverage/cobertura-coverage.xml` | CI/CD integration (GitLab, etc.) |
+
+### Coverage Thresholds
+
+The project enforces minimum coverage thresholds:
+
+| Metric     | Threshold |
+| ---------- | --------- |
+| Lines      | 50%       |
+| Functions  | 50%       |
+| Branches   | 40%       |
+| Statements | 50%       |
+
+Tests will fail if coverage drops below these thresholds.
+
+### Coverage Scope
+
+Coverage is collected for:
+
+- `src/components/**/*.{ts,tsx}`
+
+Excluded from coverage:
+
+- Test files (`*.test.ts`, `*.spec.tsx`)
+- Barrel exports (`index.ts`)
+- Route files (`src/routes/**`)
