@@ -1287,51 +1287,6 @@
   resolved "https://registry.yarnpkg.com/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.53.3.tgz#38ae84f4c04226c1d56a3b17296ef1e0460ecdfe"
   integrity sha512-UhTd8u31dXadv0MopwGgNOBpUVROFKWVQgAg5N1ESyCz8AuBcMqm4AuTjrwgQKGDfoFuz02EuMRHQIw/frmYKQ==
 
-"@solid-primitives/event-listener@^2.4.3":
-  version "2.4.3"
-  resolved "https://registry.npmjs.org/@solid-primitives/event-listener/-/event-listener-2.4.3.tgz"
-  integrity sha512-h4VqkYFv6Gf+L7SQj+Y6puigL/5DIi7x5q07VZET7AWcS+9/G3WfIE9WheniHWJs51OEkRB43w6lDys5YeFceg==
-  dependencies:
-    "@solid-primitives/utils" "^6.3.2"
-
-"@solid-primitives/keyboard@^1.3.3":
-  version "1.3.3"
-  resolved "https://registry.npmjs.org/@solid-primitives/keyboard/-/keyboard-1.3.3.tgz"
-  integrity sha512-9dQHTTgLBqyAI7aavtO+HnpTVJgWQA1ghBSrmLtMu1SMxLPDuLfuNr+Tk5udb4AL4Ojg7h9JrKOGEEDqsJXWJA==
-  dependencies:
-    "@solid-primitives/event-listener" "^2.4.3"
-    "@solid-primitives/rootless" "^1.5.2"
-    "@solid-primitives/utils" "^6.3.2"
-
-"@solid-primitives/resize-observer@^2.1.3":
-  version "2.1.3"
-  resolved "https://registry.npmjs.org/@solid-primitives/resize-observer/-/resize-observer-2.1.3.tgz"
-  integrity sha512-zBLje5E06TgOg93S7rGPldmhDnouNGhvfZVKOp+oG2XU8snA+GoCSSCz1M+jpNAg5Ek2EakU5UVQqL152WmdXQ==
-  dependencies:
-    "@solid-primitives/event-listener" "^2.4.3"
-    "@solid-primitives/rootless" "^1.5.2"
-    "@solid-primitives/static-store" "^0.1.2"
-    "@solid-primitives/utils" "^6.3.2"
-
-"@solid-primitives/rootless@^1.5.2":
-  version "1.5.2"
-  resolved "https://registry.npmjs.org/@solid-primitives/rootless/-/rootless-1.5.2.tgz"
-  integrity sha512-9HULb0QAzL2r47CCad0M+NKFtQ+LrGGNHZfteX/ThdGvKIg2o2GYhBooZubTCd/RTu2l2+Nw4s+dEfiDGvdrrQ==
-  dependencies:
-    "@solid-primitives/utils" "^6.3.2"
-
-"@solid-primitives/static-store@^0.1.2":
-  version "0.1.2"
-  resolved "https://registry.npmjs.org/@solid-primitives/static-store/-/static-store-0.1.2.tgz"
-  integrity sha512-ReK+5O38lJ7fT+L6mUFvUr6igFwHBESZF+2Ug842s7fvlVeBdIVEdTCErygff6w7uR6+jrr7J8jQo+cYrEq4Iw==
-  dependencies:
-    "@solid-primitives/utils" "^6.3.2"
-
-"@solid-primitives/utils@^6.3.2":
-  version "6.3.2"
-  resolved "https://registry.npmjs.org/@solid-primitives/utils/-/utils-6.3.2.tgz"
-  integrity sha512-hZ/M/qr25QOCcwDPOHtGjxTD8w2mNyVAYvcfgwzBHq2RwNqHNdDNsMZYap20+ruRwW4A3Cdkczyoz0TSxLCAPQ==
-
 "@stylistic/eslint-plugin@^5.4.0":
   version "5.6.1"
   resolved "https://registry.npmjs.org/@stylistic/eslint-plugin/-/eslint-plugin-5.6.1.tgz"
@@ -1451,13 +1406,6 @@
     "@tailwindcss/oxide" "4.1.17"
     tailwindcss "4.1.17"
 
-"@tanstack/devtools-client@0.0.3":
-  version "0.0.3"
-  resolved "https://registry.npmjs.org/@tanstack/devtools-client/-/devtools-client-0.0.3.tgz"
-  integrity sha512-kl0r6N5iIL3t9gGDRAv55VRM3UIyMKVH83esRGq7xBjYsRLe/BeCIN2HqrlJkObUXQMKhy7i8ejuGOn+bDqDBw==
-  dependencies:
-    "@tanstack/devtools-event-client" "^0.3.3"
-
 "@tanstack/devtools-client@0.0.4":
   version "0.0.4"
   resolved "https://registry.npmjs.org/@tanstack/devtools-client/-/devtools-client-0.0.4.tgz"
@@ -1472,19 +1420,10 @@
   dependencies:
     ws "^8.18.3"
 
-"@tanstack/devtools-event-client@^0.3.3", "@tanstack/devtools-event-client@^0.3.4":
+"@tanstack/devtools-event-client@^0.3.4":
   version "0.3.5"
   resolved "https://registry.npmjs.org/@tanstack/devtools-event-client/-/devtools-event-client-0.3.5.tgz"
   integrity sha512-RL1f5ZlfZMpghrCIdzl6mLOFLTuhqmPNblZgBaeKfdtk5rfbjykurv+VfYydOFXj0vxVIoA2d/zT7xfD7Ph8fw==
-
-"@tanstack/devtools-ui@0.4.4":
-  version "0.4.4"
-  resolved "https://registry.npmjs.org/@tanstack/devtools-ui/-/devtools-ui-0.4.4.tgz"
-  integrity sha512-5xHXFyX3nom0UaNfiOM92o6ziaHjGo3mcSGe2HD5Xs8dWRZNpdZ0Smd0B9ddEhy0oB+gXyMzZgUJb9DmrZV0Mg==
-  dependencies:
-    clsx "^2.1.1"
-    goober "^2.1.16"
-    solid-js "^1.9.9"
 
 "@tanstack/devtools-vite@^0.3.11":
   version "0.3.11"
@@ -1501,21 +1440,6 @@
     chalk "^5.6.2"
     launch-editor "^2.11.1"
     picomatch "^4.0.3"
-
-"@tanstack/devtools@0.7.0":
-  version "0.7.0"
-  resolved "https://registry.npmjs.org/@tanstack/devtools/-/devtools-0.7.0.tgz"
-  integrity sha512-AlAoCqJhWLg9GBEaoV1g/j+X/WA1aJSWOsekxeuZpYeS2hdVuKAjj04KQLUMJhtLfNl2s2E+TCj7ZRtWyY3U4w==
-  dependencies:
-    "@solid-primitives/event-listener" "^2.4.3"
-    "@solid-primitives/keyboard" "^1.3.3"
-    "@solid-primitives/resize-observer" "^2.1.3"
-    "@tanstack/devtools-client" "0.0.3"
-    "@tanstack/devtools-event-bus" "0.3.3"
-    "@tanstack/devtools-ui" "0.4.4"
-    clsx "^2.1.1"
-    goober "^2.1.16"
-    solid-js "^1.9.9"
 
 "@tanstack/directive-functions-plugin@1.139.0":
   version "1.139.0"
@@ -1558,13 +1482,6 @@
   version "5.91.1"
   resolved "https://registry.yarnpkg.com/@tanstack/query-devtools/-/query-devtools-5.91.1.tgz#0b0e3b94861f3a584560af3047a536bf7fea06f1"
   integrity sha512-l8bxjk6BMsCaVQH6NzQEE/bEgFy1hAs5qbgXl0xhzezlaQbPk6Mgz9BqEg2vTLPOHD8N4k+w/gdgCbEzecGyNg==
-
-"@tanstack/react-devtools@^0.7.0":
-  version "0.7.11"
-  resolved "https://registry.npmjs.org/@tanstack/react-devtools/-/react-devtools-0.7.11.tgz"
-  integrity sha512-a2Lmz8x+JoDrsU6f7uKRcyyY+k8mA/n5mb9h7XJ3Fz/y3+sPV9t7vAW1s5lyNkQyyDt6V1Oim99faLthoJSxMw==
-  dependencies:
-    "@tanstack/devtools" "0.7.0"
 
 "@tanstack/react-query-devtools@^5.90.0":
   version "5.91.1"
@@ -2660,7 +2577,7 @@ cssstyle@^5.3.3:
     "@csstools/css-syntax-patches-for-csstree" "^1.0.14"
     css-tree "^3.1.0"
 
-csstype@^3.1.0, csstype@^3.2.2:
+csstype@^3.2.2:
   version "3.2.3"
   resolved "https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz"
   integrity sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==
@@ -4335,20 +4252,10 @@ seroval-plugins@^1.4.0:
   resolved "https://registry.npmjs.org/seroval-plugins/-/seroval-plugins-1.4.0.tgz"
   integrity sha512-zir1aWzoiax6pbBVjoYVd0O1QQXgIL3eVGBMsBsNmM8Ukq90yGaWlfx0AB9dTS8GPqrOrbXn79vmItCUP9U3BQ==
 
-seroval-plugins@~1.3.0:
-  version "1.3.3"
-  resolved "https://registry.npmjs.org/seroval-plugins/-/seroval-plugins-1.3.3.tgz"
-  integrity sha512-16OL3NnUBw8JG1jBLUoZJsLnQq0n5Ua6aHalhJK4fMQkz1lqR7Osz1sA30trBtd9VUDc2NgkuRCn8+/pBwqZ+w==
-
 seroval@^1.4.0:
   version "1.4.0"
   resolved "https://registry.npmjs.org/seroval/-/seroval-1.4.0.tgz"
   integrity sha512-BdrNXdzlofomLTiRnwJTSEAaGKyHHZkbMXIywOh7zlzp4uZnXErEwl9XZ+N1hJSNpeTtNxWvVwN0wUzAIQ4Hpg==
-
-seroval@~1.3.0:
-  version "1.3.2"
-  resolved "https://registry.npmjs.org/seroval/-/seroval-1.3.2.tgz"
-  integrity sha512-RbcPH1n5cfwKrru7v7+zrZvjLurgHhGyso3HTyGtRivGWgYjbOmGuivCQaORNELjNONoK35nj28EoWul9sb1zQ==
 
 shebang-command@^2.0.0:
   version "2.0.0"
@@ -4392,15 +4299,6 @@ slice-ansi@^7.1.0:
   dependencies:
     ansi-styles "^6.2.1"
     is-fullwidth-code-point "^5.0.0"
-
-solid-js@^1.9.9:
-  version "1.9.10"
-  resolved "https://registry.npmjs.org/solid-js/-/solid-js-1.9.10.tgz"
-  integrity sha512-Coz956cos/EPDlhs6+jsdTxKuJDPT7B5SVIWgABwROyxjY7Xbr8wkzD68Et+NxnV7DLJ3nJdAC2r9InuV/4Jew==
-  dependencies:
-    csstype "^3.1.0"
-    seroval "~1.3.0"
-    seroval-plugins "~1.3.0"
 
 source-map-js@^1.0.1, source-map-js@^1.2.1:
   version "1.2.1"
