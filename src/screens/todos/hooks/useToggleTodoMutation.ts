@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { InfiniteTodosData } from '@/screens/todos/types';
 import { toggleTodo } from '@/screens/todos/api/server-functions';
+import { todoKeys } from '@/lib/query-keys';
 
 export const useToggleTodoMutation = () => {
 	const queryClient = useQueryClient();
@@ -8,9 +9,9 @@ export const useToggleTodoMutation = () => {
 	return useMutation({
 		mutationFn: (todoId: number) => toggleTodo({ data: { id: todoId } }),
 		onMutate: async (todoId) => {
-			await queryClient.cancelQueries({ queryKey: ['todos', 'infinite'] });
-			const previousTodos = queryClient.getQueryData<InfiniteTodosData>(['todos', 'infinite']);
-			queryClient.setQueryData<InfiniteTodosData>(['todos', 'infinite'], (old) => {
+			await queryClient.cancelQueries({ queryKey: todoKeys.infinite() });
+			const previousTodos = queryClient.getQueryData<InfiniteTodosData>(todoKeys.infinite());
+			queryClient.setQueryData<InfiniteTodosData>(todoKeys.infinite(), (old) => {
 				if (!old) return old;
 				return {
 					...old,
@@ -24,12 +25,12 @@ export const useToggleTodoMutation = () => {
 		},
 		onError: (err, _, context) => {
 			if (context?.previousTodos) {
-				queryClient.setQueryData<InfiniteTodosData>(['todos', 'infinite'], context.previousTodos);
+				queryClient.setQueryData<InfiniteTodosData>(todoKeys.infinite(), context.previousTodos);
 			}
 			console.error('Failed to toggle todo:', err);
 		},
 		onSettled: async () => {
-			await queryClient.invalidateQueries({ queryKey: ['todos', 'infinite'] });
+			await queryClient.invalidateQueries({ queryKey: todoKeys.infinite() });
 		}
 	});
 };
