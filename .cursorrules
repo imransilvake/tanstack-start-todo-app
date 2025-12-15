@@ -23,6 +23,7 @@ src/
 ├── components/
 │   ├── atoms/            # Reusable UI primitives (Button, Table, etc.)
 │   └── layout/           # Layout components (Header, NotFound)
+├── i18n/                 # Internationalization (i18next config, translations)
 ├── theme/                # Theme provider and utilities
 ├── screens/              # Feature modules
 │   └── [feature]/
