@@ -11,6 +11,7 @@ Frontend application built with TanStack Start, demonstrating SSR and modern Rea
 - **Styling:** Tailwind CSS v4
 - **Components:** Radix UI primitives
 - **Icons:** Lucide React
+- **Date Handling:** Day.js
 - **Build:** Vite 7
 
 ## Prerequisites
@@ -51,7 +52,7 @@ The app will be available at [http://localhost:3000](http://localhost:3000).
 ```
 src/
 ├── config/               # App-wide configuration (constants, routes, query keys, validation)
-├── utils/                # App-wide utility functions (date formatting, head generation, helpers)
+├── utils/                # App-wide utility functions (dayjs date utilities, head generation, helpers)
 ├── components/
 │   ├── atoms/            # Reusable UI primitives (Button, Table, etc.)
 │   └── layout/           # Layout components (Header, NotFound)

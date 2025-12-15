@@ -16,7 +16,7 @@ export const useCreateTodoMutation = () => {
 				id: -Date.now(),
 				title,
 				isCompleted: false,
-				createdAt: new Date()
+				createdAt: new Date().toISOString()
 			};
 
 			queryClient.setQueryData<IInfiniteTodosData>(todoKeys.infinite(), (old) => {
