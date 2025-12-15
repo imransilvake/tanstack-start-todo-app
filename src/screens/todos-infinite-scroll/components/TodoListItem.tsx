@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { EditIcon } from 'lucide-react';
-import type { ITodoListItemProps } from '@/screens/todos/types';
+import type { ITodoListItemProps } from '@/screens/todos-infinite-scroll/types';
 import { ROUTES } from '@/lib/routes';
 import { formatTodoDate } from '@/lib/date';
 import { TableCell, TableRow } from '@/components/atoms/Table';

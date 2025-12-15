@@ -1,8 +1,8 @@
 import { Link, useRouter } from '@tanstack/react-router';
 import { ArrowLeftIcon } from 'lucide-react';
 import TodoForm from './TodoForm';
-import type { IEditTodoProps } from '@/screens/todos/types';
-import { useUpdateTodoMutation } from '@/screens/todos/hooks/useUpdateTodoMutation';
+import type { IEditTodoProps } from '@/screens/todos-infinite-scroll/types';
+import { useUpdateTodoMutation } from '@/screens/todos-infinite-scroll/hooks/useUpdateTodoMutation';
 import { ROUTES } from '@/lib/routes';
 
 const EditTodo = ({ todo }: IEditTodoProps) => {

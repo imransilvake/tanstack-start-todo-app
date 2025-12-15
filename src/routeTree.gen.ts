@@ -10,19 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as TodosIndexRouteImport } from './routes/todos/index'
 import { Route as TodosInfiniteScrollIndexRouteImport } from './routes/todos-infinite-scroll/index'
-import { Route as TodosNewIndexRouteImport } from './routes/todos/new/index'
-import { Route as TodosIdEditIndexRouteImport } from './routes/todos/$id/edit/index'
+import { Route as TodosInfiniteScrollNewIndexRouteImport } from './routes/todos-infinite-scroll/new/index'
+import { Route as TodosInfiniteScrollIdEditIndexRouteImport } from './routes/todos-infinite-scroll/$id/edit/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TodosIndexRoute = TodosIndexRouteImport.update({
-  id: '/todos/',
-  path: '/todos/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TodosInfiniteScrollIndexRoute =
@@ -31,69 +25,64 @@ const TodosInfiniteScrollIndexRoute =
     path: '/todos-infinite-scroll/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const TodosNewIndexRoute = TodosNewIndexRouteImport.update({
-  id: '/todos/new/',
-  path: '/todos/new/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TodosIdEditIndexRoute = TodosIdEditIndexRouteImport.update({
-  id: '/todos/$id/edit/',
-  path: '/todos/$id/edit/',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const TodosInfiniteScrollNewIndexRoute =
+  TodosInfiniteScrollNewIndexRouteImport.update({
+    id: '/todos-infinite-scroll/new/',
+    path: '/todos-infinite-scroll/new/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TodosInfiniteScrollIdEditIndexRoute =
+  TodosInfiniteScrollIdEditIndexRouteImport.update({
+    id: '/todos-infinite-scroll/$id/edit/',
+    path: '/todos-infinite-scroll/$id/edit/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/todos-infinite-scroll': typeof TodosInfiniteScrollIndexRoute
-  '/todos': typeof TodosIndexRoute
-  '/todos/new': typeof TodosNewIndexRoute
-  '/todos/$id/edit': typeof TodosIdEditIndexRoute
+  '/todos-infinite-scroll/new': typeof TodosInfiniteScrollNewIndexRoute
+  '/todos-infinite-scroll/$id/edit': typeof TodosInfiniteScrollIdEditIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/todos-infinite-scroll': typeof TodosInfiniteScrollIndexRoute
-  '/todos': typeof TodosIndexRoute
-  '/todos/new': typeof TodosNewIndexRoute
-  '/todos/$id/edit': typeof TodosIdEditIndexRoute
+  '/todos-infinite-scroll/new': typeof TodosInfiniteScrollNewIndexRoute
+  '/todos-infinite-scroll/$id/edit': typeof TodosInfiniteScrollIdEditIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/todos-infinite-scroll/': typeof TodosInfiniteScrollIndexRoute
-  '/todos/': typeof TodosIndexRoute
-  '/todos/new/': typeof TodosNewIndexRoute
-  '/todos/$id/edit/': typeof TodosIdEditIndexRoute
+  '/todos-infinite-scroll/new/': typeof TodosInfiniteScrollNewIndexRoute
+  '/todos-infinite-scroll/$id/edit/': typeof TodosInfiniteScrollIdEditIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/todos-infinite-scroll'
-    | '/todos'
-    | '/todos/new'
-    | '/todos/$id/edit'
+    | '/todos-infinite-scroll/new'
+    | '/todos-infinite-scroll/$id/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/todos-infinite-scroll'
-    | '/todos'
-    | '/todos/new'
-    | '/todos/$id/edit'
+    | '/todos-infinite-scroll/new'
+    | '/todos-infinite-scroll/$id/edit'
   id:
     | '__root__'
     | '/'
     | '/todos-infinite-scroll/'
-    | '/todos/'
-    | '/todos/new/'
-    | '/todos/$id/edit/'
+    | '/todos-infinite-scroll/new/'
+    | '/todos-infinite-scroll/$id/edit/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   TodosInfiniteScrollIndexRoute: typeof TodosInfiniteScrollIndexRoute
-  TodosIndexRoute: typeof TodosIndexRoute
-  TodosNewIndexRoute: typeof TodosNewIndexRoute
-  TodosIdEditIndexRoute: typeof TodosIdEditIndexRoute
+  TodosInfiniteScrollNewIndexRoute: typeof TodosInfiniteScrollNewIndexRoute
+  TodosInfiniteScrollIdEditIndexRoute: typeof TodosInfiniteScrollIdEditIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -105,13 +94,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/todos/': {
-      id: '/todos/'
-      path: '/todos'
-      fullPath: '/todos'
-      preLoaderRoute: typeof TodosIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/todos-infinite-scroll/': {
       id: '/todos-infinite-scroll/'
       path: '/todos-infinite-scroll'
@@ -119,18 +101,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TodosInfiniteScrollIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/todos/new/': {
-      id: '/todos/new/'
-      path: '/todos/new'
-      fullPath: '/todos/new'
-      preLoaderRoute: typeof TodosNewIndexRouteImport
+    '/todos-infinite-scroll/new/': {
+      id: '/todos-infinite-scroll/new/'
+      path: '/todos-infinite-scroll/new'
+      fullPath: '/todos-infinite-scroll/new'
+      preLoaderRoute: typeof TodosInfiniteScrollNewIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/todos/$id/edit/': {
-      id: '/todos/$id/edit/'
-      path: '/todos/$id/edit'
-      fullPath: '/todos/$id/edit'
-      preLoaderRoute: typeof TodosIdEditIndexRouteImport
+    '/todos-infinite-scroll/$id/edit/': {
+      id: '/todos-infinite-scroll/$id/edit/'
+      path: '/todos-infinite-scroll/$id/edit'
+      fullPath: '/todos-infinite-scroll/$id/edit'
+      preLoaderRoute: typeof TodosInfiniteScrollIdEditIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -139,9 +121,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   TodosInfiniteScrollIndexRoute: TodosInfiniteScrollIndexRoute,
-  TodosIndexRoute: TodosIndexRoute,
-  TodosNewIndexRoute: TodosNewIndexRoute,
-  TodosIdEditIndexRoute: TodosIdEditIndexRoute,
+  TodosInfiniteScrollNewIndexRoute: TodosInfiniteScrollNewIndexRoute,
+  TodosInfiniteScrollIdEditIndexRoute: TodosInfiniteScrollIdEditIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

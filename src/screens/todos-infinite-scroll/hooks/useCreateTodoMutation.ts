@@ -1,33 +1,39 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type { IInfiniteTodosData } from '@/screens/todos/types';
-import { toggleTodo } from '@/screens/todos/api/server-functions';
+import type { IInfiniteTodosData } from '@/screens/todos-infinite-scroll/types';
+import { createTodo } from '@/screens/todos-infinite-scroll/api/server-functions';
 import { todoKeys } from '@/lib/query-keys';
 
-export const useToggleTodoMutation = () => {
+export const useCreateTodoMutation = () => {
 	const queryClient = useQueryClient();
 
 	return useMutation({
-		mutationFn: (todoId: number) => toggleTodo({ data: { id: todoId } }),
-		onMutate: async (todoId) => {
+		mutationFn: (title: string) => createTodo({ data: { title } }),
+		onMutate: async (title) => {
 			await queryClient.cancelQueries({ queryKey: todoKeys.infinite() });
 			const previousTodos = queryClient.getQueryData<IInfiniteTodosData>(todoKeys.infinite());
+
+			const optimisticTodo = {
+				id: -Date.now(),
+				title,
+				isCompleted: false,
+				createdAt: new Date()
+			};
+
 			queryClient.setQueryData<IInfiniteTodosData>(todoKeys.infinite(), (old) => {
 				if (!old) return old;
 				return {
 					...old,
-					pages: old.pages.map((page) => ({
-						...page,
-						items: page.items.map((item) => (item.id === todoId ? { ...item, isCompleted: !item.isCompleted } : item))
-					}))
+					pages: old.pages.map((page, index) => (index === 0 ? { ...page, items: [optimisticTodo, ...page.items] } : page))
 				};
 			});
+
 			return { previousTodos };
 		},
 		onError: (err, _, context) => {
 			if (context?.previousTodos) {
 				queryClient.setQueryData<IInfiniteTodosData>(todoKeys.infinite(), context.previousTodos);
 			}
-			console.error('Failed to toggle todo:', err);
+			console.error('Failed to create todo:', err);
 		},
 		onSettled: async () => {
 			await queryClient.invalidateQueries({ queryKey: todoKeys.infinite() });

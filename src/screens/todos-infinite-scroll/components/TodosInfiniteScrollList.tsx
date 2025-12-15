@@ -2,11 +2,11 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import TodosInfiniteScrollObserver from './TodosInfiniteScrollObserver';
 import TodosInfiniteScrollError from './TodosInfiniteScrollError';
+import TodosEmpty from './TodosEmpty';
+import TodosHeader from './TodosHeader';
+import TodosList from './TodosList';
 import type { ITodo } from '@/db/schema';
 import { getTodosPaginated } from '@/screens/todos-infinite-scroll/api/server-functions';
-import TodosEmpty from '@/screens/todos/components/TodosEmpty';
-import TodosHeader from '@/screens/todos/components/TodosHeader';
-import TodosList from '@/screens/todos/components/TodosList';
 import { todoKeys } from '@/lib/query-keys';
 
 const TodosInfiniteScrollList = () => {
