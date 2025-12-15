@@ -137,11 +137,20 @@ export const Route = createFileRoute('/todos/')({
 ```
 
 ### Component Types
-- Define interfaces in `types/index.ts` within the feature
+- **All types must be in `types/` folders** (not standalone type files)
+- Global types go in `src/types/index.ts`
+- Feature types go in `src/screens/[feature]/types/index.ts`
+- Module types go in their module's `types/index.ts` (e.g., `src/theme/types/index.ts`)
 - Import with `type` keyword
 
 ```typescript
-import type { TodoListItemProps } from '@/screens/todos/types';
+// ✅ Correct - Types in types folder
+import type { ITodoListItemProps } from '@/screens/todos/types/index';
+import type { IRouterContext } from '@/types/index';
+import type { ITheme } from '@/theme/utils';
+
+// ❌ Avoid - Standalone type files outside types folder
+import type { Todo } from '@/screens/todos/types.ts';
 ```
 
 ## TypeScript Rules
@@ -167,10 +176,36 @@ import type { TodoListItemProps } from '@/screens/todos/types';
 ## Component Conventions
 
 - Use functional components with hooks
-- Props interfaces named `[Component]Props`
+- **Always use arrow functions** for components, hooks, and utilities (enforced by ESLint)
+- Props interfaces named `I[Component]Props`
 - Use `useMemo` for expensive computations
 - Prefer named exports for utilities, default exports for components
 - Use `cn()` utility from `@/lib/utils` for conditional classes
+
+### Arrow Function Examples
+
+```typescript
+// ✅ Correct - Arrow function for components
+const TodoListItem = ({ todo, onToggle }: ITodoListItemProps) => (
+  <div>{todo.title}</div>
+);
+
+// ✅ Correct - Arrow function for hooks
+export const useToggleTodoMutation = () => {
+  const queryClient = useQueryClient();
+  return useMutation({ /* ... */ });
+};
+
+// ✅ Correct - Arrow function for utilities
+export const formatTodoDate = (date: Date | string): string => {
+  return new Date(date).toLocaleDateString();
+};
+
+// ❌ Avoid - Regular function declarations
+function TodoListItem({ todo }) {
+  return <div>{todo.title}</div>;
+}
+```
 
 ## Styling
 
@@ -198,3 +233,5 @@ import type { TodoListItemProps } from '@/screens/todos/types';
 - Don't put business logic in components
 - Don't use inline styles
 - Don't add redundant runtime type checks when TypeScript guarantees types
+- Don't use regular `function` declarations — always use arrow functions
+- Don't put type files outside of `types/` folders
