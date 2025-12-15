@@ -11,10 +11,17 @@ const _localeValidator = z.union([z.literal('en'), z.literal('de')]);
 
 export type ILocale = z.infer<typeof _localeValidator>;
 export const locales: ILocale[] = ['en', 'de'];
+const FALLBACK_LOCALE: ILocale = 'en';
+
+const validateLocale = (value?: string): ILocale => {
+	const result = _localeValidator.safeParse(value);
+	if (result.success) return result.data;
+	return FALLBACK_LOCALE;
+};
 
 export const getLocaleCookie = createIsomorphicFn()
-	.server(() => getCookie(KEY) as ILocale | undefined)
-	.client(() => Cookies.get(KEY) as ILocale | undefined);
+	.server(() => validateLocale(getCookie(KEY)))
+	.client(() => validateLocale(Cookies.get(KEY)));
 
 export const setLocaleCookie = createIsomorphicFn()
 	.server((locale: ILocale) => setCookie(KEY, locale))
