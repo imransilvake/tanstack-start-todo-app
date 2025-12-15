@@ -2,7 +2,7 @@ import { ErrorComponent, createRouter } from '@tanstack/react-router';
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query';
 import { QueryClient } from '@tanstack/react-query';
 import { routeTree } from './routeTree.gen';
-import type { IRouterContext } from './types';
+import type { IRouterContext } from '@/types/index';
 import { I18nInitialize } from '@/i18n/init';
 import NotFound from '@/components/layout/NotFound';
 

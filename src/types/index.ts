@@ -1,4 +1,4 @@
-import type { getRouter } from './router';
+import type { getRouter } from '@/router';
 import type { QueryClient } from '@tanstack/react-query';
 import type { i18n } from 'i18next';
 

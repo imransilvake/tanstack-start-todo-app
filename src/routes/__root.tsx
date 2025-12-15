@@ -4,7 +4,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { I18nextProvider } from 'react-i18next';
 import type { PropsWithChildren } from 'react';
-import type { IRouterContext } from '@/types';
+import type { IRouterContext } from '@/types/index';
 import Header from '@/components/layout/Header';
 import NotFound from '@/components/layout/NotFound';
 import { ThemeProvider } from '@/theme/ThemeProvider';

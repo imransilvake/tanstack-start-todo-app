@@ -1,4 +1,4 @@
-import type { defaultNS, resources } from './resources';
+import type { defaultNS, resources } from '@/i18n/resources';
 
 export type IResources = typeof resources;
 

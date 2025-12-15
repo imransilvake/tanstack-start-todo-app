@@ -1,4 +1,4 @@
-import { Monitor, Moon, Sun } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 import { Button } from '@/components/atoms/Button';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -9,27 +9,8 @@ const ThemeToggle = () => {
 		setTheme(theme === 'light' ? 'dark' : 'light');
 	};
 
-	const getIcon = () => {
-		switch (theme) {
-			case 'light':
-				return <Sun className="size-4" />;
-			case 'dark':
-				return <Moon className="size-4" />;
-			default:
-				return <Monitor className="size-4" />;
-		}
-	};
-
-	const getLabel = () => {
-		switch (theme) {
-			case 'light':
-				return 'Light mode';
-			case 'dark':
-				return 'Dark mode';
-			default:
-				return 'Toggle theme';
-		}
-	};
+	const getIcon = () => (theme === 'light' ? <Sun className="size-4" /> : <Moon className="size-4" />);
+	const getLabel = () => (theme === 'light' ? 'Light mode' : 'Dark mode');
 
 	return (
 		<Button variant="ghost" size="icon" onClick={cycleTheme} aria-label={getLabel()} title={getLabel()}>
