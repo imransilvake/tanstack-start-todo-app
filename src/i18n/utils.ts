@@ -4,7 +4,7 @@ import Cookies from 'js-cookie';
 import * as z from 'zod';
 import i18n, { createInstance } from 'i18next';
 import type { LanguageDetectorModule } from 'i18next';
-import { KEYS } from '@/lib/constants';
+import { KEYS } from '@/config/constants';
 
 const KEY = KEYS.LOCALE;
 const _localeValidator = z.union([z.literal('en'), z.literal('de')]);

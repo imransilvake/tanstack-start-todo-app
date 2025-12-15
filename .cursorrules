@@ -19,7 +19,8 @@ Frontend application built with TanStack Start, demonstrating SSR and modern Rea
 
 ```
 src/
-├── lib/                  # App-wide utilities, constants, helpers
+├── config/               # App-wide configuration (constants, routes, query keys, validation)
+├── utils/                # App-wide utility functions (date formatting, head generation, helpers)
 ├── components/
 │   ├── atoms/            # Reusable UI primitives (Button, Table, etc.)
 │   └── layout/           # Layout components (Header, NotFound)
@@ -27,21 +28,23 @@ src/
 ├── theme/                # Theme provider and utilities
 ├── screens/              # Feature modules
 │   └── [feature]/
+│       ├── api/          # Feature-specific server functions
 │       ├── components/   # Feature-specific components
 │       ├── hooks/        # Feature-specific hooks
-│       ├── lib/          # Feature-specific utilities
+│       ├── utils/        # Feature-specific utilities
 │       └── types/        # Feature-specific types
 └── routes/               # TanStack Router file-based routes
 ```
 
-### Feature `lib/` vs Global `lib/`
+### Feature `utils/` vs Global `config/` and `utils/`
 
-| Location                     | Purpose                                  | Example                                     |
+| Location                      | Purpose                                  | Example                                     |
 | ---------------------------- | ---------------------------------------- | ------------------------------------------- |
-| `src/lib/`                   | App-wide utilities, constants, helpers   | `constants.ts`, `utils.ts`, `validation.ts` |
-| `src/screens/[feature]/lib/` | Feature-scoped logic, validation schemas | `todos/lib/validation.ts`                   |
+| `src/config/`                | App-wide configuration, constants        | `constants.ts`, `routes.ts`, `query-keys.ts` |
+| `src/utils/`                 | App-wide utility functions                | `helpers.ts`, `date.ts`, `head.ts`          |
+| `src/screens/[feature]/utils/` | Feature-scoped logic, validation schemas | `todos/utils/validation.ts`                   |
 
-**Rule:** If it's used by multiple features → `src/lib/`. If it's feature-specific → `src/screens/[feature]/lib/`.
+**Rule:** If it's used by multiple features → `src/config/` (for config) or `src/utils/` (for utilities). If it's feature-specific → `src/screens/[feature]/utils/`.
 
 ## Import Conventions
 
@@ -54,10 +57,10 @@ src/
 import TodoListItem from './TodoListItem';
 import { Button } from '@/components/atoms/Button';
 import { useToggleTodoMutation } from '@/screens/todos/hooks/useToggleTodoMutation';
-import { ROUTES } from '@/lib/routes';
+import { ROUTES } from '@/config/routes';
 
 // ❌ Avoid parent-relative imports
-import { someUtil } from '../lib/utils';
+import { someUtil } from '../utils/helpers';
 import type { Todo } from '../../types';
 ```
 
@@ -75,7 +78,7 @@ Barrel files (`index.ts` that re-export modules) cause performance issues:
 ```typescript
 // ✅ Direct imports
 import { Button } from '@/components/atoms/Button';
-import { todoSchema } from '@/screens/todos/lib/validation';
+import { todoSchema } from '@/screens/todos/utils/validation';
 
 // ❌ Barrel imports
 import { Button, Badge } from '@/components/atoms';
@@ -84,10 +87,10 @@ import { Button, Badge } from '@/components/atoms';
 ## Code Patterns
 
 ### Query Keys
-Use centralized query key factory from `@/lib/query-keys`:
+Use centralized query key factory from `@/config/query-keys`:
 
 ```typescript
-import { todoKeys } from '@/lib/query-keys';
+import { todoKeys } from '@/config/query-keys';
 
 // Usage
 queryKey: todoKeys.infinite()
@@ -165,13 +168,14 @@ import type { Todo } from '@/screens/todos/types.ts';
 | File Type | Case | Example |
 | --------- | ---- | ------- |
 | React components | PascalCase | `TodoListItem.tsx`, `Button.tsx` |
+| Atoms components | PascalCase | `Badge.tsx`, `Button.tsx`, `Table.tsx` |
 | Hooks | camelCase with `use` prefix | `useToggleTodoMutation.ts` |
-| Utilities | kebab-case or camelCase | `query-keys.ts`, `utils.ts` |
+| Utilities | kebab-case | `date.ts`, `array.ts`, `query-keys.ts` |
 | Constants | kebab-case or camelCase | `constants.ts` |
 | Types (standalone) | kebab-case | `index.ts` in `types/` folder |
 | Test files | Match source + suffix | `Button.test.tsx`, `utils.spec.ts` |
 
-**Rule:** If it renders JSX → PascalCase. If it's a utility/config → lowercase or kebab-case.
+**Rule:** If it renders JSX → PascalCase. If it's a utility/config → lowercase or kebab-case. **All atoms components must use PascalCase for both file names and component names.**
 
 ## Component Conventions
 
@@ -180,7 +184,7 @@ import type { Todo } from '@/screens/todos/types.ts';
 - Props interfaces named `I[Component]Props`
 - Use `useMemo` for expensive computations
 - Prefer named exports for utilities, default exports for components
-- Use `cn()` utility from `@/lib/utils` for conditional classes
+- Use `cn()` utility from `@/utils/helpers` for conditional classes
 
 ### Arrow Function Examples
 

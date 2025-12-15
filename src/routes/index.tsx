@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from '@tanstack/react-router';
-import { ROUTES } from '@/lib/routes';
+import { ROUTES } from '@/config/routes';
 
 const HomeRoute = () => (
 	<div className="container mx-auto max-w-2xl p-8">

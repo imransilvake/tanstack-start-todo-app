@@ -24,23 +24,9 @@ export default [
 	{ ignores: ['eslint.config.js', 'prettier.config.js', 'commitlint.config.js', '.lintstagedrc.js'] },
 
 	{
-		files: ['**/*.{js,jsx,ts,tsx}'],
-		plugins: {
-			'@typescript-eslint': tseslint,
-			'barrel-files': barrelFiles
-		},
-		rules: {
-			'@typescript-eslint/array-type': ['error', { default: 'array' }],
-			'barrel-files/avoid-re-export-all': ['error'],
-			'arrow-body-style': ['error', 'as-needed'],
-			'no-console': ['warn', { allow: ['info', 'warn', 'error'] }],
-			'no-nested-ternary': 'error'
-		}
-	},
-
-	{
 		files: ['**/*.ts', '**/*.tsx'],
 		rules: {
+			'@typescript-eslint/array-type': ['error', { default: 'array' }],
 			'@typescript-eslint/no-shadow': 'error',
 			'@typescript-eslint/no-unused-expressions': ['error', { allowShortCircuit: true }],
 			'@typescript-eslint/no-unused-vars': [
@@ -72,8 +58,7 @@ export default [
 		files: ['**/*.tsx', '**/*.jsx'],
 		plugins: {
 			react,
-			'react-hooks': reactHooks,
-			'unused-imports': unusedImports
+			'react-hooks': reactHooks
 		},
 		settings: {
 			react: { version: 'detect' }
@@ -81,13 +66,27 @@ export default [
 		rules: {
 			...react.configs.recommended.rules,
 			...reactHooks.configs.recommended.rules,
-			'unused-imports/no-unused-imports': 'error',
 			'react/prop-types': 'off',
 			'react/react-in-jsx-scope': 'off',
 			'react-hooks/exhaustive-deps': 'error',
 			'react/self-closing-comp': ['error', { component: true, html: true }],
 			'react/function-component-definition': ['error', { namedComponents: 'arrow-function', unnamedComponents: 'arrow-function' }],
 			'react/no-unescaped-entities': 'off'
+		}
+	},
+
+	{
+		files: ['**/*.{js,jsx,ts,tsx}'],
+		plugins: {
+			'unused-imports': unusedImports,
+			'barrel-files': barrelFiles
+		},
+		rules: {
+			'unused-imports/no-unused-imports': 'error',
+			'barrel-files/avoid-re-export-all': ['error'],
+			'arrow-body-style': ['error', 'as-needed'],
+			'no-console': ['warn', { allow: ['info', 'warn', 'error'] }],
+			'no-nested-ternary': 'error'
 		}
 	},
 

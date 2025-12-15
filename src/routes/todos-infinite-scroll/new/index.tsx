@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import AddTodo from '@/screens/todos-infinite-scroll/components/AddTodo';
-import { ROUTES } from '@/lib/routes';
+import { ROUTES } from '@/config/routes';
 
 const NewTodoRoute = () => <AddTodo />;
 

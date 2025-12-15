@@ -2,7 +2,7 @@ import { Link, useRouter } from '@tanstack/react-router';
 import { ArrowLeftIcon } from 'lucide-react';
 import TodoForm from './TodoForm';
 import { useCreateTodoMutation } from '@/screens/todos-infinite-scroll/hooks/useCreateTodoMutation';
-import { ROUTES } from '@/lib/routes';
+import { ROUTES } from '@/config/routes';
 
 const AddTodo = () => {
 	const router = useRouter();

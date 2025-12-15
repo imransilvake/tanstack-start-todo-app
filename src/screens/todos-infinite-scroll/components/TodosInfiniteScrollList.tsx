@@ -7,7 +7,7 @@ import TodosHeader from './TodosHeader';
 import TodosList from './TodosList';
 import type { ITodo } from '@/db/schema';
 import { getTodosPaginated } from '@/screens/todos-infinite-scroll/api/server-functions';
-import { todoKeys } from '@/lib/query-keys';
+import { todoKeys } from '@/config/query-keys';
 
 const TodosInfiniteScrollList = () => {
 	const { data, fetchNextPage, hasNextPage, isFetchingNextPage, status, error, refetch } = useInfiniteQuery({

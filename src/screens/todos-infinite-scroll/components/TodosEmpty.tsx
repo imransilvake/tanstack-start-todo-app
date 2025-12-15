@@ -1,6 +1,6 @@
 import { ListTodo, PlusIcon } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
-import { ROUTES } from '@/lib/routes';
+import { ROUTES } from '@/config/routes';
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/atoms/Empty';
 import { Button } from '@/components/atoms/Button';
 

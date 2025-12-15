@@ -50,7 +50,8 @@ The app will be available at [http://localhost:3000](http://localhost:3000).
 
 ```
 src/
-├── lib/                  # App-wide utilities, constants, helpers
+├── config/               # App-wide configuration (constants, routes, query keys, validation)
+├── utils/                # App-wide utility functions (date formatting, head generation, helpers)
 ├── components/
 │   ├── atoms/            # Reusable UI primitives (Button, Table, etc.)
 │   └── layout/           # Layout components (Header, NotFound)
@@ -58,9 +59,10 @@ src/
 ├── theme/                # Theme provider and utilities
 ├── screens/              # Feature modules
 │   └── [feature]/
+│       ├── api/          # Feature-specific server functions
 │       ├── components/   # Feature-specific components
 │       ├── hooks/        # Feature-specific hooks
-│       ├── lib/          # Feature-specific utilities
+│       ├── utils/        # Feature-specific utilities
 │       └── types/        # Feature-specific types
 └── routes/               # TanStack Router file-based routes
 ```

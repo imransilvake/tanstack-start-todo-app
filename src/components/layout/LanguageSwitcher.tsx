@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { ILocale } from '@/i18n/utils';
-import { cn } from '@/lib/utils';
+import { cn } from '@/utils/helpers';
 import { locales } from '@/i18n/utils';
 
 const LanguageSwitcher = () => {

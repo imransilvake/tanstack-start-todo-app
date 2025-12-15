@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
 import { getCookie, setCookie } from '@tanstack/react-start/server';
 import * as z from 'zod';
-import { KEYS } from '@/lib/constants';
+import { KEYS } from '@/config/constants';
 
 const KEY = KEYS.THEME;
 const themeValidator = z.union([z.literal('light'), z.literal('dark')]);

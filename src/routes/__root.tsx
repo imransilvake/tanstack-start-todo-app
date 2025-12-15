@@ -9,7 +9,7 @@ import Header from '@/components/layout/Header';
 import NotFound from '@/components/layout/NotFound';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { getThemeServerFn } from '@/theme/utils';
-import { getHead } from '@/lib/head';
+import { getHead } from '@/utils/head';
 
 const RootDocument = ({ children }: PropsWithChildren) => {
 	const { queryClient, i18n } = Route.useRouteContext();

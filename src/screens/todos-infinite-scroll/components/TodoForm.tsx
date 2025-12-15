@@ -2,8 +2,8 @@ import { useRef, useState, useTransition } from 'react';
 import { z } from 'zod';
 import type { FormEvent } from 'react';
 import type { ITodoFormProps } from '@/screens/todos-infinite-scroll/types';
-import { todoSchema } from '@/screens/todos-infinite-scroll/lib/validation';
-import { ERROR_MESSAGES } from '@/lib/constants';
+import { todoSchema } from '@/screens/todos-infinite-scroll/utils/validation';
+import { ERROR_MESSAGES } from '@/config/constants';
 
 const TodoForm = ({ initialTitle, onSubmit, submitButtonText, submittingButtonText }: ITodoFormProps) => {
 	const inputRef = useRef<HTMLInputElement>(null);

@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { ROUTES } from '@/lib/routes';
+import { ROUTES } from '@/config/routes';
 
 const NotFound = () => (
 	<div className="flex flex-col items-center justify-center min-h-screen p-8">

@@ -2,8 +2,8 @@ import { CatchBoundary, ErrorComponent, createFileRoute } from '@tanstack/react-
 import type { IPaginatedTodosResponse } from '@/screens/todos-infinite-scroll/types';
 import TodosInfiniteScrollList from '@/screens/todos-infinite-scroll/components/TodosInfiniteScrollList';
 import { getTodosPaginated } from '@/screens/todos-infinite-scroll/api/server-functions';
-import { ROUTES } from '@/lib/routes';
-import { todoKeys } from '@/lib/query-keys';
+import { ROUTES } from '@/config/routes';
+import { todoKeys } from '@/config/query-keys';
 
 const TodosInfiniteScrollRoute = () => (
 	<CatchBoundary getResetKey={() => 'reset'} onCatch={(error) => console.error(error)}>

@@ -5,9 +5,9 @@ import { z } from 'zod';
 import type { IPaginatedTodosResponse } from '@/screens/todos-infinite-scroll/types';
 import type { ITodo } from '@/db/schema';
 import { todos } from '@/db/schema';
-import { todoSchema } from '@/screens/todos-infinite-scroll/lib/validation';
+import { todoSchema } from '@/screens/todos-infinite-scroll/utils/validation';
 import { db } from '@/db';
-import { PAGE_SIZE, TODO_ERROR_MESSAGES } from '@/lib/constants';
+import { PAGE_SIZE, TODO_ERROR_MESSAGES } from '@/config/constants';
 
 export const getTodosPaginated = createServerFn({ method: 'GET' })
 	.inputValidator(

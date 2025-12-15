@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { IInfiniteTodosData } from '@/screens/todos-infinite-scroll/types';
 import { createTodo } from '@/screens/todos-infinite-scroll/api/server-functions';
-import { todoKeys } from '@/lib/query-keys';
+import { todoKeys } from '@/config/query-keys';
 
 export const useCreateTodoMutation = () => {
 	const queryClient = useQueryClient();

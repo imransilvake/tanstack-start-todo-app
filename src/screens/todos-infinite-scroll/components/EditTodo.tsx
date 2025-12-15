@@ -3,7 +3,7 @@ import { ArrowLeftIcon } from 'lucide-react';
 import TodoForm from './TodoForm';
 import type { IEditTodoProps } from '@/screens/todos-infinite-scroll/types';
 import { useUpdateTodoMutation } from '@/screens/todos-infinite-scroll/hooks/useUpdateTodoMutation';
-import { ROUTES } from '@/lib/routes';
+import { ROUTES } from '@/config/routes';
 
 const EditTodo = ({ todo }: IEditTodoProps) => {
 	const { id, title } = todo;
