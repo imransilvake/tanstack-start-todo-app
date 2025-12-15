@@ -44,7 +44,7 @@ Barrel files (`index.ts` that re-export modules) cause performance issues:
 
 ```ts
 // ✅ Direct imports (preferred)
-import { Button } from '@/components/atoms/button';
+import { Button } from '@/components/atoms/Button';
 import { todoSchema } from '@/screens/todos/lib/validation';
 
 // ❌ Barrel imports (avoid)
@@ -56,24 +56,24 @@ import { todoSchema } from '@/screens/todos/lib';
 
 Use **path aliases (`@/`)** for all imports, except for **same-folder siblings** which use relative (`./`).
 
-| Import Target  | Style         | Example                                                   |
-| -------------- | ------------- | --------------------------------------------------------- |
-| Same folder    | Relative `./` | `import TodoListItem from './TodoListItem';`              |
-| Parent folder  | Alias `@/`    | `import { createTodo } from '@/screens/todos/api';`       |
-| Other features | Alias `@/`    | `import { TodosList } from '@/screens/todos/components';` |
-| Shared code    | Alias `@/`    | `import { ROUTES } from '@/lib';`                         |
+| Import Target  | Style         | Example                                                              |
+| -------------- | ------------- | -------------------------------------------------------------------- |
+| Same folder    | Relative `./` | `import TodoListItem from './TodoListItem';`                         |
+| Parent folder  | Alias `@/`    | `import { createTodo } from '@/screens/todos/api/server-functions';` |
+| Other features | Alias `@/`    | `import TodosList from '@/screens/todos/components/TodosList';`      |
+| Shared code    | Alias `@/`    | `import { ROUTES } from '@/lib/routes';`                             |
 
 ```ts
 // ✅ Correct - same folder sibling
 import TodoListItem from './TodoListItem';
 
 // ✅ Correct - anything outside current folder uses alias
-import { useToggleTodoMutation } from '@/screens/todos/hooks';
-import { Button } from '@/components/atoms/button';
-import { ROUTES } from '@/lib';
+import { useToggleTodoMutation } from '@/screens/todos/hooks/useToggleTodoMutation';
+import { Button } from '@/components/atoms/Button';
+import { ROUTES } from '@/lib/routes';
 
 // ❌ Avoid - parent-relative imports
-import { createTodo } from '../api';
+import { createTodo } from '../api/server-functions';
 import type { Todo } from '../../types';
 ```
 
