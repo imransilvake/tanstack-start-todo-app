@@ -2,35 +2,33 @@ import { ErrorComponent, createRouter } from '@tanstack/react-router';
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query';
 import { QueryClient } from '@tanstack/react-query';
 import { routeTree } from './routeTree.gen';
+import type { RouterContext } from './types';
+import { I18nInitialize } from '@/i18n/init';
 import NotFound from '@/components/layout/NotFound';
 
-export function getRouter() {
-	const queryClient = new QueryClient({
-		defaultOptions: {
-			queries: {
-				staleTime: 1000 * 60 * 5 // 5 minutes
-			}
+const queryOptions = {
+	defaultOptions: {
+		queries: {
+			staleTime: 1000 * 60 * 2 // 2 minutes
 		}
-	});
+	}
+};
+
+export const getRouter = () => {
+	const queryClient = new QueryClient(queryOptions);
+	const i18n = I18nInitialize();
+
+	const routerContext: RouterContext = { queryClient, i18n };
 
 	const router = createRouter({
 		routeTree,
-		context: { queryClient },
+		context: routerContext,
 		defaultPreload: 'intent',
 		defaultErrorComponent: ErrorComponent,
 		defaultNotFoundComponent: NotFound
 	});
 
-	setupRouterSsrQueryIntegration({
-		router,
-		queryClient
-	});
+	setupRouterSsrQueryIntegration({ router, queryClient });
 
 	return router;
-}
-
-declare module '@tanstack/react-router' {
-	interface Register {
-		router: ReturnType<typeof getRouter>;
-	}
-}
+};

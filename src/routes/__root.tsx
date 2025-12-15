@@ -2,42 +2,45 @@ import { ErrorComponent, HeadContent, Outlet, Scripts, createRootRouteWithContex
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { QueryClientProvider } from '@tanstack/react-query';
+import { I18nextProvider } from 'react-i18next';
 import type { PropsWithChildren } from 'react';
-import type { QueryClient } from '@tanstack/react-query';
+import type { RouterContext } from '@/types';
 import Header from '@/components/layout/Header';
 import NotFound from '@/components/layout/NotFound';
-import { HEAD } from '@/lib/head';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { getThemeServerFn } from '@/theme/utils';
+import { getHead } from '@/lib/head';
 
 const RootDocument = ({ children }: PropsWithChildren) => {
+	const { queryClient, i18n } = Route.useRouteContext();
 	const theme = Route.useLoaderData();
-	const { queryClient } = Route.useRouteContext();
 
 	return (
-		<html className={theme} lang="en" suppressHydrationWarning>
-			<head>
-				<HeadContent />
-			</head>
-			<body>
-				<QueryClientProvider client={queryClient}>
-					<ThemeProvider theme={theme}>
-						<main className="container mx-auto max-w-2xl p-8">
-							<Header />
-							{children}
-						</main>
-					</ThemeProvider>
-					<ReactQueryDevtools buttonPosition="bottom-left" />
-				</QueryClientProvider>
-				<TanStackRouterDevtools position="bottom-right" />
-				<Scripts />
-			</body>
-		</html>
+		<I18nextProvider i18n={i18n}>
+			<html className={theme} lang={i18n.language} suppressHydrationWarning>
+				<head>
+					<HeadContent />
+				</head>
+				<body>
+					<QueryClientProvider client={queryClient}>
+						<ThemeProvider theme={theme}>
+							<main className="container mx-auto max-w-2xl p-8">
+								<Header />
+								{children}
+							</main>
+						</ThemeProvider>
+						<ReactQueryDevtools buttonPosition="bottom-left" />
+					</QueryClientProvider>
+					<TanStackRouterDevtools position="bottom-right" />
+					<Scripts />
+				</body>
+			</html>
+		</I18nextProvider>
 	);
 };
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-	head: () => HEAD,
+export const Route = createRootRouteWithContext<RouterContext>()({
+	head: ({ match: { context } }) => getHead(context.i18n),
 	component: () => <Outlet />,
 	loader: () => getThemeServerFn(),
 	shellComponent: RootDocument,

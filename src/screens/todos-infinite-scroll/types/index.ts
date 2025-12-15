@@ -12,10 +12,6 @@ export interface TodosHeaderProps {
 	totalCount: number;
 }
 
-export interface TodosInfiniteScrollListProps {
-	initialData: Todo[];
-}
-
 export interface TodosInfiniteScrollObserverProps {
 	isFetchingNextPage: boolean;
 	hasNextPage: boolean;

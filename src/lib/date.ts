@@ -1,5 +1,7 @@
-import { DATE_FORMAT_OPTIONS, DATE_LOCALE } from './constants';
+import { DATE_FORMAT_OPTIONS } from './constants';
+import { getLocaleCookie } from '@/i18n/utils';
 
 export const formatTodoDate = (date: Date | string): string => {
-	return new Date(date).toLocaleDateString(DATE_LOCALE, DATE_FORMAT_OPTIONS);
+	const locale = getLocaleCookie() || 'en';
+	return new Date(date).toLocaleDateString(locale, DATE_FORMAT_OPTIONS);
 };

@@ -4,7 +4,6 @@ export const DATE_FORMAT_OPTIONS: Intl.DateTimeFormatOptions = {
 	day: '2-digit'
 } as const;
 
-export const DATE_LOCALE = 'en-US' as const;
 export const PAGE_SIZE = 10;
 
 export const ERROR_MESSAGES = {
@@ -32,5 +31,6 @@ export const TODO_ERROR_MESSAGES = {
 } as const;
 
 export const KEYS = {
-	THEME: 'theme-mode'
+	THEME: 'theme-mode',
+	LOCALE: 'locale'
 } as const;
