@@ -1,10 +1,19 @@
-# Tanstack Start Todos
+# TanStack Start Todos
 
-A full-stack todo application built with TanStack Start, TanStack Query, and Drizzle ORM.
+Frontend application built with TanStack Start, demonstrating SSR and modern React patterns.
 
-## Code Style Patterns
+## Tech Stack
 
-### Directory Structure
+- **Framework:** TanStack Start (React 19, SSR)
+- **Routing:** TanStack Router (file-based)
+- **Data Fetching:** TanStack Query v5
+- **Validation:** Zod v4
+- **Styling:** Tailwind CSS v4
+- **Components:** Radix UI primitives
+- **Icons:** Lucide React
+- **Build:** Vite 7
+
+## Directory Structure
 
 ```
 src/
@@ -12,11 +21,9 @@ src/
 ├── components/
 │   ├── atoms/            # Reusable UI primitives (Button, Table, etc.)
 │   └── layout/           # Layout components (Header, NotFound)
-├── db/                   # Database schema and connection
 ├── theme/                # Theme provider and utilities
 ├── screens/              # Feature modules
 │   └── [feature]/
-│       ├── api/          # Server functions
 │       ├── components/   # Feature-specific components
 │       ├── hooks/        # Feature-specific hooks
 │       ├── lib/          # Feature-specific utilities
@@ -33,7 +40,28 @@ src/
 
 **Rule:** If it's used by multiple features → `src/lib/`. If it's feature-specific → `src/screens/[feature]/lib/`.
 
-### Imports: Avoid Barrel Files
+## Import Conventions
+
+### Path Aliases
+
+- Use `@/` alias for all imports except same-folder siblings
+- Same-folder siblings use relative `./`
+
+```typescript
+// ✅ Correct
+import TodoListItem from './TodoListItem';
+import { Button } from '@/components/atoms/Button';
+import { useToggleTodoMutation } from '@/screens/todos/hooks/useToggleTodoMutation';
+import { ROUTES } from '@/lib/routes';
+
+// ❌ Avoid parent-relative imports
+import { someUtil } from '../lib/utils';
+import type { Todo } from '../../types';
+```
+
+### No Barrel Files
+
+Avoid `index.ts` re-exports. Import directly from source files.
 
 Barrel files (`index.ts` that re-export modules) cause performance issues:
 
@@ -42,44 +70,90 @@ Barrel files (`index.ts` that re-export modules) cause performance issues:
 - **Slow builds** — Atlassian saw 75% faster builds after removing barrels
 - **Tree-shaking issues** — bundlers struggle to eliminate unused code
 
-```ts
-// ✅ Direct imports (preferred)
+```typescript
+// ✅ Direct imports
 import { Button } from '@/components/atoms/Button';
 import { todoSchema } from '@/screens/todos/lib/validation';
 
-// ❌ Barrel imports (avoid)
+// ❌ Barrel imports
 import { Button, Badge } from '@/components/atoms';
-import { todoSchema } from '@/screens/todos/lib';
 ```
 
-### Import Conventions
+## Code Patterns
 
-Use **path aliases (`@/`)** for all imports, except for **same-folder siblings** which use relative (`./`).
+### Query Keys
 
-| Import Target  | Style         | Example                                                              |
-| -------------- | ------------- | -------------------------------------------------------------------- |
-| Same folder    | Relative `./` | `import TodoListItem from './TodoListItem';`                         |
-| Parent folder  | Alias `@/`    | `import { createTodo } from '@/screens/todos/api/server-functions';` |
-| Other features | Alias `@/`    | `import TodosList from '@/screens/todos/components/TodosList';`      |
-| Shared code    | Alias `@/`    | `import { ROUTES } from '@/lib/routes';`                             |
+Use centralized query key factory from `@/lib/query-keys`:
 
-```ts
-// ✅ Correct - same folder sibling
-import TodoListItem from './TodoListItem';
+```typescript
+import { todoKeys } from '@/lib/query-keys';
 
-// ✅ Correct - anything outside current folder uses alias
-import { useToggleTodoMutation } from '@/screens/todos/hooks/useToggleTodoMutation';
-import { Button } from '@/components/atoms/Button';
-import { ROUTES } from '@/lib/routes';
-
-// ❌ Avoid - parent-relative imports
-import { createTodo } from '../api/server-functions';
-import type { Todo } from '../../types';
+// Usage
+queryKey: todoKeys.infinite();
+queryKey: todoKeys.detail(id);
 ```
 
-**Rule:** Only use `./` for files in the same directory. Use `@/` for everything else — including `../` parent paths.
+### Mutations with Optimistic Updates
 
-### File Naming Conventions
+- Cancel in-flight queries before optimistic update
+- Store previous data for rollback
+- Rollback on error
+- Invalidate on settled
+
+```typescript
+export const useToggleTodoMutation = () => {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: (todoId: number) => api.toggleTodo(todoId),
+		onMutate: async (todoId) => {
+			await queryClient.cancelQueries({ queryKey: todoKeys.infinite() });
+			const previousTodos = queryClient.getQueryData(todoKeys.infinite());
+			// ... optimistic update
+			return { previousTodos };
+		},
+		onError: (err, _, context) => {
+			if (context?.previousTodos) {
+				queryClient.setQueryData(todoKeys.infinite(), context.previousTodos);
+			}
+		},
+		onSettled: async () => {
+			await queryClient.invalidateQueries({ queryKey: todoKeys.infinite() });
+		}
+	});
+};
+```
+
+### Route Loaders
+
+- Prefetch data in loaders for SSR
+- Use `errorComponent` for error states
+
+```typescript
+export const Route = createFileRoute('/todos/')({
+	component: TodosRoute,
+	loader: () => fetchTodos(),
+	errorComponent: ErrorComponent
+});
+```
+
+### Component Types
+
+- Define interfaces in `types/index.ts` within the feature
+- Import with `type` keyword
+
+```typescript
+import type { TodoListItemProps } from '@/screens/todos/types';
+```
+
+## TypeScript Rules
+
+- Strict mode enabled
+- No `any` type
+- Use `T[]` syntax for arrays (not `Array<T>`)
+- Use `type` imports for type-only imports
+
+## File Naming Conventions
 
 | File Type          | Case                        | Example                            |
 | ------------------ | --------------------------- | ---------------------------------- |
@@ -90,29 +164,29 @@ import type { Todo } from '../../types';
 | Types (standalone) | kebab-case                  | `index.ts` in `types/` folder      |
 | Test files         | Match source + suffix       | `Button.test.tsx`, `utils.spec.ts` |
 
-```
-src/
-├── components/
-│   └── atoms/
-│       ├── Button.tsx        ✅ PascalCase (component)
-│       ├── Table.tsx         ✅ PascalCase (component)
-│       └── Checkbox.tsx      ✅ PascalCase (component)
-├── lib/
-│   ├── constants.ts          ✅ lowercase (utility)
-│   ├── utils.ts              ✅ lowercase (utility)
-│   ├── query-keys.ts         ✅ kebab-case (utility)
-│   └── validation.ts         ✅ lowercase (utility)
-└── screens/todos/
-    ├── components/
-    │   ├── TodosList.tsx     ✅ PascalCase (component)
-    │   └── TodoListItem.tsx  ✅ PascalCase (component)
-    ├── hooks/
-    │   └── useToggleTodoMutation.ts  ✅ camelCase with use prefix
-    └── api/
-        └── server-functions.ts       ✅ kebab-case (utility)
-```
-
 **Rule:** If it renders JSX → PascalCase. If it's a utility/config → lowercase or kebab-case.
+
+## Component Conventions
+
+- Use functional components with hooks
+- Props interfaces named `[Component]Props`
+- Use `useMemo` for expensive computations
+- Prefer named exports for utilities, default exports for components
+- Use `cn()` utility from `@/lib/utils` for conditional classes
+
+## Styling
+
+- Tailwind CSS v4 with CSS variables
+- Dark mode via class strategy (`dark:` prefix)
+- Use `class-variance-authority` for component variants
+- Radix UI for accessible primitives
+
+## Error Handling
+
+- Validate at boundaries (API calls, form submission)
+- Don't over-validate mid-component when types guarantee correctness
+- Show user-facing error messages, not technical errors
+- Include retry mechanisms for recoverable errors
 
 ## Testing & Code Coverage
 
@@ -167,10 +241,6 @@ Excluded from coverage:
 
 ## Don't
 
-- Don't use `any` type
-- Don't create barrel files (index.ts re-exports)
-- Don't use parent-relative imports (`../`)
 - Don't put business logic in components
 - Don't use inline styles
 - Don't add redundant runtime type checks when TypeScript guarantees types
-- Don't use `Array<T>` syntax (use `T[]`)

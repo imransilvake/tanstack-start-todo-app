@@ -2,14 +2,13 @@
 
 ## Project Overview
 
-Full-stack todo application built with TanStack Start, demonstrating SSR, server functions, and modern React patterns.
+Frontend application built with TanStack Start, demonstrating SSR and modern React patterns.
 
 ## Tech Stack
 
 - **Framework:** TanStack Start (React 19, SSR)
 - **Routing:** TanStack Router (file-based)
 - **Data Fetching:** TanStack Query v5
-- **Database:** PostgreSQL with Drizzle ORM
 - **Validation:** Zod v4
 - **Styling:** Tailwind CSS v4
 - **Components:** Radix UI primitives
@@ -24,17 +23,24 @@ src/
 ├── components/
 │   ├── atoms/            # Reusable UI primitives (Button, Table, etc.)
 │   └── layout/           # Layout components (Header, NotFound)
-├── db/                   # Database schema and connection
 ├── theme/                # Theme provider and utilities
 ├── screens/              # Feature modules
 │   └── [feature]/
-│       ├── api/          # Server functions
 │       ├── components/   # Feature-specific components
 │       ├── hooks/        # Feature-specific hooks
 │       ├── lib/          # Feature-specific utilities
 │       └── types/        # Feature-specific types
 └── routes/               # TanStack Router file-based routes
 ```
+
+### Feature `lib/` vs Global `lib/`
+
+| Location                     | Purpose                                  | Example                                     |
+| ---------------------------- | ---------------------------------------- | ------------------------------------------- |
+| `src/lib/`                   | App-wide utilities, constants, helpers   | `constants.ts`, `utils.ts`, `validation.ts` |
+| `src/screens/[feature]/lib/` | Feature-scoped logic, validation schemas | `todos/lib/validation.ts`                   |
+
+**Rule:** If it's used by multiple features → `src/lib/`. If it's feature-specific → `src/screens/[feature]/lib/`.
 
 ## Import Conventions
 
@@ -50,12 +56,20 @@ import { useToggleTodoMutation } from '@/screens/todos/hooks/useToggleTodoMutati
 import { ROUTES } from '@/lib/routes';
 
 // ❌ Avoid parent-relative imports
-import { createTodo } from '../api/server-functions';
+import { someUtil } from '../lib/utils';
 import type { Todo } from '../../types';
 ```
 
 ### No Barrel Files
+
 Avoid `index.ts` re-exports. Import directly from source files.
+
+Barrel files (`index.ts` that re-export modules) cause performance issues:
+
+- **Circular dependencies** — files importing from their own barrel create cycles
+- **Bundle bloat** — importing one item loads the entire module graph
+- **Slow builds** — Atlassian saw 75% faster builds after removing barrels
+- **Tree-shaking issues** — bundlers struggle to eliminate unused code
 
 ```typescript
 // ✅ Direct imports
@@ -67,28 +81,6 @@ import { Button, Badge } from '@/components/atoms';
 ```
 
 ## Code Patterns
-
-### Server Functions
-- Located in `screens/[feature]/api/server-functions.ts`
-- Use Zod for input validation with `.inputValidator()`
-- Handle errors with try/catch, re-throw known errors
-- Use centralized error messages from `@/lib/constants`
-
-```typescript
-export const getTodo = createServerFn({ method: 'GET' })
-  .inputValidator(z.object({ id: z.number() }))
-  .handler(async ({ data: { id } }): Promise<Todo> => {
-    try {
-      const todo = await db.query.todos.findFirst({ where: eq(todos.id, id) });
-      if (!todo) throw notFound();
-      return todo;
-    } catch (err) {
-      if (isNotFound(err)) throw err;
-      if (err instanceof Error) throw err;
-      throw new Error(TODO_ERROR_MESSAGES.FETCH_FAILED);
-    }
-  });
-```
 
 ### Query Keys
 Use centralized query key factory from `@/lib/query-keys`:
@@ -112,7 +104,7 @@ export const useToggleTodoMutation = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (todoId: number) => toggleTodo({ data: { id: todoId } }),
+    mutationFn: (todoId: number) => api.toggleTodo(todoId),
     onMutate: async (todoId) => {
       await queryClient.cancelQueries({ queryKey: todoKeys.infinite() });
       const previousTodos = queryClient.getQueryData(todoKeys.infinite());
@@ -138,7 +130,7 @@ export const useToggleTodoMutation = () => {
 ```typescript
 export const Route = createFileRoute('/todos/')({
   component: TodosRoute,
-  loader: () => getTodos(),
+  loader: () => fetchTodos(),
   errorComponent: ErrorComponent
 });
 ```
@@ -155,9 +147,8 @@ import type { TodoListItemProps } from '@/screens/todos/types';
 
 - Strict mode enabled
 - No `any` type
-- Use `array` syntax for arrays (not `Array<T>`)
+- Use `T[]` syntax for arrays (not `Array<T>`)
 - Use `type` imports for type-only imports
-- Infer types from Drizzle schema: `type Todo = InferSelectModel<typeof todos>`
 
 ## File Naming Conventions
 
@@ -189,7 +180,7 @@ import type { TodoListItemProps } from '@/screens/todos/types';
 
 ## Error Handling
 
-- Validate at boundaries (server functions, form submission)
+- Validate at boundaries (API calls, form submission)
 - Don't over-validate mid-component when types guarantee correctness
 - Show user-facing error messages, not technical errors
 - Include retry mechanisms for recoverable errors
@@ -203,11 +194,6 @@ import type { TodoListItemProps } from '@/screens/todos/types';
 
 ## Don't
 
-- Don't use `any` type
-- Don't create barrel files (index.ts re-exports)
-- Don't use parent-relative imports (`../`)
 - Don't put business logic in components
 - Don't use inline styles
 - Don't add redundant runtime type checks when TypeScript guarantees types
-- Don't use `Array<T>` syntax (use `T[]`)
-
