@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type { InfiniteTodosData } from '@/screens/todos/types';
+import type { IInfiniteTodosData } from '@/screens/todos/types';
 import { createTodo } from '@/screens/todos/api/server-functions';
 import { todoKeys } from '@/lib/query-keys';
 
@@ -10,7 +10,7 @@ export const useCreateTodoMutation = () => {
 		mutationFn: (title: string) => createTodo({ data: { title } }),
 		onMutate: async (title) => {
 			await queryClient.cancelQueries({ queryKey: todoKeys.infinite() });
-			const previousTodos = queryClient.getQueryData<InfiniteTodosData>(todoKeys.infinite());
+			const previousTodos = queryClient.getQueryData<IInfiniteTodosData>(todoKeys.infinite());
 
 			const optimisticTodo = {
 				id: -Date.now(),
@@ -19,7 +19,7 @@ export const useCreateTodoMutation = () => {
 				createdAt: new Date()
 			};
 
-			queryClient.setQueryData<InfiniteTodosData>(todoKeys.infinite(), (old) => {
+			queryClient.setQueryData<IInfiniteTodosData>(todoKeys.infinite(), (old) => {
 				if (!old) return old;
 				return {
 					...old,
@@ -31,7 +31,7 @@ export const useCreateTodoMutation = () => {
 		},
 		onError: (err, _, context) => {
 			if (context?.previousTodos) {
-				queryClient.setQueryData<InfiniteTodosData>(todoKeys.infinite(), context.previousTodos);
+				queryClient.setQueryData<IInfiniteTodosData>(todoKeys.infinite(), context.previousTodos);
 			}
 			console.error('Failed to create todo:', err);
 		},

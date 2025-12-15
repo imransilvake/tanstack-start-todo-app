@@ -2,7 +2,7 @@ import { createServerFn } from '@tanstack/react-start';
 import { desc, eq } from 'drizzle-orm';
 import { isNotFound, notFound } from '@tanstack/react-router';
 import { z } from 'zod';
-import type { Todo } from '@/db/schema';
+import type { ITodo } from '@/db/schema';
 import { todos } from '@/db/schema';
 import { todoSchema } from '@/screens/todos/lib/validation';
 import { db } from '@/db';
@@ -10,7 +10,7 @@ import { TODO_ERROR_MESSAGES } from '@/lib/constants';
 
 export const getTodo = createServerFn({ method: 'GET' })
 	.inputValidator(z.object({ id: z.number() }))
-	.handler(async ({ data: { id } }): Promise<Todo> => {
+	.handler(async ({ data: { id } }): Promise<ITodo> => {
 		try {
 			const todo = await db.query.todos.findFirst({
 				where: eq(todos.id, id)
@@ -25,7 +25,7 @@ export const getTodo = createServerFn({ method: 'GET' })
 		}
 	});
 
-export const getTodos = createServerFn({ method: 'GET' }).handler(async (): Promise<Todo[]> => {
+export const getTodos = createServerFn({ method: 'GET' }).handler(async (): Promise<ITodo[]> => {
 	try {
 		const todosList = await db.query.todos.findMany({
 			orderBy: [desc(todos.createdAt)]
@@ -40,7 +40,7 @@ export const getTodos = createServerFn({ method: 'GET' }).handler(async (): Prom
 
 export const createTodo = createServerFn({ method: 'POST' })
 	.inputValidator(todoSchema)
-	.handler(async ({ data }): Promise<Todo> => {
+	.handler(async ({ data }): Promise<ITodo> => {
 		try {
 			const [newTodo] = await db
 				.insert(todos)
@@ -57,7 +57,7 @@ export const createTodo = createServerFn({ method: 'POST' })
 
 export const updateTodo = createServerFn({ method: 'POST' })
 	.inputValidator(todoSchema.extend({ id: z.number() }))
-	.handler(async ({ data }): Promise<Todo> => {
+	.handler(async ({ data }): Promise<ITodo> => {
 		try {
 			const todo = await db.query.todos.findFirst({ where: eq(todos.id, data.id) });
 			if (!todo) throw notFound();
@@ -74,7 +74,7 @@ export const updateTodo = createServerFn({ method: 'POST' })
 
 export const toggleTodo = createServerFn({ method: 'POST' })
 	.inputValidator(z.object({ id: z.number() }))
-	.handler(async ({ data: { id } }): Promise<Todo> => {
+	.handler(async ({ data: { id } }): Promise<ITodo> => {
 		try {
 			const todo = await db.query.todos.findFirst({ where: eq(todos.id, id) });
 			if (!todo) throw notFound();

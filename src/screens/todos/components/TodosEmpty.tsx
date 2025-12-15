@@ -4,26 +4,24 @@ import { ROUTES } from '@/lib/routes';
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/atoms/Empty';
 import { Button } from '@/components/atoms/Button';
 
-const TodosEmpty = () => {
-	return (
-		<Empty className="Todos-Empty border border-dashed">
-			<EmptyHeader>
-				<EmptyMedia variant="icon">
-					<ListTodo />
-				</EmptyMedia>
-				<EmptyTitle>No todos found</EmptyTitle>
-				<EmptyDescription>Create a new todo to get started.</EmptyDescription>
-			</EmptyHeader>
-			<EmptyContent>
-				<Button asChild>
-					<Link to={ROUTES.TODOS.NEW}>
-						<PlusIcon />
-						Create Todo
-					</Link>
-				</Button>
-			</EmptyContent>
-		</Empty>
-	);
-};
+const TodosEmpty = () => (
+	<Empty className="Todos-Empty border border-dashed">
+		<EmptyHeader>
+			<EmptyMedia variant="icon">
+				<ListTodo />
+			</EmptyMedia>
+			<EmptyTitle>No todos found</EmptyTitle>
+			<EmptyDescription>Create a new todo to get started.</EmptyDescription>
+		</EmptyHeader>
+		<EmptyContent>
+			<Button asChild>
+				<Link to={ROUTES.TODOS.NEW}>
+					<PlusIcon />
+					Create Todo
+				</Link>
+			</Button>
+		</EmptyContent>
+	</Empty>
+);
 
 export default TodosEmpty;

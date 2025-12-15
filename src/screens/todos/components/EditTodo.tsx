@@ -1,11 +1,11 @@
 import { Link, useRouter } from '@tanstack/react-router';
 import { ArrowLeftIcon } from 'lucide-react';
 import TodoForm from './TodoForm';
-import type { EditTodoProps } from '@/screens/todos/types';
+import type { IEditTodoProps } from '@/screens/todos/types';
 import { useUpdateTodoMutation } from '@/screens/todos/hooks/useUpdateTodoMutation';
 import { ROUTES } from '@/lib/routes';
 
-const EditTodo = ({ todo }: EditTodoProps) => {
+const EditTodo = ({ todo }: IEditTodoProps) => {
 	const { id, title } = todo;
 	const router = useRouter();
 	const updateTodoMutation = useUpdateTodoMutation();

@@ -1,13 +1,13 @@
 import TodoListItem from './TodoListItem';
-import type { Todo } from '@/db/schema';
-import type { TodosListProps } from '@/screens/todos/types';
+import type { ITodo } from '@/db/schema';
+import type { ITodosListProps } from '@/screens/todos/types';
 import { useToggleTodoMutation } from '@/screens/todos/hooks/useToggleTodoMutation';
 import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/components/atoms/Table';
 
-const TodosList = ({ todos }: TodosListProps) => {
+const TodosList = ({ todos }: ITodosListProps) => {
 	const toggleTodoMutation = useToggleTodoMutation();
 
-	const handleToggle = (todo: Todo): void => {
+	const handleToggle = (todo: ITodo): void => {
 		toggleTodoMutation.mutate(todo.id);
 	};
 

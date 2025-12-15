@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import TodosInfiniteScrollLoading from './TodosInfiniteScrollLoading';
 import TodosInfiniteScrollEnd from './TodosInfiniteScrollEnd';
-import type { TodosInfiniteScrollObserverProps } from '@/screens/todos-infinite-scroll/types';
+import type { ITodosInfiniteScrollObserverProps } from '@/screens/todos-infinite-scroll/types';
 
-const TodosInfiniteScrollObserver = ({ isFetchingNextPage, hasNextPage, hasItems, onLoadMore }: TodosInfiniteScrollObserverProps) => {
+const TodosInfiniteScrollObserver = ({ isFetchingNextPage, hasNextPage, hasItems, onLoadMore }: ITodosInfiniteScrollObserverProps) => {
 	const observerTarget = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {

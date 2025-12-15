@@ -1,13 +1,13 @@
 import { Link } from '@tanstack/react-router';
 import { EditIcon } from 'lucide-react';
-import type { TodoListItemProps } from '@/screens/todos/types';
+import type { ITodoListItemProps } from '@/screens/todos/types';
 import { ROUTES } from '@/lib/routes';
 import { formatTodoDate } from '@/lib/date';
 import { TableCell, TableRow } from '@/components/atoms/Table';
 import { Button } from '@/components/atoms/Button';
 import { Checkbox } from '@/components/atoms/Checkbox';
 
-const TodoListItem = ({ todo, onToggle }: TodoListItemProps) => {
+const TodoListItem = ({ todo, onToggle }: ITodoListItemProps) => {
 	const isCompleted = todo.isCompleted;
 	const ariaLabel = `Mark "${todo.title}" as ${isCompleted ? 'incomplete' : 'complete'}`;
 

@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from 'react';
-import type { Theme } from './utils';
+import type { ITheme } from './utils';
 
-export type ThemeContextVal = { theme: Theme; setTheme: (val: Theme) => void };
-export type ThemeProviderProps = PropsWithChildren<{ theme: Theme }>;
+export type IThemeContextVal = { theme: ITheme; setTheme: (val: ITheme) => void };
+export type IThemeProviderProps = PropsWithChildren<{ theme: ITheme }>;

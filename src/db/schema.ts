@@ -8,4 +8,4 @@ export const todos = pgTable('todos', {
 	isCompleted: boolean('is_completed').default(false).notNull()
 });
 
-export type Todo = InferSelectModel<typeof todos>;
+export type ITodo = InferSelectModel<typeof todos>;

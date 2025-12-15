@@ -1,10 +1,11 @@
 import type { defaultNS, resources } from './resources';
 
-export type Resources = typeof resources;
+export type IResources = typeof resources;
 
 declare module 'i18next' {
+	// eslint-disable-next-line @typescript-eslint/naming-convention
 	interface CustomTypeOptions {
 		defaultNS: typeof defaultNS;
-		resources: Resources;
+		resources: IResources;
 	}
 }

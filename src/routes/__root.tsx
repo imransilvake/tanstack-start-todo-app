@@ -4,7 +4,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { I18nextProvider } from 'react-i18next';
 import type { PropsWithChildren } from 'react';
-import type { RouterContext } from '@/types';
+import type { IRouterContext } from '@/types';
 import Header from '@/components/layout/Header';
 import NotFound from '@/components/layout/NotFound';
 import { ThemeProvider } from '@/theme/ThemeProvider';
@@ -39,7 +39,7 @@ const RootDocument = ({ children }: PropsWithChildren) => {
 	);
 };
 
-export const Route = createRootRouteWithContext<RouterContext>()({
+export const Route = createRootRouteWithContext<IRouterContext>()({
 	head: ({ match: { context } }) => getHead(context.i18n),
 	component: () => <Outlet />,
 	loader: () => getThemeServerFn(),

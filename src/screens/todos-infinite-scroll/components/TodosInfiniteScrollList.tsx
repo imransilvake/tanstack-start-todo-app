@@ -2,7 +2,7 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import TodosInfiniteScrollObserver from './TodosInfiniteScrollObserver';
 import TodosInfiniteScrollError from './TodosInfiniteScrollError';
-import type { Todo } from '@/db/schema';
+import type { ITodo } from '@/db/schema';
 import { getTodosPaginated } from '@/screens/todos-infinite-scroll/api/server-functions';
 import TodosEmpty from '@/screens/todos/components/TodosEmpty';
 import TodosHeader from '@/screens/todos/components/TodosHeader';
@@ -17,12 +17,13 @@ const TodosInfiniteScrollList = () => {
 		initialPageParam: 0
 	});
 
+	const pages = data?.pages;
 	const allTodos = useMemo(() => {
-		if (!data?.pages) return [];
-		const map = new Map<number, Todo>();
-		data.pages.flatMap((p) => p.items).forEach((t) => map.set(t.id, t));
+		if (!pages) return [];
+		const map = new Map<number, ITodo>();
+		pages.flatMap((p) => p.items).forEach((t) => map.set(t.id, t));
 		return [...map.values()];
-	}, [data?.pages]);
+	}, [pages]);
 
 	if (status === 'error') {
 		return <TodosInfiniteScrollError message={error.message} onRetry={refetch} />;

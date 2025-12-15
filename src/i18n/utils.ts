@@ -7,18 +7,18 @@ import type { LanguageDetectorModule } from 'i18next';
 import { KEYS } from '@/lib/constants';
 
 const KEY = KEYS.LOCALE;
-const localeValidator = z.union([z.literal('en'), z.literal('de')]);
+const _localeValidator = z.union([z.literal('en'), z.literal('de')]);
 
-export type Locale = z.infer<typeof localeValidator>;
-export const locales: Locale[] = ['en', 'de'];
+export type ILocale = z.infer<typeof _localeValidator>;
+export const locales: ILocale[] = ['en', 'de'];
 
 export const getLocaleCookie = createIsomorphicFn()
-	.server(() => getCookie(KEY) as Locale | undefined)
-	.client(() => Cookies.get(KEY) as Locale | undefined);
+	.server(() => getCookie(KEY) as ILocale | undefined)
+	.client(() => Cookies.get(KEY) as ILocale | undefined);
 
 export const setLocaleCookie = createIsomorphicFn()
-	.server((locale: Locale) => setCookie(KEY, locale))
-	.client((locale: Locale) => Cookies.set(KEY, locale));
+	.server((locale: ILocale) => setCookie(KEY, locale))
+	.client((locale: ILocale) => Cookies.set(KEY, locale));
 
 export const getI18nInstance = createIsomorphicFn()
 	.server(() => createInstance())
@@ -27,5 +27,5 @@ export const getI18nInstance = createIsomorphicFn()
 export const tanstackLanguageDetector = (): LanguageDetectorModule => ({
 	type: 'languageDetector',
 	detect: () => getLocaleCookie(),
-	cacheUserLanguage: (language: Locale) => setLocaleCookie(language)
+	cacheUserLanguage: (language: ILocale) => setLocaleCookie(language)
 });

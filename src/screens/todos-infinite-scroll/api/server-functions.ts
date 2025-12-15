@@ -1,8 +1,8 @@
 import { createServerFn } from '@tanstack/react-start';
 import { count, desc } from 'drizzle-orm';
 import { z } from 'zod';
-import type { PaginatedTodosResponse } from '@/screens/todos-infinite-scroll/types';
-import type { Todo } from '@/db/schema';
+import type { IPaginatedTodosResponse } from '@/screens/todos-infinite-scroll/types';
+import type { ITodo } from '@/db/schema';
 import { todos } from '@/db/schema';
 import { db } from '@/db';
 import { PAGE_SIZE, TODO_ERROR_MESSAGES } from '@/lib/constants';
@@ -14,7 +14,7 @@ export const getTodosPaginated = createServerFn({ method: 'GET' })
 			limit: z.number().int().min(1).max(100).optional()
 		})
 	)
-	.handler(async ({ data }): Promise<PaginatedTodosResponse> => {
+	.handler(async ({ data }): Promise<IPaginatedTodosResponse> => {
 		try {
 			const { page, limit = PAGE_SIZE } = data;
 			const offset = page * limit;
@@ -26,7 +26,7 @@ export const getTodosPaginated = createServerFn({ method: 'GET' })
 				offset
 			});
 			const hasMore = todosList.length > limit;
-			const items: Todo[] = hasMore ? todosList.slice(0, limit) : todosList;
+			const items: ITodo[] = hasMore ? todosList.slice(0, limit) : todosList;
 
 			return {
 				items,

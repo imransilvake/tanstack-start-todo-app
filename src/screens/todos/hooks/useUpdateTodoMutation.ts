@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type { InfiniteTodosData } from '@/screens/todos/types';
+import type { IInfiniteTodosData } from '@/screens/todos/types';
 import { updateTodo } from '@/screens/todos/api/server-functions';
 import { todoKeys } from '@/lib/query-keys';
 
@@ -10,8 +10,8 @@ export const useUpdateTodoMutation = () => {
 		mutationFn: ({ id, title }: { id: number; title: string }) => updateTodo({ data: { id, title } }),
 		onMutate: async ({ id, title }) => {
 			await queryClient.cancelQueries({ queryKey: todoKeys.infinite() });
-			const previousTodos = queryClient.getQueryData<InfiniteTodosData>(todoKeys.infinite());
-			queryClient.setQueryData<InfiniteTodosData>(todoKeys.infinite(), (old) => {
+			const previousTodos = queryClient.getQueryData<IInfiniteTodosData>(todoKeys.infinite());
+			queryClient.setQueryData<IInfiniteTodosData>(todoKeys.infinite(), (old) => {
 				if (!old) return old;
 				return {
 					...old,
@@ -25,7 +25,7 @@ export const useUpdateTodoMutation = () => {
 		},
 		onError: (err, _, context) => {
 			if (context?.previousTodos) {
-				queryClient.setQueryData<InfiniteTodosData>(todoKeys.infinite(), context.previousTodos);
+				queryClient.setQueryData<IInfiniteTodosData>(todoKeys.infinite(), context.previousTodos);
 			}
 			console.error('Failed to update todo:', err);
 		},

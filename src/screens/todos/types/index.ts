@@ -1,25 +1,25 @@
 import type { InfiniteData } from '@tanstack/react-query';
-import type { Todo } from '@/db/schema';
-import type { PaginatedTodosResponse } from '@/screens/todos-infinite-scroll/types';
+import type { ITodo } from '@/db/schema';
+import type { IPaginatedTodosResponse } from '@/screens/todos-infinite-scroll/types';
 
-export interface TodosListProps {
-	todos: Todo[];
+export interface ITodosListProps {
+	todos: ITodo[];
 }
 
-export interface EditTodoProps {
-	todo: Todo;
+export interface IEditTodoProps {
+	todo: ITodo;
 }
 
-export interface TodoListItemProps {
-	todo: Todo;
-	onToggle: (todo: Todo) => void;
+export interface ITodoListItemProps {
+	todo: ITodo;
+	onToggle: (todo: ITodo) => void;
 }
 
-export interface TodoFormProps {
+export interface ITodoFormProps {
 	initialTitle?: string;
 	onSubmit: (title: string) => Promise<void>;
 	submitButtonText: string;
 	submittingButtonText: string;
 }
 
-export type InfiniteTodosData = InfiniteData<PaginatedTodosResponse>;
+export type IInfiniteTodosData = InfiniteData<IPaginatedTodosResponse>;

@@ -1,25 +1,25 @@
-import type { Todo } from '@/db/schema';
+import type { ITodo } from '@/db/schema';
 
-export interface PaginatedTodosResponse {
-	items: Todo[];
+export interface IPaginatedTodosResponse {
+	items: ITodo[];
 	totalCount: number;
 	nextPage?: number;
 	hasMore: boolean;
 }
 
-export interface TodosHeaderProps {
-	todos: Todo[];
+export interface ITodosHeaderProps {
+	todos: ITodo[];
 	totalCount: number;
 }
 
-export interface TodosInfiniteScrollObserverProps {
+export interface ITodosInfiniteScrollObserverProps {
 	isFetchingNextPage: boolean;
 	hasNextPage: boolean;
 	hasItems: boolean;
 	onLoadMore: () => void;
 }
 
-export interface TodosInfiniteScrollErrorProps {
+export interface ITodosInfiniteScrollErrorProps {
 	message?: string;
 	onRetry: () => void;
 }

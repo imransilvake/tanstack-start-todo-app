@@ -1,13 +1,13 @@
 import { Link } from '@tanstack/react-router';
 import { PlusIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { Todo } from '@/db/schema';
-import type { TodosHeaderProps } from '@/screens/todos-infinite-scroll/types';
+import type { ITodo } from '@/db/schema';
+import type { ITodosHeaderProps } from '@/screens/todos-infinite-scroll/types';
 import { ROUTES } from '@/lib/routes';
 import { Badge } from '@/components/atoms/Badge';
 
-const TodosHeader = ({ todos, totalCount }: TodosHeaderProps) => {
-	const completedCount = todos.filter((todo: Todo) => todo.isCompleted).length;
+const TodosHeader = ({ todos, totalCount }: ITodosHeaderProps) => {
+	const completedCount = todos.filter((todo: ITodo) => todo.isCompleted).length;
 	const { t } = useTranslation();
 
 	return (
