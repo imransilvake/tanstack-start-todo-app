@@ -22,6 +22,7 @@ Frontend application built with TanStack Start, demonstrating SSR and modern Rea
 src/
 ├── config/               # App-wide configuration (constants, routes, query keys, validation)
 ├── utils/                # App-wide utility functions (dayjs date utilities, head generation, helpers)
+├── hooks/                # App-wide custom React hooks (shared across features)
 ├── components/
 │   ├── atoms/            # Reusable UI primitives (Button, Table, etc.)
 │   └── layout/           # Layout components (Header, NotFound)
@@ -37,15 +38,16 @@ src/
 └── routes/               # TanStack Router file-based routes
 ```
 
-### Feature `utils/` vs Global `config/` and `utils/`
+### Global vs Feature-Specific Organization
 
 | Location                      | Purpose                                  | Example                                     |
 | ---------------------------- | ---------------------------------------- | ------------------------------------------- |
 | `src/config/`                | App-wide configuration, constants        | `constants.ts`, `routes.ts`, `query-keys.ts` |
 | `src/utils/`                 | App-wide utility functions                | `helpers.ts`, `date.ts`, `head.ts`          |
-| `src/screens/[feature]/utils/` | Feature-scoped logic, validation schemas | `todos/utils/validation.ts`                   |
+| `src/hooks/`                 | App-wide custom hooks (shared across features) | `useLocalStorage.ts`, `useMediaQuery.ts`    |
+| `src/screens/[feature]/`     | Feature-scoped code (api, components, hooks, utils, types) | `todos/hooks/useCreateTodoMutation.ts`      |
 
-**Rule:** If it's used by multiple features → `src/config/` (for config) or `src/utils/` (for utilities). If it's feature-specific → `src/screens/[feature]/utils/`.
+**Rule:** If it's used by multiple features → global folder (`src/config/`, `src/utils/`, `src/hooks/`). If it's feature-specific → feature folder (`src/screens/[feature]/`).
 
 ## Import Conventions
 

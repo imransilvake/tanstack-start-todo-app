@@ -1,6 +1,6 @@
 # TanStack Start Todos
 
-Frontend application built with TanStack Start, demonstrating SSR and modern React patterns.
+A modern frontend application built with TanStack Start, demonstrating server-side rendering, infinite scroll pagination, and modern React patterns.
 
 ## Tech Stack
 
@@ -13,6 +13,7 @@ Frontend application built with TanStack Start, demonstrating SSR and modern Rea
 - **Icons:** Lucide React
 - **Date Handling:** Day.js
 - **Build:** Vite 7
+- **Testing:** Vitest + Testing Library
 
 ## Prerequisites
 
@@ -33,19 +34,31 @@ The app will be available at [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-| Command              | Description                           |
-| -------------------- | ------------------------------------- |
-| `yarn dev`           | Start development server on port 3000 |
-| `yarn build`         | Build for production                  |
-| `yarn serve`         | Preview production build              |
-| `yarn test`          | Run tests once                        |
-| `yarn test:watch`    | Run tests in watch mode               |
-| `yarn test:coverage` | Run tests with coverage report        |
-| `yarn lint`          | Check for linting errors              |
-| `yarn lint:fix`      | Fix linting errors                    |
-| `yarn format`        | Check code formatting                 |
-| `yarn format:fix`    | Fix code formatting                   |
-| `yarn scan`          | Run format, lint, and type check      |
+### Development
+
+| Command      | Description                           |
+| ------------ | ------------------------------------- |
+| `yarn dev`   | Start development server on port 3000 |
+| `yarn build` | Build for production                  |
+| `yarn serve` | Preview production build              |
+
+### Testing
+
+| Command              | Description                    |
+| -------------------- | ------------------------------ |
+| `yarn test`          | Run tests once                 |
+| `yarn test:watch`    | Run tests in watch mode        |
+| `yarn test:coverage` | Run tests with coverage report |
+
+### Code Quality
+
+| Command           | Description                      |
+| ----------------- | -------------------------------- |
+| `yarn lint`       | Check for linting errors         |
+| `yarn lint:fix`   | Fix linting errors               |
+| `yarn format`     | Check code formatting            |
+| `yarn format:fix` | Fix code formatting              |
+| `yarn scan`       | Run format, lint, and type check |
 
 ## Directory Structure
 
@@ -53,6 +66,7 @@ The app will be available at [http://localhost:3000](http://localhost:3000).
 src/
 ├── config/               # App-wide configuration (constants, routes, query keys, validation)
 ├── utils/                # App-wide utility functions (dayjs date utilities, head generation, helpers)
+├── hooks/                # App-wide custom React hooks (shared across features)
 ├── components/
 │   ├── atoms/            # Reusable UI primitives (Button, Table, etc.)
 │   └── layout/           # Layout components (Header, NotFound)
@@ -67,6 +81,17 @@ src/
 │       └── types/        # Feature-specific types
 └── routes/               # TanStack Router file-based routes
 ```
+
+### Global vs Feature-Specific Organization
+
+| Location                 | Purpose                                        | Example                                  |
+| ------------------------ | ---------------------------------------------- | ---------------------------------------- |
+| `src/config/`            | App-wide configuration, constants              | `constants.ts`, `routes.ts`              |
+| `src/utils/`             | App-wide utility functions                     | `helpers.ts`, `date.ts`                  |
+| `src/hooks/`             | App-wide custom hooks (shared across features) | `useLocalStorage.ts`, `useMediaQuery.ts` |
+| `src/screens/[feature]/` | Feature-scoped code (api, components, hooks)   | `todos/hooks/useCreateTodoMutation.ts`   |
+
+**Rule:** If it's used by multiple features → global folder (`config/`, `utils/`, `hooks/`). If it's feature-specific → feature folder (`screens/[feature]/`).
 
 ## Code Quality
 
