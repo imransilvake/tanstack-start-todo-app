@@ -23,7 +23,7 @@ const getISODate = (date?: Date) => dayjs(date).toISOString();
 const getHour = (date?: string | Date) => dayjs(date).hour();
 const dateFormat1 = (date: string | Date): string => dayjs(date).format('ll');
 const dateFormat2 = (date: string | Date): string => dayjs(date).format('h:mm A');
-const dateFormat3 = (date: string | Date): string => dayjs(date).format('[Today] hh:mm A');
+const dateFormat3 = (date: string | Date): string => dayjs(date).format('L');
 const dateCalendar = (date: string | Date) =>
 	dayjs(date).calendar(undefined, {
 		sameDay: 'h:mm A', // 2:30 AM

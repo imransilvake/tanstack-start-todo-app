@@ -1,6 +1,11 @@
 import type { InfiniteData } from '@tanstack/react-query';
 import type { ITodo } from '@/db/schema';
 
+export interface ITodosHeaderProps {
+	todos: ITodo[];
+	totalCount: number;
+}
+
 export interface IPaginatedTodosResponse {
 	items: ITodo[];
 	totalCount: number;
@@ -8,9 +13,11 @@ export interface IPaginatedTodosResponse {
 	hasMore: boolean;
 }
 
-export interface ITodosHeaderProps {
-	todos: ITodo[];
-	totalCount: number;
+export type IInfiniteTodosData = InfiniteData<IPaginatedTodosResponse>;
+
+export interface ITodosInfiniteScrollErrorProps {
+	message?: string;
+	onRetry: () => void;
 }
 
 export interface ITodosInfiniteScrollObserverProps {
@@ -20,22 +27,17 @@ export interface ITodosInfiniteScrollObserverProps {
 	onLoadMore: () => void;
 }
 
-export interface ITodosInfiniteScrollErrorProps {
-	message?: string;
-	onRetry: () => void;
-}
-
 export interface ITodosListProps {
 	todos: ITodo[];
-}
-
-export interface IEditTodoProps {
-	todo: ITodo;
 }
 
 export interface ITodoListItemProps {
 	todo: ITodo;
 	onToggle: (todo: ITodo) => void;
+}
+
+export interface IEditTodoProps {
+	todo: ITodo;
 }
 
 export interface ITodoFormProps {
@@ -44,5 +46,3 @@ export interface ITodoFormProps {
 	submitButtonText: string;
 	submittingButtonText: string;
 }
-
-export type IInfiniteTodosData = InfiniteData<IPaginatedTodosResponse>;

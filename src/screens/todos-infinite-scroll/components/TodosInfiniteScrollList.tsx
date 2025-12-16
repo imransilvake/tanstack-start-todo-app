@@ -1,38 +1,24 @@
-import { useInfiniteQuery } from '@tanstack/react-query';
-import { useMemo } from 'react';
+import { useFetchTodosList } from '../hooks/useFetchTodosList';
 import TodosInfiniteScrollObserver from './TodosInfiniteScrollObserver';
 import TodosInfiniteScrollError from './TodosInfiniteScrollError';
 import TodosEmpty from './TodosEmpty';
 import TodosHeader from './TodosHeader';
 import TodosList from './TodosList';
-import type { ITodo } from '@/db/schema';
-import { getTodosPaginated } from '@/screens/todos-infinite-scroll/api/server-functions';
-import { todoKeys } from '@/config/query-keys';
 
 const TodosInfiniteScrollList = () => {
-	const { data, fetchNextPage, hasNextPage, isFetchingNextPage, status, error, refetch } = useInfiniteQuery({
-		queryKey: todoKeys.infinite(),
-		queryFn: ({ pageParam = 0 }) => getTodosPaginated({ data: { page: pageParam } }),
-		getNextPageParam: (lastPage) => lastPage.nextPage,
-		initialPageParam: 0
-	});
+	const { data, fetchNextPage, hasNextPage, isLoading, isFetchingNextPage, status, error, refetch } = useFetchTodosList();
+	const allTodos = data?.allTodos ?? [];
 
-	const pages = data?.pages;
-	const allTodos = useMemo(() => {
-		if (!pages) return [];
-		const map = new Map<number, ITodo>();
-		pages.flatMap((p) => p.items).forEach((t) => map.set(t.id, t));
-		return [...map.values()];
-	}, [pages]);
-
-	if (status === 'error') {
+	if (isLoading) {
+		return <>Loading...</>;
+	} else if (status === 'error') {
 		return <TodosInfiniteScrollError message={error.message} onRetry={refetch} />;
 	} else if (allTodos.length === 0 && status === 'success') {
 		return <TodosEmpty />;
 	}
 	return (
 		<>
-			<TodosHeader todos={allTodos} totalCount={data?.pages[0].totalCount ?? 0} />
+			<TodosHeader todos={allTodos} totalCount={data?.pages[0]?.totalCount ?? 0} />
 			<TodosList todos={allTodos} />
 			<TodosInfiniteScrollObserver
 				isFetchingNextPage={isFetchingNextPage}

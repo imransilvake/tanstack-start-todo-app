@@ -1,9 +1,3 @@
-export const DATE_FORMAT_OPTIONS: Intl.DateTimeFormatOptions = {
-	year: 'numeric',
-	month: '2-digit',
-	day: '2-digit'
-} as const;
-
 export const PAGE_SIZE = 10;
 
 export const ERROR_MESSAGES = {
