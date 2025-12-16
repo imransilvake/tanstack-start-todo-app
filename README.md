@@ -153,3 +153,26 @@ After running `yarn test:coverage`, reports are generated in the `./coverage` di
 | Statements | 50%       |
 
 Tests will fail if coverage drops below these thresholds.
+
+## Environment File Hierarchy
+
+Files are loaded in this order (later files override earlier):
+
+```
+.env.local          # Local overrides (add to .gitignore)
+.env.production     # Production-specific variables
+.env.development    # Development-specific variables
+.env                # Default variables (commit to git)
+```
+
+### Mental Model
+
+```
+Server Functions (Node.js)          Client Components (Browser)
+├── process.env.*                   ├── import.meta.env.VITE_*
+├── Full access to all vars         ├── Only VITE_ prefixed vars
+├── Secrets are safe here           ├── Everything is public here
+└── Database, API keys, etc.        └── URLs, flags, public config
+```
+
+The boundary is enforced by the bundler - server-only code is stripped from client bundles automatically by TanStack Start/Vite.
