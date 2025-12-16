@@ -15,12 +15,12 @@ export interface IPaginatedTodosResponse {
 
 export type IInfiniteTodosData = InfiniteData<IPaginatedTodosResponse>;
 
-export interface ITodosInfiniteScrollErrorProps {
+export interface ITodosErrorProps {
 	message?: string;
 	onRetry: () => void;
 }
 
-export interface ITodosInfiniteScrollObserverProps {
+export interface ITodosScrollObserverProps {
 	isFetchingNextPage: boolean;
 	hasNextPage: boolean;
 	hasItems: boolean;

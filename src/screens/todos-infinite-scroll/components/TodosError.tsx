@@ -1,9 +1,9 @@
 import { RefreshCwIcon } from 'lucide-react';
-import type { ITodosInfiniteScrollErrorProps } from '@/screens/todos-infinite-scroll/types';
+import type { ITodosErrorProps } from '@/screens/todos-infinite-scroll/types';
 import { Button } from '@/atoms/Button';
 import { TODO_ERROR_MESSAGES } from '@/config/constants';
 
-const TodosInfiniteScrollError = ({ message, onRetry }: ITodosInfiniteScrollErrorProps) => (
+const TodosError = ({ message, onRetry }: ITodosErrorProps) => (
 	<div className="flex flex-col items-center justify-center py-12 text-center">
 		<div className="p-4 bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800 rounded-lg mb-4">
 			<p className="text-red-700 dark:text-red-300 font-medium">{TODO_ERROR_MESSAGES.FETCH_ALL_FAILED}</p>
@@ -16,4 +16,4 @@ const TodosInfiniteScrollError = ({ message, onRetry }: ITodosInfiniteScrollErro
 	</div>
 );
 
-export default TodosInfiniteScrollError;
+export default TodosError;

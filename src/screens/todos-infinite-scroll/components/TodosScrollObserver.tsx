@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
-import TodosInfiniteScrollLoading from './TodosInfiniteScrollLoading';
-import TodosInfiniteScrollEnd from './TodosInfiniteScrollEnd';
-import type { ITodosInfiniteScrollObserverProps } from '@/screens/todos-infinite-scroll/types';
+import TodosLoading from './TodosLoading';
+import TodosScrollEnd from './TodosScrollEnd';
+import type { ITodosScrollObserverProps } from '@/screens/todos-infinite-scroll/types';
 
-const TodosInfiniteScrollObserver = ({ isFetchingNextPage, hasNextPage, hasItems, onLoadMore }: ITodosInfiniteScrollObserverProps) => {
+const TodosScrollObserver = ({ isFetchingNextPage, hasNextPage, hasItems, onLoadMore }: ITodosScrollObserverProps) => {
 	const observerTarget = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
@@ -26,10 +26,10 @@ const TodosInfiniteScrollObserver = ({ isFetchingNextPage, hasNextPage, hasItems
 
 	return (
 		<div ref={observerTarget} className="py-8">
-			{isFetchingNextPage && <TodosInfiniteScrollLoading />}
-			{!hasNextPage && hasItems && <TodosInfiniteScrollEnd />}
+			{isFetchingNextPage && <TodosLoading />}
+			{!hasNextPage && hasItems && <TodosScrollEnd />}
 		</div>
 	);
 };
 
-export default TodosInfiniteScrollObserver;
+export default TodosScrollObserver;

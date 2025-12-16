@@ -1,12 +1,12 @@
 import { CatchBoundary, ErrorComponent, createFileRoute } from '@tanstack/react-router';
-import TodosInfiniteScrollList from '@/screens/todos-infinite-scroll/components/TodosInfiniteScrollList';
+import TodosMain from '@/screens/todos-infinite-scroll/components/TodosMain';
 import { ROUTES } from '@/config/routes';
 import { todosInfiniteQueryConfig } from '@/screens/todos-infinite-scroll/config/query-config';
 
 const TodosInfiniteScrollRoute = () => (
 	<CatchBoundary getResetKey={() => 'reset'} onCatch={(error) => console.error(error)}>
 		<div className="Todos">
-			<TodosInfiniteScrollList />
+			<TodosMain />
 		</div>
 	</CatchBoundary>
 );
