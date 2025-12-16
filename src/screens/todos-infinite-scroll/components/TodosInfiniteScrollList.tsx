@@ -3,6 +3,7 @@ import TodosInfiniteScrollError from './TodosInfiniteScrollError';
 import TodosEmpty from './TodosEmpty';
 import TodosHeader from './TodosHeader';
 import TodosList from './TodosList';
+import TodosInfiniteScrollLoading from './TodosInfiniteScrollLoading';
 import { useFetchTodosList } from '@/screens/todos-infinite-scroll/hooks/useFetchTodosList';
 
 const TodosInfiniteScrollList = () => {
@@ -10,7 +11,7 @@ const TodosInfiniteScrollList = () => {
 	const allTodos = data?.allTodos ?? [];
 
 	if (isLoading) {
-		return <>Loading...</>;
+		return <TodosInfiniteScrollLoading />;
 	} else if (status === 'error') {
 		const errorMessage = error instanceof Error ? error.message : 'An error occurred';
 		return <TodosInfiniteScrollError message={errorMessage} onRetry={refetch} />;
