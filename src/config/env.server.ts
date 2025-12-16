@@ -10,7 +10,7 @@ import { z } from 'zod';
  */
 
 const serverEnvSchema = z.object({
-	DATABASE_URL: z.url({ message: 'DATABASE_URL must be a valid URL.' })
+	BASE_URL: z.url({ message: 'BASE_URL must be a valid URL.' })
 });
 
 export type IEnvironmentServer = z.infer<typeof serverEnvSchema>;

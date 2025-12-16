@@ -10,7 +10,7 @@ import { z } from 'zod';
  */
 
 const clientEnvSchema = z.object({
-	VITE_PUBLIC_API_KEY: z.string().min(1, { message: 'VITE_PUBLIC_API_KEY is required.' })
+	// BASE_URL: z.url({ message: 'BASE_URL must be a valid URL.' })
 });
 
 export type IEnvironmentClient = z.infer<typeof clientEnvSchema>;
