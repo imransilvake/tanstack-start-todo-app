@@ -1,8 +1,8 @@
 import { ListTodo, PlusIcon } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { ROUTES } from '@/config/routes';
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/atoms/Empty';
-import { Button } from '@/components/atoms/Button';
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/atoms/Empty';
+import { Button } from '@/atoms/Button';
 
 const TodosEmpty = () => (
 	<Empty className="Todos-Empty border border-dashed">

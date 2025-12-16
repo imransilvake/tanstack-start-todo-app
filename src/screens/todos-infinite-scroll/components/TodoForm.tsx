@@ -4,6 +4,7 @@ import type { FormEvent } from 'react';
 import type { ITodoFormProps } from '@/screens/todos-infinite-scroll/types';
 import { todoSchema } from '@/screens/todos-infinite-scroll/utils/validation';
 import { ERROR_MESSAGES } from '@/config/constants';
+import { Button } from '@/atoms/Button';
 
 const TodoForm = ({ initialTitle, onSubmit, submitButtonText, submittingButtonText }: ITodoFormProps) => {
 	const inputRef = useRef<HTMLInputElement>(null);
@@ -53,9 +54,9 @@ const TodoForm = ({ initialTitle, onSubmit, submitButtonText, submittingButtonTe
 			</div>
 			{error && <div className="text-red-500 text-sm">{error}</div>}
 			<div className="flex gap-4">
-				<button type="submit" className="px-6 py-2 bg-gray-200 text-gray-800 rounded-md" disabled={isPending}>
+				<Button type="submit" disabled={isPending}>
 					{isPending ? submittingButtonText : submitButtonText}
-				</button>
+				</Button>
 			</div>
 		</form>
 	);

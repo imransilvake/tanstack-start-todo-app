@@ -1,5 +1,5 @@
-import { getTodosPaginated } from '../api/server-functions';
-import type { IInfiniteTodosData, IPaginatedTodosResponse } from '../types';
+import type { IInfiniteTodosData, IPaginatedTodosResponse } from '@/screens/todos-infinite-scroll/types';
+import { getTodosPaginated } from '@/screens/todos-infinite-scroll/api/server-functions';
 import { todoKeys } from '@/config/query-keys';
 
 export const todosInfiniteQueryConfig = {

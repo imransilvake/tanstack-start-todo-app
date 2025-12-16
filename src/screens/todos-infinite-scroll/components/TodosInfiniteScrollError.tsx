@@ -1,6 +1,6 @@
 import { RefreshCwIcon } from 'lucide-react';
 import type { ITodosInfiniteScrollErrorProps } from '@/screens/todos-infinite-scroll/types';
-import { Button } from '@/components/atoms/Button';
+import { Button } from '@/atoms/Button';
 import { TODO_ERROR_MESSAGES } from '@/config/constants';
 
 const TodosInfiniteScrollError = ({ message, onRetry }: ITodosInfiniteScrollErrorProps) => (

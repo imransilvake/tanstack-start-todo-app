@@ -31,7 +31,12 @@
 		"noUncheckedSideEffectImports": true,
 		"baseUrl": ".",
 		"paths": {
-			"@/*": ["./src/*"]
+			"@/*": ["./src/*"],
+			"@/config/*": ["./src/config/*"],
+			"@/utils/*": ["./src/utils/*"],
+			"@/atoms/*": ["./src/components/atoms/*"],
+			"@/hooks/*": ["./src/hooks/*"],
+			"@/types/*": ["./src/types/*"]
 		}
 	}
 }

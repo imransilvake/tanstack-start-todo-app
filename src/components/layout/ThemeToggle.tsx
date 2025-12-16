@@ -1,5 +1,5 @@
 import { Moon, Sun } from 'lucide-react';
-import { Button } from '@/components/atoms/Button';
+import { Button } from '@/atoms/Button';
 import { useTheme } from '@/theme/ThemeProvider';
 
 const ThemeToggle = () => {

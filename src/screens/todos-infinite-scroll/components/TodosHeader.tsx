@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { ITodo } from '@/db/schema';
 import type { ITodosHeaderProps } from '@/screens/todos-infinite-scroll/types';
 import { ROUTES } from '@/config/routes';
-import { Badge } from '@/components/atoms/Badge';
+import { Badge } from '@/atoms/Badge';
 
 const TodosHeader = ({ todos, totalCount }: ITodosHeaderProps) => {
 	const completedCount = todos.filter((todo: ITodo) => todo.isCompleted).length;

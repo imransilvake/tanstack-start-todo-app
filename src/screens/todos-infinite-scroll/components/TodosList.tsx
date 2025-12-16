@@ -2,7 +2,7 @@ import TodoListItem from './TodoListItem';
 import type { ITodo } from '@/db/schema';
 import type { ITodosListProps } from '@/screens/todos-infinite-scroll/types';
 import { useToggleTodoMutation } from '@/screens/todos-infinite-scroll/hooks/useToggleTodoMutation';
-import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/components/atoms/Table';
+import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/atoms/Table';
 
 const TodosList = ({ todos }: ITodosListProps) => {
 	const toggleTodoMutation = useToggleTodoMutation();
