@@ -8,13 +8,11 @@ const AddTodo = () => {
 	const router = useRouter();
 	const createTodoMutation = useCreateTodoMutation();
 
-	const onBack = () => router.history.back();
-
 	const handleSubmit = async (title: string): Promise<void> => {
 		await createTodoMutation.mutateAsync(title, {
 			onSuccess: () => {
 				router.invalidate();
-				onBack();
+				router.navigate({ to: ROUTES.TODOS.INDEX });
 			}
 		});
 	};
@@ -23,7 +21,7 @@ const AddTodo = () => {
 		<div className="Todos-New">
 			<div className="flex items-center justify-between">
 				<h1 className="text-2xl font-bold mb-2">Add New Todo</h1>
-				<Link to={ROUTES.HOME} className="flex items-center gap-2">
+				<Link to={ROUTES.TODOS.INDEX} className="flex items-center gap-2">
 					<ArrowLeftIcon />
 					Go to Todos
 				</Link>

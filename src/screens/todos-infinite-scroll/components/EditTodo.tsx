@@ -10,15 +10,13 @@ const EditTodo = ({ todo }: IEditTodoProps) => {
 	const router = useRouter();
 	const updateTodoMutation = useUpdateTodoMutation();
 
-	const onBack = () => router.history.back();
-
 	const handleSubmit = async (newTitle: string): Promise<void> => {
 		await updateTodoMutation.mutateAsync(
 			{ id, title: newTitle },
 			{
 				onSuccess: () => {
 					router.invalidate();
-					onBack();
+					router.navigate({ to: ROUTES.TODOS.INDEX });
 				}
 			}
 		);
@@ -28,7 +26,7 @@ const EditTodo = ({ todo }: IEditTodoProps) => {
 		<div className="Todos-Edit">
 			<div className="flex items-center justify-between">
 				<h1 className="text-2xl font-bold mb-2">Edit Todo</h1>
-				<Link to={ROUTES.HOME} className="flex items-center gap-2">
+				<Link to={ROUTES.TODOS.INDEX} className="flex items-center gap-2">
 					<ArrowLeftIcon />
 					Go to Todos
 				</Link>
