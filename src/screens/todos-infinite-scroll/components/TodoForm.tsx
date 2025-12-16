@@ -42,7 +42,6 @@ const TodoForm = ({ initialTitle, onSubmit, submitButtonText, submittingButtonTe
 					Title
 				</label>
 				<input
-					autoFocus
 					ref={inputRef}
 					id="title"
 					type="text"

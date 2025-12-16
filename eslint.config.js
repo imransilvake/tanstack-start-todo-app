@@ -7,9 +7,9 @@
 // ✅ TanStack Query recommended rules
 // ✅ Barrel files prevention
 // ✅ Jest/Test files configuration
+// ✅ JSX a11y support
 import { tanstackConfig } from '@tanstack/eslint-config';
 import tanstackQuery from '@tanstack/eslint-plugin-query';
-import tseslint from '@typescript-eslint/eslint-plugin';
 import prettierConfig from 'eslint-config-prettier';
 import barrelFiles from 'eslint-plugin-barrel-files';
 import prettier from 'eslint-plugin-prettier';
@@ -17,6 +17,7 @@ import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import unusedImports from 'eslint-plugin-unused-imports';
 import globals from 'globals';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
 
 export default [
 	...tanstackConfig,
@@ -104,6 +105,16 @@ export default [
 		rules: {
 			...prettierConfig.rules,
 			'prettier/prettier': 'error'
+		}
+	},
+
+	{
+		files: ['**/*.{js,jsx,ts,tsx}'],
+		plugins: {
+			'jsx-a11y': jsxA11y
+		},
+		rules: {
+			...jsxA11y.configs.recommended.rules
 		}
 	},
 
