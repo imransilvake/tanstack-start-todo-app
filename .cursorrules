@@ -241,6 +241,64 @@ function TodoListItem({ todo }) {
 - Show user-facing error messages, not technical errors
 - Include retry mechanisms for recoverable errors
 
+### Error Boundaries: CatchBoundary vs Route-Level errorComponent
+
+**Use route-level `errorComponent` for:**
+- Route/loader errors (data fetching failures)
+- Errors that affect the entire route
+- Errors from `beforeLoad` or `loader` functions
+- Full-page error states
+
+```typescript
+// ✅ Correct - Route-level error handling
+export const Route = createFileRoute('/todos/$id')({
+  loader: async ({ params }) => {
+    const todo = await getTodo(params.id);
+    if (!todo) throw new Error('Todo not found');
+    return { todo };
+  },
+  errorComponent: ErrorComponent, // Handles loader/route errors
+});
+```
+
+**Use `CatchBoundary` component wrapper for:**
+- Isolated component failures (widgets, third-party components)
+- Partial UI failures where the rest of the page should remain functional
+- Component-level errors that don't affect the entire route
+- When you need fine-grained error handling within a component tree
+
+```typescript
+// ✅ Correct - Component-level error isolation
+function Dashboard() {
+  return (
+    <div>
+      <Header />
+
+      {/* Widget can fail independently without breaking the page */}
+      <CatchBoundary
+        getResetKey={() => 'widget-reset'}
+        onCatch={(error) => console.error('Widget error:', error)}
+      >
+        <AnalyticsWidget />
+      </CatchBoundary>
+
+      <Footer />
+    </div>
+  );
+}
+```
+
+**Comparison:**
+
+| Aspect | `CatchBoundary` | Route-level `errorComponent` |
+|--------|------------------|------------------------------|
+| Scope | Component-level | Route-level |
+| Use case | Isolated component failures | Route/loader failures |
+| Fallback | Partial UI replacement | Full route replacement |
+| Best for | Widgets, isolated features | Data loading, route errors |
+
+**Rule:** For route-level errors (loaders, beforeLoad, route components), always use `errorComponent` property. Only use `CatchBoundary` when you need to isolate errors within a component tree without affecting the entire route.
+
 ## Testing
 
 - Vitest for unit tests
