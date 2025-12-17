@@ -17,7 +17,7 @@ const RootDocument = ({ children }: PropsWithChildren) => {
 
 	return (
 		<I18nextProvider i18n={i18n}>
-			<html className={theme} lang={i18n.language} suppressHydrationWarning>
+			<html className={theme} lang={i18n.language}>
 				<head>
 					<HeadContent />
 				</head>
