@@ -1,4 +1,4 @@
-import { Link, createFileRoute } from '@tanstack/react-router';
+import { ErrorComponent, Link, createFileRoute } from '@tanstack/react-router';
 import { ROUTES } from '@/config/routes';
 
 const HomeRoute = () => (
@@ -14,5 +14,6 @@ const HomeRoute = () => (
 );
 
 export const Route = createFileRoute(ROUTES.HOME)({
-	component: HomeRoute
+	component: HomeRoute,
+	errorComponent: ErrorComponent
 });
