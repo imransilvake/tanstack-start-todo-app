@@ -1,10 +1,13 @@
 import { ErrorComponent, createRouter } from '@tanstack/react-router';
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query';
 import { QueryClient } from '@tanstack/react-query';
+import * as Sentry from '@sentry/tanstackstart-react';
+import { useEffect } from 'react';
 import { routeTree } from './routeTree.gen';
 import type { IRouterContext } from '@/types/index';
 import { I18nInitialize } from '@/i18n/init';
 import NotFound from '@/components/layout/NotFound';
+import { environmentClient } from '@/config/env.client';
 
 const queryOptions = {
 	defaultOptions: {
@@ -24,11 +27,32 @@ export const getRouter = () => {
 		routeTree,
 		context: routerContext,
 		defaultPreload: 'intent',
-		defaultErrorComponent: ErrorComponent,
+		defaultErrorComponent: DefaultErrorComponent,
 		defaultNotFoundComponent: NotFound
 	});
 
 	setupRouterSsrQueryIntegration({ router, queryClient });
 
+	if (!router.isServer) {
+		Sentry.init({
+			dsn: environmentClient.VITE_PUBLIC_SENTRY_DSN,
+
+			// Adds request headers and IP for users, for more info visit:
+			// https://docs.sentry.io/platforms/javascript/guides/tanstackstart-react/configuration/options/#sendDefaultPii
+			sendDefaultPii: true,
+
+			integrations: []
+		});
+	}
+
 	return router;
+};
+
+const DefaultErrorComponent = ({ error }: { error: Error }) => {
+	useEffect(() => {
+		console.error(error);
+		Sentry.captureException(error);
+	}, [error]);
+
+	return <ErrorComponent error={error} />;
 };

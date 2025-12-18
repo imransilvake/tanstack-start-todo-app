@@ -1,4 +1,4 @@
-import { ErrorComponent, createFileRoute } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router';
 import TodosMain from '@/screens/todos-infinite-scroll/components/TodosMain';
 import { ROUTES } from '@/config/routes';
 import { todosInfiniteQueryConfig } from '@/screens/todos-infinite-scroll/config/query-config';
@@ -14,6 +14,5 @@ export const Route = createFileRoute(`${ROUTES.TODOS.INDEX}/`)({
 	loader: async ({ context }) => {
 		await context.queryClient.prefetchInfiniteQuery(todosInfiniteQueryConfig);
 		return null;
-	},
-	errorComponent: ErrorComponent
+	}
 });

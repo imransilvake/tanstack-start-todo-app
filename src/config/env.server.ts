@@ -10,7 +10,8 @@ import { z } from 'zod';
  */
 
 const serverEnvSchema = z.object({
-	BASE_URL: z.url({ message: 'BASE_URL must be a valid URL.' })
+	BASE_URL: z.url({ message: 'BASE_URL must be a valid URL.' }),
+	SENTRY_DSN: z.url().optional()
 });
 
 export type IEnvironmentServer = z.infer<typeof serverEnvSchema>;
