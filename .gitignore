@@ -4,6 +4,8 @@
 
 *.local
 
+documentation.md
+
 node_modules
 coverage
 dist
