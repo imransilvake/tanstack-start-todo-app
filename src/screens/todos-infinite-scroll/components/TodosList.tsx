@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import TodoListItem from './TodoListItem';
 import type { ITodo } from '@/db/schema';
 import type { ITodosListProps } from '@/screens/todos-infinite-scroll/types';
@@ -7,9 +8,12 @@ import { Table, TableBody, TableHead, TableHeader, TableRow } from '@/atoms/Tabl
 const TodosList = ({ todos }: ITodosListProps) => {
 	const toggleTodoMutation = useToggleTodoMutation();
 
-	const handleToggle = (todo: ITodo): void => {
-		toggleTodoMutation.mutate(todo.id);
-	};
+	const handleToggle = useCallback(
+		(todo: ITodo): void => {
+			toggleTodoMutation.mutate(todo.id);
+		},
+		[toggleTodoMutation]
+	);
 
 	return (
 		<div className="space-y-4">

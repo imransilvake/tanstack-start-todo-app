@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from '@tanstack/react-router';
 import { EditIcon } from 'lucide-react';
 import type { ITodoListItemProps } from '@/screens/todos-infinite-scroll/types';
@@ -29,4 +30,4 @@ const TodoListItem = ({ todo, onToggle }: ITodoListItemProps) => {
 	);
 };
 
-export default TodoListItem;
+export default memo(TodoListItem);
