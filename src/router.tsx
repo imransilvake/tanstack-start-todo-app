@@ -4,12 +4,13 @@ import { QueryClient } from '@tanstack/react-query';
 import * as Sentry from '@sentry/tanstackstart-react';
 import { useEffect } from 'react';
 import { routeTree } from './routeTree.gen';
+import type { QueryClientConfig } from '@tanstack/react-query';
 import type { IRouterContext } from '@/types/index';
 import { I18nInitialize } from '@/i18n/init';
 import NotFound from '@/components/layout/NotFound';
 import { environmentClient } from '@/config/env.client';
 
-const queryOptions = {
+const queryOptions: QueryClientConfig = {
 	defaultOptions: {
 		queries: {
 			staleTime: 1000 * 60 * 2 // 2 minutes

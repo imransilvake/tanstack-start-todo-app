@@ -12,7 +12,7 @@ const TodosInfiniteScrollRoute = () => (
 export const Route = createFileRoute(`${ROUTES.TODOS.INDEX}/`)({
 	component: TodosInfiniteScrollRoute,
 	loader: async ({ context }) => {
-		await context.queryClient.prefetchInfiniteQuery(todosInfiniteQueryConfig);
+		await context.queryClient.ensureInfiniteQueryData(todosInfiniteQueryConfig);
 		return null;
 	}
 });
