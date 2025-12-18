@@ -243,23 +243,37 @@ function TodoListItem({ todo }) {
 
 ### Error Boundaries: CatchBoundary vs Route-Level errorComponent
 
-**Use route-level `errorComponent` for:**
-- Route/loader errors (data fetching failures)
-- Errors that affect the entire route
-- Errors from `beforeLoad` or `loader` functions
-- Full-page error states
+**TanStack Start uses TanStack Router's route-level error boundaries:**
+- Set a default for all routes via the router (`defaultErrorComponent`, `defaultNotFoundComponent`)
+- Override per-route with `errorComponent` or `notFoundComponent` only when needed
+
+**Rule:** Only use route-level `errorComponent` or `notFoundComponent` if you need to show something different from the default. Otherwise, rely on the router's default error/not found components.
 
 ```typescript
-// ✅ Correct - Route-level error handling
+// ✅ Correct - Use default (no need to specify)
+export const Route = createFileRoute('/todos/')({
+  component: TodosRoute,
+  loader: () => fetchTodos(),
+  // Router's defaultErrorComponent will handle errors
+});
+
+// ✅ Correct - Override only when you need custom error handling
 export const Route = createFileRoute('/todos/$id')({
   loader: async ({ params }) => {
     const todo = await getTodo(params.id);
     if (!todo) throw new Error('Todo not found');
     return { todo };
   },
-  errorComponent: ErrorComponent, // Handles loader/route errors
+  errorComponent: CustomErrorComponent, // Only if different from default
 });
 ```
+
+**Use route-level `errorComponent` for:**
+- Route/loader errors (data fetching failures)
+- Errors that affect the entire route
+- Errors from `beforeLoad` or `loader` functions
+- Full-page error states
+- **Only when you need custom error UI different from the router default**
 
 **Use `CatchBoundary` component wrapper for:**
 - Isolated component failures (widgets, third-party components)
