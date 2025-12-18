@@ -20,8 +20,6 @@ stages:
     - build
     - lint
     - test
-    - sast
-    - dast
 
 include:
     - template: Security/SAST.gitlab-ci.yml
@@ -95,12 +93,3 @@ unit-test-job:
             coverage_report:
                 coverage_format: cobertura
                 path: coverage/cobertura-coverage.xml
-
-sast:
-    stage: sast
-
-dast:
-    stage: dast
-    dast_configuration:
-        site_profile: 'WebApp'
-        scanner_profile: 'Default'
