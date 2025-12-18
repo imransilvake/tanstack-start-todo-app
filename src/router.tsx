@@ -51,7 +51,6 @@ export const getRouter = () => {
 
 const DefaultErrorComponent = ({ error }: { error: Error }) => {
 	useEffect(() => {
-		console.error(error);
 		Sentry.captureException(error);
 	}, [error]);
 

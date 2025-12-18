@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import * as Sentry from '@sentry/tanstackstart-react';
 import type { IInfiniteTodosData } from '@/screens/todos-infinite-scroll/types';
 import { createTodo } from '@/screens/todos-infinite-scroll/api/server-functions';
 import { todoKeys } from '@/config/query-keys';
@@ -33,7 +34,7 @@ export const useCreateTodoMutation = () => {
 			if (context?.previousTodos) {
 				queryClient.setQueryData<IInfiniteTodosData>(todoKeys.infinite(), context.previousTodos);
 			}
-			console.error('Failed to create todo:', err);
+			Sentry.captureException(err);
 		},
 		onSettled: async () => {
 			await queryClient.invalidateQueries({ queryKey: todoKeys.infinite() });

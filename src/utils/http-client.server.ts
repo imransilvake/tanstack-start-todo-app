@@ -1,4 +1,5 @@
 import axios from 'axios';
+import * as Sentry from '@sentry/tanstackstart-react';
 import type { AxiosError, AxiosInstance, AxiosRequestConfig } from 'axios';
 import { environmentServer } from '@/config/env.server';
 
@@ -126,10 +127,10 @@ class HttpClient {
 			const data = error.response?.data as { code?: string; message?: string };
 			const message = data.message || error.message;
 			const code = data.code || error.code || 'Unknown';
-			console.error('API Error:', { code, message });
+			Sentry.captureException(error);
 			return new ApiError(code, message);
 		}
-		console.error('Unknown error:', error);
+		Sentry.captureException(error);
 		return new ApiError('Unknown', 'Unknown error occurred');
 	}
 }

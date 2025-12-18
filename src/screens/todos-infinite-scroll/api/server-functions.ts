@@ -2,6 +2,7 @@ import { createServerFn } from '@tanstack/react-start';
 import { count, desc, eq } from 'drizzle-orm';
 import { isNotFound, notFound } from '@tanstack/react-router';
 import { z } from 'zod';
+import * as Sentry from '@sentry/tanstackstart-react';
 import type { IPaginatedTodosResponse } from '@/screens/todos-infinite-scroll/types';
 import type { ITodo } from '@/db/schema';
 import { todos } from '@/db/schema';
@@ -37,7 +38,7 @@ export const getTodosPaginated = createServerFn({ method: 'GET' })
 				hasMore
 			};
 		} catch (err) {
-			console.error('Failed to fetch todos:', err);
+			Sentry.captureException(err);
 			if (err instanceof Error) throw err;
 			throw new Error(TODO_ERROR_MESSAGES.FETCH_ALL_FAILED);
 		}
@@ -71,7 +72,6 @@ export const createTodo = createServerFn({ method: 'POST' })
 
 			return newTodo;
 		} catch (err) {
-			if (isNotFound(err)) throw err;
 			if (err instanceof Error) throw err;
 			throw new Error(TODO_ERROR_MESSAGES.CREATE_FAILED);
 		}

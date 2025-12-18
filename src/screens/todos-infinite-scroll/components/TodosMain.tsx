@@ -1,13 +1,15 @@
+import { useInfiniteQuery } from '@tanstack/react-query';
+import { todosInfiniteQueryConfig } from '../config/query-config';
 import TodosScrollObserver from './TodosScrollObserver';
 import TodosError from './TodosError';
 import TodosEmpty from './TodosEmpty';
 import TodosHeader from './TodosHeader';
 import TodosList from './TodosList';
 import TodosLoading from './TodosLoading';
-import { useFetchTodosList } from '@/screens/todos-infinite-scroll/hooks/useFetchTodosList';
 
 const TodosMain = () => {
-	const { data, fetchNextPage, hasNextPage, isLoading, isFetchingNextPage, status, error, refetch } = useFetchTodosList();
+	const { data, fetchNextPage, hasNextPage, isLoading, isFetchingNextPage, status, error, refetch } =
+		useInfiniteQuery(todosInfiniteQueryConfig);
 	const allTodos = data?.allTodos ?? [];
 
 	if (isLoading) {
